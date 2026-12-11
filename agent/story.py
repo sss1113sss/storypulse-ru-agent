@@ -70,11 +70,32 @@ def _client():
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         raise RuntimeError("Нет GEMINI_API_KEY")
-    return genai.Client(api_key=key)
+    return genai.Client(api_key=key, http_options={"api_version": "v1beta"})
+
+
+def _available_models(client):
+    """Текстовые модели Flash, доступные этому ключу, лучшие первыми."""
+    names = []
+    try:
+        for m in client.models.list():
+            name = (m.name or "").replace("models/", "")
+            acts = getattr(m, "supported_actions", None) or []
+            if acts and "generateContent" not in acts:
+                continue
+            low = name.lower()
+            if "flash" not in low or any(x in low for x in ("image", "tts", "audio", "live", "embedding", "vision")):
+                continue
+            names.append(name)
+    except Exception as e:
+        print("Не удалось получить список моделей:", repr(e)[:200])
+
+    def rank(n):
+        return ("lite" in n, "preview" in n or "exp" in n, -len(n))
+    names.sort(key=rank)
+    return names
 
 
 def generate_series(history, parts=6):
-    model = os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
     prompt = PROMPT.format(
         parts=parts,
         genre=random.choice(GENRES),
@@ -82,8 +103,12 @@ def generate_series(history, parts=6):
         locations=", ".join(LOCATIONS),
     )
     client = _client()
+    wanted = os.environ.get("GEMINI_MODEL") or "gemini-flash-latest"
+    models = [wanted] + [m for m in _available_models(client) if m != wanted]
+    print("Модели Gemini:", models[:6])
     last_err = None
-    for _ in range(3):
+    attempts = [(m, k) for m in models[:4] for k in range(2)]
+    for model, _ in attempts:
         try:
             resp = client.models.generate_content(
                 model=model, contents=prompt,
