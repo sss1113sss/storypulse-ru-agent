@@ -52,7 +52,7 @@ https://aistudio.google.com/apikey → **Create API key** → скопируйт
 | `YT_PRIVACY` | public | public / unlisted / private |
 | `GEMINI_MODEL` | gemini-flash-latest | модель Gemini |
 
-Расписание — в `.github/workflows/publish.yml` (сейчас 09:17, 14:17, 19:17 по Ташкенту).
+Расписание — в `.github/workflows/publish.yml` (сейчас 14:17, 19:47, 22:47 по Ташкенту).
 
 ## Музыка
 Положите 2–5 треков `.mp3` без авторских прав (например, из Фонотеки YouTube)
