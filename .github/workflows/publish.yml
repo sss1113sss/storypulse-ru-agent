@@ -27,8 +27,11 @@ jobs:
           python-version: "3.12"
           cache: pip
 
-      - name: Системные пакеты
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2
+      - name: ffmpeg
+        uses: AnimMouse/setup-ffmpeg@v1
+
+      - name: cairo
+        run: ldconfig -p | grep -q libcairo.so.2 || sudo apt-get install -y -qq --no-install-recommends libcairo2
 
       - name: Python-пакеты
         run: pip install -r requirements.txt
