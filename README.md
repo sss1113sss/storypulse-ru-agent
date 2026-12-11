@@ -1,2 +1,75 @@
-# storypulse-ru-agent
-Русский агент мультсериалов для YouTube Shorts
+# Русский агент мультсериалов для YouTube Shorts
+
+Агент сам придумывает сериал из 6 частей (Gemini), рисует 2D-персонажей и сцены,
+озвучивает реплики русскими голосами, добавляет субтитры и публикует 3 части в день.
+Всё работает бесплатно на GitHub Actions.
+
+Один запуск = одна часть: «Часть 1/6» … «ФИНАЛ». Когда сериал закончился, пишется новый.
+
+## Настройка (один раз, ~20 минут)
+
+### 1. Google-аккаунт для нового канала
+Войдите в аккаунт с Google AI Plus и создайте на YouTube новый канал.
+
+### 2. Ключ Gemini (бесплатно)
+https://aistudio.google.com/apikey → **Create API key** → скопируйте ключ.
+
+### 3. Доступ к загрузке на YouTube
+1. https://console.cloud.google.com → создайте проект (например, `storypulse-ru`).
+2. **APIs & Services → Library** → включите **YouTube Data API v3**.
+3. **OAuth consent screen**: тип *External*, заполните название и почту.
+   Затем нажмите **Publish app** (статус *In production*).
+   Если оставить *Testing*, ключ будет умирать каждые 7 дней.
+4. **Credentials → Create credentials → OAuth client ID → Desktop app** → скачайте JSON,
+   переименуйте в `client_secret.json` и положите рядом с `get_token.py`.
+5. На компьютере:
+   ```
+   pip install google-auth-oauthlib
+   python get_token.py
+   ```
+   Войдите в аккаунт нового канала, выберите канал, разрешите доступ
+   (на экране «Google hasn't verified this app» нажмите *Advanced → Go to …*).
+   Скрипт напечатает `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`.
+
+### 4. Репозиторий на GitHub (можно в другом аккаунте)
+1. Создайте новый репозиторий. **Public** — тогда минуты GitHub Actions бесплатны без лимита;
+   секреты в публичном репозитории всё равно никто не видит.
+2. Загрузите все файлы из этой папки (**Add file → Upload files**, перетащите содержимое папки
+   вместе с папкой `.github`). Файл `client_secret.json` НЕ загружайте.
+3. **Settings → Secrets and variables → Actions → New repository secret**:
+   `GEMINI_API_KEY`, `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`.
+4. **Settings → Actions → General → Workflow permissions → Read and write permissions**.
+
+### 5. Проверка
+**Actions → «Новая часть сериала» → Run workflow.**
+Для первого раза можно на вкладке *Variables* создать `YT_PRIVACY` = `private`,
+проверить видео, а потом удалить переменную.
+
+## Настройки (Settings → Secrets and variables → Actions → Variables)
+| Переменная | По умолчанию | Что делает |
+|---|---|---|
+| `PARTS_PER_SERIES` | 6 | частей в сериале |
+| `YT_PRIVACY` | public | public / unlisted / private |
+| `GEMINI_MODEL` | gemini-2.5-flash | модель Gemini |
+
+Расписание — в `.github/workflows/publish.yml` (сейчас 09:17, 14:17, 19:17 по Ташкенту).
+
+## Музыка
+Положите 2–5 треков `.mp3` без авторских прав (например, из Фонотеки YouTube)
+в `assets/music/` — агент будет тихо подкладывать их под голос.
+
+## Локальная проверка без публикации
+```
+pip install -r requirements.txt
+python agent/main.py --sample --dry-run    # готовый тестовый сценарий
+python agent/main.py --dry-run             # новый сценарий из Gemini
+```
+Видео появится в папке `out/`.
+
+## Файлы
+- `agent/story.py` — сценарий через Gemini
+- `agent/art.py` — персонажи и 12 локаций, нарисованы кодом
+- `agent/tts.py` — озвучка (edge-tts, голоса Дмитрий и Светлана)
+- `agent/render.py` — сборка кадра: заголовок, сцена, субтитры
+- `agent/upload.py` — загрузка на YouTube
+- `state.json` — текущий сериал и номер следующей части (создаётся сам)

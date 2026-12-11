@@ -1,0 +1,92 @@
+"""Один запуск = одна новая часть сериала на YouTube.
+
+  python agent/main.py               # обычный запуск (Gemini + озвучка + YouTube)
+  python agent/main.py --dry-run     # собрать видео, но не публиковать
+  python agent/main.py --sample      # взять готовый сценарий sample_series.json (без Gemini)
+"""
+import argparse
+import json
+import os
+import shutil
+import sys
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import story  # noqa: E402
+from render import render_part  # noqa: E402
+from tts import synth_part  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STATE = os.path.join(ROOT, "state.json")
+
+
+def load_state():
+    if os.path.exists(STATE):
+        with open(STATE, encoding="utf-8") as f:
+            return json.load(f)
+    return {"series": None, "next_part": 0, "history": [], "uploads": []}
+
+
+def save_state(st):
+    with open(STATE, "w", encoding="utf-8") as f:
+        json.dump(st, f, ensure_ascii=False, indent=1)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--sample", action="store_true")
+    ap.add_argument("--out", default=os.path.join(ROOT, "out"))
+    a = ap.parse_args()
+
+    st = load_state()
+    parts_n = int(os.environ.get("PARTS_PER_SERIES", "6"))
+    if a.sample:
+        with open(os.path.join(ROOT, "sample_series.json"), encoding="utf-8") as f:
+            st = {"series": story.validate(json.load(f)), "next_part": 0, "history": [], "uploads": []}
+    if not st["series"] or st["next_part"] >= len(st["series"]["parts"]):
+        print("Пишу новый сериал…")
+        st["series"] = story.generate_series(st["history"], parts_n)
+        st["next_part"] = 0
+        st["history"].append(st["series"]["series_title"])
+        if not a.dry_run:
+            save_state(st)
+
+    s = st["series"]
+    i = st["next_part"]
+    part = s["parts"][i]
+    n = len(s["parts"])
+    print(f"«{s['series_title']}» — часть {i + 1}/{n}: {part['title']}")
+
+    work = os.path.join(a.out, "work")
+    shutil.rmtree(work, ignore_errors=True)
+    wav, lines, dur = synth_part(part, s["characters"], s["hero"], work)
+    os.makedirs(a.out, exist_ok=True)
+    video = os.path.join(a.out, f"part_{i + 1}.mp4")
+    t0 = time.time()
+    render_part(s, i, wav, lines, dur, video)
+    print(f"Видео готово: {video} ({dur:.1f} c, рендер {time.time() - t0:.0f} c)")
+
+    if a.dry_run:
+        return
+    from upload import upload
+    label = "ФИНАЛ" if i + 1 == n else f"Часть {i + 1}"
+    title = f"{s['series_title']} — {label}: {part['title']}"
+    if len(title) > 90:
+        title = title[:90].rsplit(" ", 1)[0]
+    title += " #shorts"
+    desc = (f"{s['series_title']} — часть {i + 1} из {n}.\n"
+            f"Все части сериала — на канале. Подпишись, чтобы не пропустить продолжение!\n\n"
+            f"#shorts #история #мультик #анимация #сериал")
+    vid = upload(video, title, desc, ["история", "мультик", "анимация", "сериал", "shorts",
+                                      s["series_title"]])
+    print("Опубликовано: https://youtube.com/shorts/" + vid)
+    st["uploads"].append({"id": vid, "title": title, "time": int(time.time())})
+    st["uploads"] = st["uploads"][-200:]
+    st["next_part"] = i + 1
+    save_state(st)
+
+
+if __name__ == "__main__":
+    main()

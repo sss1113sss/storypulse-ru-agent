@@ -1,0 +1,250 @@
+"""Сборка вертикального видео 1080x1920 в стиле «анимированная история»."""
+import glob
+import math
+import os
+import random
+import re
+import subprocess
+
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+import art
+from tts import loudness
+
+W, H, FPS = 1080, 1920, 30
+BOX_Y = 560                     # верх сцены 16:9
+YELLOW = (240, 201, 58)
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FONT_PATH = os.path.join(ROOT, "assets", "fonts", "Montserrat.ttf")
+FEET_Y = 594                    # где стоят ноги персонажей внутри сцены
+
+
+_fonts = {}
+
+
+def font(size, weight="Black"):
+    key = (size, weight)
+    if key not in _fonts:
+        f = ImageFont.truetype(FONT_PATH, size)
+        try:
+            f.set_variation_by_name(weight)
+        except Exception:
+            pass
+        _fonts[key] = f
+    return _fonts[key]
+
+
+def wrap(text, fnt, max_w):
+    words, lines, cur = text.split(), [], ""
+    for w_ in words:
+        t = (cur + " " + w_).strip()
+        if fnt.getlength(t) <= max_w or not cur:
+            cur = t
+        else:
+            lines.append(cur)
+            cur = w_
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def draw_centered(d, y, text, fnt, fill, stroke=6):
+    x = (W - fnt.getlength(text)) / 2
+    d.text((x, y), text, font=fnt, fill=fill, stroke_width=stroke, stroke_fill=(0, 0, 0))
+
+
+# --------------------------------------------------------------------------- субтитры
+
+def subtitle_chunks(line):
+    """Режет реплику на кусочки по 1–3 слова с временем пропорционально длине."""
+    words = line["text"].split()
+    chunks, cur = [], []
+    for w_ in words:
+        cur.append(w_)
+        plain = " ".join(cur).replace("*", "")
+        if len(cur) >= 3 or len(plain) >= 18 or re.search(r"[.!?…,:]$", w_):
+            chunks.append(cur)
+            cur = []
+    if cur:
+        chunks.append(cur)
+    total = sum(len(" ".join(c).replace("*", "")) + 3 for c in chunks)
+    t, dur = line["start"], line["end"] - line["start"]
+    out = []
+    for c in chunks:
+        d = dur * (len(" ".join(c).replace("*", "")) + 3) / total
+        out.append((t, t + d, c))
+        t += d
+    return out
+
+
+_sub_cache = {}
+
+
+def subtitle_image(words):
+    key = tuple(words)
+    if key in _sub_cache:
+        return _sub_cache[key]
+    fnt = font(82)
+    # отмечаем слова между *звёздочками*
+    toks, hl = [], False
+    for w_ in words:
+        start = w_.startswith("*")
+        end = w_.rstrip(".,!?…:;»\"").endswith("*")
+        if start:
+            hl = True
+        toks.append((w_.replace("*", ""), hl))
+        if end:
+            hl = False
+    space = fnt.getlength(" ")
+    rows, row, rw = [], [], 0
+    for t, h in toks:
+        tw = fnt.getlength(t)
+        if row and rw + space + tw > W - 90:
+            rows.append(row)
+            row, rw = [], 0
+        row.append((t, h, tw))
+        rw += (space if len(row) > 1 else 0) + tw
+    rows.append(row)
+    lh = 100
+    img = Image.new("RGBA", (W, lh * len(rows) + 20), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    for ri, r in enumerate(rows):
+        total = sum(x[2] for x in r) + space * (len(r) - 1)
+        x = (W - total) / 2
+        for t, h, tw in r:
+            d.text((x, 8 + ri * lh), t, font=fnt, fill=YELLOW if h else (255, 255, 255),
+                   stroke_width=7, stroke_fill=(0, 0, 0))
+            x += tw + space
+    _sub_cache[key] = img
+    return img
+
+
+# --------------------------------------------------------------------------- кадры
+
+def make_base(bg, part_no, parts_total, title):
+    """Фон всего кадра: размытая сцена, заголовок, жёлтые линии."""
+    small = bg.resize((bg.width // 4, bg.height // 4))
+    scale = H / small.height
+    big = small.resize((int(small.width * scale), H))
+    x0 = (big.width - W) // 2
+    back = big.crop((x0, 0, x0 + W, H)).filter(ImageFilter.GaussianBlur(14))
+    back = Image.eval(back, lambda v: int(v * 0.33))
+    d = ImageDraw.Draw(back)
+    label = "ФИНАЛ" if part_no == parts_total else f"ЧАСТЬ {part_no}/{parts_total}"
+    tf = font(76)
+    tlines = wrap(title.upper(), tf, W - 100)[:2]
+    y = BOX_Y - 40 - 92 * len(tlines) - 80
+    draw_centered(d, y, label, font(62), YELLOW, 5)
+    y += 80
+    for ln in tlines:
+        draw_centered(d, y, ln, tf, (255, 255, 255), 6)
+        y += 92
+    for yy in (BOX_Y - 6, BOX_Y + art.SH):
+        d.rectangle((0, yy, W, yy + 5), fill=YELLOW)
+    return back
+
+
+def positions(n):
+    return {1: [0.5], 2: [0.3, 0.7], 3: [0.2, 0.5, 0.8], 4: [0.14, 0.38, 0.62, 0.86]}[n]
+
+
+def render_part(series, part_idx, wav, lines, duration, out_path):
+    part = series["parts"][part_idx]
+    n_parts = len(series["parts"])
+    by_id = {c["id"]: c for c in series["characters"]}
+    hero = series["hero"]
+    level = loudness(wav, FPS)
+    n_frames = int(duration * FPS)
+
+    scenes = part["scenes"]
+    scene_start = {}
+    for ln in lines:
+        scene_start.setdefault(ln["scene"], ln["start"])
+    scene_bounds = []
+    for si in range(len(scenes)):
+        s = 0.0 if si == 0 else scene_start.get(si, duration)
+        e = scene_start.get(si + 1, duration) if si + 1 < len(scenes) else duration
+        scene_bounds.append((s, e))
+
+    bases, bgs = {}, {}
+    for si, sc in enumerate(scenes):
+        bgs[si] = art.background(sc["location"], sc["night"])
+        bases[si] = make_base(bgs[si], part_idx + 1, n_parts, part["title"])
+
+    subs = [c for ln in lines for c in subtitle_chunks(ln)]
+    rnd = random.Random(part_idx)
+    blink_phase = {cid: (rnd.randint(70, 130), rnd.randint(0, 100)) for cid in by_id}
+    mood = {}
+
+    cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+           "-r", str(FPS), "-i", "-", "-i", wav]
+    music = sorted(glob.glob(os.path.join(ROOT, "assets", "music", "*.mp3")))
+    if music:
+        cmd += ["-stream_loop", "-1", "-i", rnd.choice(music),
+                "-filter_complex", "[2:a]volume=0.10[m];[1:a][m]amix=inputs=2:duration=first:normalize=0[a]",
+                "-map", "0:v", "-map", "[a]"]
+    cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", out_path]
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+
+    li = 0
+    for f in range(n_frames):
+        t = f / FPS
+        si = next(i for i, (s, e) in enumerate(scene_bounds) if t < e or i == len(scene_bounds) - 1)
+        sc = scenes[si]
+        s0, s1 = scene_bounds[si]
+        while li + 1 < len(lines) and t >= lines[li + 1]["start"]:
+            li += 1
+        cur = lines[li] if lines[li]["start"] <= t <= lines[li]["end"] + 0.15 else None
+        talking = None
+        if cur and cur["scene"] == si:
+            talking = hero if cur["speaker"] == "narrator" else cur["speaker"]
+            mood[talking] = cur.get("emotion", "neutral")
+
+        # --- сцена
+        scene = bgs[si].copy()
+        ids = sc["characters"]
+        for k, cid in enumerate(ids):
+            ch = by_id[cid]
+            per, ph = blink_phase[cid]
+            blink = (f + ph) % per < 4
+            speaking = (cid == talking and cur and cur["speaker"] != "narrator")
+            amp = level[min(f, len(level) - 1)] if speaking else 0
+            mouth = speaking and amp > 0.18 and (f // 2) % 3 != 2
+            spr = art.character_sprite(ch, mood.get(cid, "neutral"), mouth, blink)
+            bob = -abs(math.sin(t * 2 * math.pi * 1.6)) * 7 if speaking else math.sin(t * 2 + k) * 1.5
+            x = int(positions(len(ids))[k] * art.SW - spr.width / 2)
+            y = int(FEET_Y - spr.height + bob)
+            scene.paste(spr, (x, y), spr)
+        # плавный «наезд камеры»
+        prog = (t - s0) / max(0.1, s1 - s0)
+        z = 1.0 + 0.06 * prog
+        cw, ch_ = art.SW / z, art.SH / z
+        cx0, cy0 = (art.SW - cw) / 2, (art.SH - ch_) * 0.6
+        scene = scene.resize((art.SW, art.SH), Image.BILINEAR, box=(cx0, cy0, cx0 + cw, cy0 + ch_))
+        if t - s0 < 0.18 and si > 0:
+            scene = Image.blend(Image.new("RGB", scene.size), scene, (t - s0) / 0.18)
+
+        frame = bases[si].copy()
+        frame.paste(scene, (0, BOX_Y))
+        d = ImageDraw.Draw(frame)
+        if sc["caption"]:
+            draw_centered(d, BOX_Y + 28, sc["caption"], font(56), YELLOW, 6)
+
+        sub = next((c for c in subs if c[0] <= t < c[1]), None)
+        if sub:
+            im = subtitle_image(sub[2])
+            frame.paste(im, (0, BOX_Y + art.SH + 70), im)
+
+        if t > duration - 1.5:
+            final = part_idx + 1 == n_parts
+            draw_centered(d, BOX_Y + art.SH + 60, "КОНЕЦ" if final else "ПРОДОЛЖЕНИЕ СЛЕДУЕТ...",
+                          font(70), YELLOW, 7)
+            draw_centered(d, BOX_Y + art.SH + 160,
+                          "ПОДПИШИСЬ НА НОВЫЕ ИСТОРИИ" if final else "ПОДПИШИСЬ, ЧТОБЫ НЕ ПРОПУСТИТЬ",
+                          font(44, "ExtraBold"), (255, 255, 255), 5)
+        proc.stdin.write(frame.tobytes())
+    proc.stdin.close()
+    if proc.wait() != 0:
+        raise RuntimeError("ffmpeg упал")
+    return out_path

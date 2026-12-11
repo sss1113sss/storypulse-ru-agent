@@ -1,0 +1,27 @@
+{
+ "series_title": "Тюфяк против всех",
+ "hero": "c1",
+ "characters": [
+  {"id": "c1", "name": "Миша", "gender": "male", "age": "teen", "skin": "light", "hair_style": "spiky", "hair_color": "ginger", "outfit": "hoodie", "shirt_color": "navy", "pants_color": "charcoal", "glasses": false, "beard": false},
+  {"id": "c2", "name": "Кирилл", "gender": "male", "age": "teen", "skin": "tan", "hair_style": "short", "hair_color": "black", "outfit": "tshirt", "shirt_color": "red", "pants_color": "denim", "glasses": false, "beard": false},
+  {"id": "c3", "name": "Мама", "gender": "female", "age": "adult", "skin": "light", "hair_style": "bun", "hair_color": "brown", "outfit": "dress", "shirt_color": "teal", "pants_color": "charcoal", "glasses": true, "beard": false}
+ ],
+ "parts": [
+  {"title": "Надо мной смеялся весь класс",
+   "scenes": [
+    {"location": "classroom", "night": false, "caption": "ПЕРВОЕ СЕНТЯБРЯ", "characters": ["c1", "c2"],
+     "lines": [
+      {"speaker": "narrator", "emotion": "sad", "text": "В новой школе меня в первый же день назвали *Тюфяком*."},
+      {"speaker": "c2", "emotion": "angry", "text": "Эй, Тюфяк, это *моё* место!"},
+      {"speaker": "narrator", "emotion": "sad", "text": "Весь класс *засмеялся*. А я просто молча пересел."}]},
+    {"location": "kitchen", "night": true, "caption": "ВЕЧЕРОМ", "characters": ["c1", "c3"],
+     "lines": [
+      {"speaker": "c3", "emotion": "surprised", "text": "Миша, почему ты такой *грустный*?"},
+      {"speaker": "narrator", "emotion": "sad", "text": "Я не смог сказать маме *правду*."}]},
+    {"location": "garage", "night": true, "caption": "В ГАРАЖЕ", "characters": ["c1"],
+     "lines": [
+      {"speaker": "narrator", "emotion": "surprised", "text": "А ночью в старом гараже я нашёл *папин* ноутбук."},
+      {"speaker": "narrator", "emotion": "scared", "text": "На экране горела одна надпись: *НЕ ОТКРЫВАЙ*."}]}
+   ]}
+ ]
+}

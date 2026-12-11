@@ -1,0 +1,126 @@
+"""Сценарий сериала через Gemini API (бесплатный ключ из Google AI Studio)."""
+import json
+import os
+import random
+import re
+
+from art import LOCATIONS
+
+GENRES = [
+    "месть и преображение (над героем смеялись, он изменился)",
+    "выживание в школе/городе (зомби, блэкаут, буран) — без жестоких подробностей",
+    "бизнес с нуля: подросток зарабатывает и спасает семью",
+    "путешествие во времени: проснулся в другом году",
+    "семейная тайна и неожиданный поворот",
+    "дружба и предательство, потом справедливость",
+    "странная суперсила или необычный предмет",
+    "загадка/детектив в школе или доме",
+    "бедный и богатый поменялись местами",
+    "питомец, который изменил жизнь",
+]
+
+PROMPT = """Ты сценарист популярного русскоязычного YouTube Shorts-канала с мультяшными сериалами
+в стиле «анимированная история от первого лица». Придумай НОВЫЙ сериал из {parts} частей.
+
+Жанр: {genre}.
+Не повторяй эти уже вышедшие сериалы: {history}.
+
+Правила:
+- Рассказ от первого лица (герой — рассказчик, speaker "narrator"), плюс короткие реплики других персонажей.
+- Каждая часть 120–150 слов (≈50–60 секунд озвучки), 3–5 сцен, в сцене 2–4 реплики.
+- Первая фраза каждой части — сильный крючок. Каждая часть кроме последней заканчивается клиффхэнгером.
+- Последняя часть — яркий финал, справедливость или неожиданный поворот.
+- Язык живой, разговорный, короткие предложения. Без мата, без жестокости, без реальных людей и брендов.
+- В каждой реплике выдели ОДНО ключевое слово звёздочками: *слово*.
+- caption — 1–3 слова ЗАГЛАВНЫМИ (место или время сцены), например "ДЕНЬ ЗАПУСКА", "ЧЕРЕЗ НЕДЕЛЮ".
+- location строго из списка: {locations}. night: true/false.
+- emotion строго из: neutral, happy, sad, angry, scared, surprised.
+- Персонажей 2–4. Внешность:
+  age: kid|teen|adult|old; gender: male|female; skin: light|fair|tan|olive|brown|dark;
+  hair_style: short|spiky|curly|long|curly_long|ponytail|bun|bald;
+  outfit: hoodie|tshirt|suit|dress|coat|uniform;
+  hair_color/shirt_color/pants_color — из: black, dark_brown, brown, blonde, ginger, gray, white, blue, navy,
+  light_blue, green, dark_green, olive, purple, pink, yellow, beige, maroon, teal, khaki, denim, charcoal, red, orange;
+  glasses/beard: true/false. Сделай персонажей легко различимыми.
+
+Верни ТОЛЬКО JSON такого вида:
+{{
+  "series_title": "Короткое цепляющее название сериала",
+  "hero": "c1",
+  "characters": [
+    {{"id": "c1", "name": "Миша", "gender": "male", "age": "teen", "skin": "light", "hair_style": "spiky",
+      "hair_color": "ginger", "outfit": "hoodie", "shirt_color": "navy", "pants_color": "charcoal",
+      "glasses": false, "beard": false}}
+  ],
+  "parts": [
+    {{
+      "title": "Название части до 40 символов",
+      "scenes": [
+        {{"location": "classroom", "night": false, "caption": "ПЕРВЫЙ ДЕНЬ", "characters": ["c1", "c2"],
+          "lines": [{{"speaker": "narrator", "emotion": "sad", "text": "В классе меня звали *Тюфяк*."}},
+                    {{"speaker": "c2", "emotion": "angry", "text": "Эй, Тюфяк, *подвинься*!"}}]}}
+      ]
+    }}
+  ]
+}}"""
+
+
+def _client():
+    from google import genai
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key:
+        raise RuntimeError("Нет GEMINI_API_KEY")
+    return genai.Client(api_key=key)
+
+
+def generate_series(history, parts=6):
+    model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+    prompt = PROMPT.format(
+        parts=parts,
+        genre=random.choice(GENRES),
+        history=", ".join(history[-30:]) or "пока нет",
+        locations=", ".join(LOCATIONS),
+    )
+    client = _client()
+    last_err = None
+    for _ in range(3):
+        try:
+            resp = client.models.generate_content(
+                model=model, contents=prompt,
+                config={"response_mime_type": "application/json", "temperature": 1.0},
+            )
+            text = resp.text.strip()
+            text = re.sub(r"^```(json)?|```$", "", text).strip()
+            return validate(json.loads(text), parts)
+        except Exception as e:  # повторяем при битом JSON
+            last_err = e
+            print("Gemini: повтор из-за", repr(e)[:200])
+    raise RuntimeError(f"Не удалось получить сценарий: {last_err}")
+
+
+def validate(s, parts=None):
+    chars = s.get("characters") or []
+    if not chars:
+        raise ValueError("нет персонажей")
+    ids = {c["id"] for c in chars}
+    hero = s.get("hero") if s.get("hero") in ids else chars[0]["id"]
+    s["hero"] = hero
+    for p in s["parts"]:
+        p["title"] = str(p.get("title", "")).strip()[:60]
+        for sc in p["scenes"]:
+            if sc.get("location") not in LOCATIONS:
+                sc["location"] = "home_room"
+            sc["night"] = bool(sc.get("night"))
+            sc["caption"] = str(sc.get("caption", "")).upper()[:28]
+            sc["characters"] = [c for c in sc.get("characters", []) if c in ids][:4] or [hero]
+            for ln in sc["lines"]:
+                if ln.get("speaker") not in ids:
+                    ln["speaker"] = "narrator"
+                # говорящий должен быть в кадре
+                if ln["speaker"] != "narrator" and ln["speaker"] not in sc["characters"]:
+                    sc["characters"] = (sc["characters"] + [ln["speaker"]])[:4]
+    if parts:
+        s["parts"] = s["parts"][:parts]
+    if not s["parts"]:
+        raise ValueError("нет частей")
+    return s
