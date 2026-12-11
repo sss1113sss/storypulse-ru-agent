@@ -74,7 +74,7 @@ def _client():
 
 
 def generate_series(history, parts=6):
-    model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+    model = os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
     prompt = PROMPT.format(
         parts=parts,
         genre=random.choice(GENRES),

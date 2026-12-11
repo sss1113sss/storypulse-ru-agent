@@ -50,7 +50,7 @@ https://aistudio.google.com/apikey → **Create API key** → скопируйт
 |---|---|---|
 | `PARTS_PER_SERIES` | 6 | частей в сериале |
 | `YT_PRIVACY` | public | public / unlisted / private |
-| `GEMINI_MODEL` | gemini-2.5-flash | модель Gemini |
+| `GEMINI_MODEL` | gemini-flash-latest | модель Gemini |
 
 Расписание — в `.github/workflows/publish.yml` (сейчас 09:17, 14:17, 19:17 по Ташкенту).
 
