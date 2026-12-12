@@ -1,40 +1,163 @@
-"""Озвучка: бесплатные русские голоса Microsoft Edge (edge-tts), без ключей и лимитов."""
+"""Озвучка.
+
+1) Gemini TTS — нейросетевые голоса с эмоциями (ключ GEMINI_API_KEY).
+2) Если Gemini недоступен или кончился лимит — бесплатные голоса Microsoft (edge-tts).
+Вся часть озвучивается одним способом, чтобы голоса не прыгали.
+"""
 import asyncio
 import os
 import subprocess
+import time
 import wave
 
 import numpy as np
 
 RATE = 44100
-GAP = 0.18  # пауза между репликами, сек
+GAP = 0.08          # пауза между репликами
+SCENE_GAP = 0.22    # пауза при смене сцены
 
-# голос + высота/скорость по возрасту и полу
-VOICES = {
-    ("male", "kid"): ("ru-RU-DmitryNeural", "+35Hz", "+6%"),
-    ("male", "teen"): ("ru-RU-DmitryNeural", "+15Hz", "+6%"),
-    ("male", "adult"): ("ru-RU-DmitryNeural", "+0Hz", "+3%"),
-    ("male", "old"): ("ru-RU-DmitryNeural", "-12Hz", "-6%"),
-    ("female", "kid"): ("ru-RU-SvetlanaNeural", "+30Hz", "+6%"),
-    ("female", "teen"): ("ru-RU-SvetlanaNeural", "+12Hz", "+6%"),
-    ("female", "adult"): ("ru-RU-SvetlanaNeural", "+0Hz", "+3%"),
-    ("female", "old"): ("ru-RU-SvetlanaNeural", "-15Hz", "-8%"),
+# голоса Gemini по полу и возрасту (несколько на выбор, чтобы персонажи не совпадали)
+GEMINI_VOICES = {
+    ("male", "kid"): ["Puck", "Fenrir"],
+    ("male", "teen"): ["Puck", "Fenrir", "Zubenelgenubi"],
+    ("male", "adult"): ["Orus", "Charon", "Iapetus", "Algenib"],
+    ("male", "old"): ["Algenib", "Charon", "Gacrux"],
+    ("female", "kid"): ["Leda", "Zephyr"],
+    ("female", "teen"): ["Leda", "Zephyr", "Aoede"],
+    ("female", "adult"): ["Kore", "Aoede", "Callirrhoe"],
+    ("female", "old"): ["Gacrux", "Sulafat", "Kore"],
 }
 
+EMOTION_RU = {
+    "neutral": "спокойно и увлечённо, как рассказчик интересной истории",
+    "happy": "радостно, с улыбкой в голосе",
+    "sad": "грустно, тихо, с горечью",
+    "angry": "зло и резко",
+    "scared": "испуганно, взволнованно, почти шёпотом",
+    "surprised": "потрясённо, с сильным удивлением",
+}
 
-def voice_for(ch):
-    return VOICES.get((ch.get("gender", "male"), ch.get("age", "adult")), VOICES[("male", "adult")])
+EDGE_VOICES = {
+    "male": ("ru-RU-DmitryNeural", "+10%"),
+    "female": ("ru-RU-SvetlanaNeural", "+10%"),
+}
 
 
 def clean(text):
     return text.replace("*", "")
 
 
-async def _say(text, voice, pitch, rate, out_mp3):
+def _resample(pcm, src_rate):
+    if src_rate == RATE:
+        return pcm
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-f", "s16le", "-ar", str(src_rate), "-ac", "1", "-i", "-",
+                          "-ar", str(RATE), "-f", "s16le", "-"],
+                         input=pcm.tobytes(), check=True, capture_output=True).stdout
+    return np.frombuffer(raw, np.int16)
+
+
+def _trim(pcm, thr=300):
+    """Обрезает тишину в начале и в конце реплики — так речь звучит бодрее."""
+    idx = np.where(np.abs(pcm) > thr)[0]
+    if len(idx) == 0:
+        return pcm
+    a = max(0, idx[0] - int(0.02 * RATE))
+    b = min(len(pcm), idx[-1] + int(0.06 * RATE))
+    return pcm[a:b]
+
+
+# --------------------------------------------------------------------------- Gemini
+
+def _gemini_models(client):
+    wanted = os.environ.get("GEMINI_TTS_MODEL")
+    names = []
+    try:
+        for m in client.models.list():
+            name = (m.name or "").replace("models/", "")
+            if "tts" in name.lower():
+                names.append(name)
+    except Exception as e:
+        print("TTS: не удалось получить список моделей:", repr(e)[:150])
+
+    def rank(n):
+        lo = n.lower()
+        return ("pro" in lo, "lite" in lo, n)
+    names.sort(key=rank)
+    if wanted:
+        names = [wanted] + [n for n in names if n != wanted]
+    return names or ["gemini-2.5-flash-preview-tts"]
+
+
+def _assign_gemini_voices(characters):
+    used, out = set(), {}
+    for ch in characters:
+        pool = GEMINI_VOICES.get((ch.get("gender", "male"), ch.get("age", "adult")), ["Kore"])
+        v = next((p for p in pool if p not in used), pool[0])
+        used.add(v)
+        out[ch["id"]] = v
+    return out
+
+
+def _gemini_say(client, model, text, voice, emotion):
+    from google.genai import types
+    prompt = f"Прочитай по-русски {EMOTION_RU.get(emotion, EMOTION_RU['neutral'])}, живо и в хорошем темпе:\n{text}"
+    resp = client.models.generate_content(
+        model=model, contents=prompt,
+        config=types.GenerateContentConfig(
+            response_modalities=["AUDIO"],
+            speech_config=types.SpeechConfig(
+                voice_config=types.VoiceConfig(
+                    prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=voice))),
+        ),
+    )
+    part = resp.candidates[0].content.parts[0].inline_data
+    mime = part.mime_type or ""
+    rate = 24000
+    if "rate=" in mime:
+        rate = int(mime.split("rate=")[1].split(";")[0])
+    pcm = np.frombuffer(part.data, np.int16)
+    return _resample(pcm, rate)
+
+
+def _gemini_part(lines, by_id, hero):
+    from story import _client
+    client = _client()
+    voices = _assign_gemini_voices(list(by_id.values()))
+    models = _gemini_models(client)
+    print("TTS модели:", models[:4], "голоса:", voices)
+    delay = float(os.environ.get("GEMINI_TTS_DELAY", "4"))
+    for model in models[:3]:
+        out = []
+        try:
+            for i, ln in enumerate(lines):
+                who = hero if ln["speaker"] == "narrator" else ln["speaker"]
+                for attempt in range(3):
+                    try:
+                        pcm = _gemini_say(client, model, clean(ln["text"]), voices[who], ln.get("emotion"))
+                        break
+                    except Exception as e:
+                        msg = repr(e)
+                        if ("429" in msg or "RESOURCE_EXHAUSTED" in msg) and attempt < 2:
+                            time.sleep(20 * (attempt + 1))
+                            continue
+                        raise
+                out.append(_trim(pcm))
+                if i + 1 < len(lines):
+                    time.sleep(delay)
+            print("Озвучка: Gemini", model)
+            return out
+        except Exception as e:
+            print(f"TTS {model} не сработал:", repr(e)[:200])
+    return None
+
+
+# --------------------------------------------------------------------------- edge-tts
+
+async def _edge_say(text, voice, rate, out_mp3):
     import edge_tts
     for attempt in range(4):
         try:
-            await edge_tts.Communicate(text, voice, pitch=pitch, rate=rate).save(out_mp3)
+            await edge_tts.Communicate(text, voice, rate=rate).save(out_mp3)
             return
         except Exception as e:
             print("edge-tts повтор:", e)
@@ -42,53 +165,79 @@ async def _say(text, voice, pitch, rate, out_mp3):
     raise RuntimeError("edge-tts не отвечает")
 
 
-def _to_pcm(mp3):
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", mp3, "-ac", "1", "-ar", str(RATE),
-                          "-f", "s16le", "-"], check=True, capture_output=True).stdout
-    return np.frombuffer(raw, dtype=np.int16)
+def _edge_part(lines, by_id, hero, workdir):
+    out = []
+    for i, ln in enumerate(lines):
+        who = by_id[hero] if ln["speaker"] == "narrator" else by_id[ln["speaker"]]
+        voice, rate = EDGE_VOICES.get(who.get("gender", "male"), EDGE_VOICES["male"])
+        mp3 = os.path.join(workdir, f"l{i}.mp3")
+        asyncio.run(_edge_say(clean(ln["text"]), voice, rate, mp3))
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", mp3, "-ac", "1", "-ar", str(RATE), "-f", "s16le", "-"],
+                             check=True, capture_output=True).stdout
+        out.append(_trim(np.frombuffer(raw, np.int16)))
+    print("Озвучка: edge-tts")
+    return out
 
 
-def synth_part(part, characters, hero, workdir):
-    """Возвращает (путь к wav, список реплик с start/end и сценой)."""
+def _fake_part(lines):
+    out = []
+    for ln in lines:
+        dur = max(1.0, len(clean(ln["text"])) * 0.06)
+        t = np.arange(int(RATE * dur)) / RATE
+        env = (np.sin(2 * np.pi * 4 * t) > -0.2).astype(float) * 0.3
+        out.append((np.sin(2 * np.pi * 180 * t) * env * 32767 * 0.3).astype(np.int16))
+    return out
+
+
+# --------------------------------------------------------------------------- сборка
+
+def synth_part(part, characters, hero, workdir, seed=0):
+    """Возвращает (wav с голосом, музыкой и эффектами, реплики с таймингом, длительность)."""
+    from sfx import mix
     by_id = {c["id"]: c for c in characters}
     lines = []
     for si, sc in enumerate(part["scenes"]):
         for ln in sc["lines"]:
             lines.append(dict(ln, scene=si))
     os.makedirs(workdir, exist_ok=True)
-    chunks, t = [np.zeros(int(RATE * 0.25), np.int16)], 0.25
-    for i, ln in enumerate(lines):
-        who = by_id[hero] if ln["speaker"] == "narrator" else by_id[ln["speaker"]]
-        voice, pitch, rate = voice_for(who)
-        mp3 = os.path.join(workdir, f"l{i}.mp3")
-        if os.environ.get("FAKE_TTS"):
-            pcm = _fake_voice(clean(ln["text"]))
-        else:
-            asyncio.run(_say(clean(ln["text"]), voice, pitch, rate, mp3))
-            pcm = _to_pcm(mp3)
+
+    clips = None
+    if os.environ.get("FAKE_TTS"):
+        clips = _fake_part(lines)
+    elif os.environ.get("TTS_ENGINE", "gemini") == "gemini" and os.environ.get("GEMINI_API_KEY"):
+        clips = _gemini_part(lines, by_id, hero)
+    if clips is None:
+        clips = _edge_part(lines, by_id, hero, workdir)
+
+    lead = 0.15                      # голос начинается почти сразу — без тишины в начале
+    chunks, t = [np.zeros(int(RATE * lead), np.int16)], lead
+    for i, (ln, pcm) in enumerate(zip(lines, clips)):
         ln["start"] = t
         ln["end"] = t + len(pcm) / RATE
         chunks.append(pcm)
-        gap = GAP * (2.2 if i + 1 < len(lines) and lines[i + 1]["scene"] != ln["scene"] else 1)
+        gap = SCENE_GAP if i + 1 < len(lines) and lines[i + 1]["scene"] != ln["scene"] else GAP
+        if i + 1 == len(lines):
+            gap = 1.8                # хвост под «продолжение следует»
         chunks.append(np.zeros(int(RATE * gap), np.int16))
         t = ln["end"] + gap
-    chunks.append(np.zeros(int(RATE * 1.6), np.int16))  # хвост под «продолжение следует»
-    pcm = np.concatenate(chunks)
-    out = os.path.join(workdir, "voice.wav")
-    with wave.open(out, "wb") as w:
+    voice = np.concatenate(chunks)
+    duration = len(voice) / RATE
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    final = mix(voice, lines, duration, seed, root)
+
+    out = os.path.join(workdir, "voice.wav")         # только голос — для движения рта
+    _write(out, voice)
+    full = os.path.join(workdir, "mix.wav")           # голос + музыка + эффекты
+    _write(full, final)
+    return out, full, lines, duration
+
+
+def _write(path, pcm):
+    with wave.open(path, "wb") as w:
         w.setnchannels(1)
         w.setsampwidth(2)
         w.setframerate(RATE)
         w.writeframes(pcm.tobytes())
-    return out, lines, len(pcm) / RATE
-
-
-def _fake_voice(text):
-    """Для офлайн-теста: «бормотание» нужной длины вместо настоящего голоса."""
-    dur = max(1.0, len(text) * 0.065)
-    t = np.arange(int(RATE * dur)) / RATE
-    env = (np.sin(2 * np.pi * 4 * t) > -0.2).astype(float) * 0.3
-    return (np.sin(2 * np.pi * 180 * t) * env * 32767 * 0.3).astype(np.int16)
 
 
 def loudness(wav_path, fps):

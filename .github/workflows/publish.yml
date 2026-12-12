@@ -6,7 +6,12 @@ on:
     - cron: "17 9 * * *"
     - cron: "47 14 * * *"
     - cron: "47 17 * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: "Тест: загрузить скрытым видео по ссылке, номер части не менять"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -45,7 +50,8 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
           PARTS_PER_SERIES: ${{ vars.PARTS_PER_SERIES || '6' }}
-        run: python agent/main.py
+          PYTHONUNBUFFERED: "1"
+        run: python agent/main.py ${{ inputs.preview && '--preview' || '' }}
 
       - name: Сохранить прогресс
         if: always()

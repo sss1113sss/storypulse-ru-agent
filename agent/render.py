@@ -148,7 +148,7 @@ def positions(n):
     return {1: [0.5], 2: [0.3, 0.7], 3: [0.2, 0.5, 0.8], 4: [0.14, 0.38, 0.62, 0.86]}[n]
 
 
-def render_part(series, part_idx, wav, lines, duration, out_path):
+def render_part(series, part_idx, wav, mix_wav, lines, duration, out_path):
     part = series["parts"][part_idx]
     n_parts = len(series["parts"])
     by_id = {c["id"]: c for c in series["characters"]}
@@ -177,12 +177,7 @@ def render_part(series, part_idx, wav, lines, duration, out_path):
     mood = {}
 
     cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-           "-r", str(FPS), "-i", "-", "-i", wav]
-    music = sorted(glob.glob(os.path.join(ROOT, "assets", "music", "*.mp3")))
-    if music:
-        cmd += ["-stream_loop", "-1", "-i", rnd.choice(music),
-                "-filter_complex", "[2:a]volume=0.10[m];[1:a][m]amix=inputs=2:duration=first:normalize=0[a]",
-                "-map", "0:v", "-map", "[a]"]
+           "-r", str(FPS), "-i", "-", "-i", mix_wav]
     cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", out_path]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
@@ -216,17 +211,39 @@ def render_part(series, part_idx, wav, lines, duration, out_path):
             x = int(positions(len(ids))[k] * art.SW - spr.width / 2)
             y = int(FEET_Y - spr.height + bob)
             scene.paste(spr, (x, y), spr)
-        # плавный «наезд камеры»
+        # --- камера: резкий наезд в начале, медленный наезд по сцене, «удар» на эмоциях
         prog = (t - s0) / max(0.1, s1 - s0)
         z = 1.0 + 0.06 * prog
+        fx, fy = art.SW / 2, art.SH * 0.6
+        if si == 0 and t < 1.2:
+            z += 0.5 * math.exp(-t * 3.0)             # стартуем крупным планом и отъезжаем
+            if ids:
+                hx = positions(len(ids))[ids.index(hero)] if hero in ids else 0.5
+                fx = art.SW * (0.5 + (hx - 0.5) * math.exp(-t * 2))
+                fy = art.SH * (0.36 + 0.24 * (1 - math.exp(-t * 2)))
+        emo = cur.get("emotion") if cur else None
+        if cur and emo in ("scared", "surprised", "angry"):
+            age = t - cur["start"]
+            z += 0.07 * min(1, age / 0.15)
         cw, ch_ = art.SW / z, art.SH / z
-        cx0, cy0 = (art.SW - cw) / 2, (art.SH - ch_) * 0.6
+        cx0 = min(max(fx - cw / 2, 0), art.SW - cw)
+        cy0 = min(max(fy - ch_ * 0.6, 0), art.SH - ch_)
         scene = scene.resize((art.SW, art.SH), Image.BILINEAR, box=(cx0, cy0, cx0 + cw, cy0 + ch_))
         if t - s0 < 0.18 and si > 0:
             scene = Image.blend(Image.new("RGB", scene.size), scene, (t - s0) / 0.18)
+        if t < 0.1:                                     # вспышка в первом кадре
+            scene = Image.blend(Image.new("RGB", scene.size, (255, 255, 255)), scene, t / 0.1)
+        # тряска: в начале и на страшных/злых репликах
+        shake = 0.0
+        if t < 0.45:
+            shake = 14 * (1 - t / 0.45)
+        elif cur and emo in ("scared", "angry", "surprised") and t - cur["start"] < 0.35:
+            shake = 9 * (1 - (t - cur["start"]) / 0.35)
+        sx = int(rnd.uniform(-shake, shake)) if shake else 0
+        sy = int(rnd.uniform(-shake, shake)) if shake else 0
 
         frame = bases[si].copy()
-        frame.paste(scene, (0, BOX_Y))
+        frame.paste(scene, (sx, BOX_Y + sy))
         d = ImageDraw.Draw(frame)
         if sc["caption"]:
             draw_centered(d, BOX_Y + 28, sc["caption"], font(56), YELLOW, 6)
@@ -234,7 +251,13 @@ def render_part(series, part_idx, wav, lines, duration, out_path):
         sub = next((c for c in subs if c[0] <= t < c[1]), None)
         if sub:
             im = subtitle_image(sub[2])
-            frame.paste(im, (0, BOX_Y + art.SH + 70), im)
+            age = t - sub[0]
+            if age < 0.12:                              # субтитр «выпрыгивает»
+                k = 1.18 - 0.18 * age / 0.12
+                big = im.resize((int(im.width * k), int(im.height * k)), Image.BILINEAR)
+                frame.paste(big, ((W - big.width) // 2, BOX_Y + art.SH + 70 - (big.height - im.height) // 2), big)
+            else:
+                frame.paste(im, (0, BOX_Y + art.SH + 70), im)
 
         if t > duration - 1.5:
             final = part_idx + 1 == n_parts
