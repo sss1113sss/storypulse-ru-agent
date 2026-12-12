@@ -45,9 +45,10 @@ def main():
     a = ap.parse_args()
 
     st = load_state()
-    # Страховка от пропусков GitHub: у каждого слота есть второй, запасной запуск через ~25 минут.
+    # Страховка: запуск идёт и от cron-job.org (AUTO_RUN), и от расписания GitHub, плюс запасные через ~25 минут.
     # Если основной уже опубликовал часть недавно, запасной ничего не делает.
-    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and st.get("uploads"):
+    auto = os.environ.get("GITHUB_EVENT_NAME") == "schedule" or os.environ.get("AUTO_RUN") == "true"
+    if auto and st.get("uploads"):
         ago = time.time() - st["uploads"][-1]["time"]
         if ago < 100 * 60:
             print(f"Часть уже вышла {ago / 60:.0f} мин назад — запасной запуск не нужен.")
