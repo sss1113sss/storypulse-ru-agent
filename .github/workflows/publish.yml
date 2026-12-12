@@ -6,6 +6,10 @@ on:
     - cron: "17 9 * * *"
     - cron: "47 14 * * *"
     - cron: "47 17 * * *"
+    # запасные запуски через 25 минут (если GitHub пропустит основной)
+    - cron: "42 9 * * *"
+    - cron: "12 15 * * *"
+    - cron: "12 18 * * *"
   workflow_dispatch:
     inputs:
       preview:
