@@ -13,6 +13,10 @@ import wave
 import numpy as np
 
 RATE = 44100
+
+
+class SkipPart(Exception):
+    """Озвучку сделать не удалось — лучше пропустить выпуск, чем выложить «робота»."""
 GAP = 0.08          # пауза между репликами
 SCENE_GAP = 0.22    # пауза при смене сцены
 
@@ -292,6 +296,8 @@ def synth_part(part, characters, hero, workdir, seed=0):
     elif os.environ.get("TTS_ENGINE", "gemini") == "gemini" and os.environ.get("GEMINI_API_KEY"):
         clips = _gemini_part(lines, by_id, hero)
     if clips is None:
+        if os.environ.get("TTS_ALLOW_EDGE") != "1":
+            raise SkipPart("нейросетевая озвучка сейчас недоступна — выпуск переносится на следующий запуск")
         clips = _edge_part(lines, by_id, hero, workdir)
 
     lead = 0.15                      # голос начинается почти сразу — без тишины в начале

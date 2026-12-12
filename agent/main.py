@@ -67,7 +67,12 @@ def main():
     story.punch_up_hook(s, part)
     work = os.path.join(a.out, "work")
     shutil.rmtree(work, ignore_errors=True)
-    wav, mix_wav, lines, dur = synth_part(part, s["characters"], s["hero"], work, seed=i + len(st["history"]))
+    from tts import SkipPart
+    try:
+        wav, mix_wav, lines, dur = synth_part(part, s["characters"], s["hero"], work, seed=i + len(st["history"]))
+    except SkipPart as e:
+        print("Пропуск:", e)
+        return
     os.makedirs(a.out, exist_ok=True)
     video = os.path.join(a.out, f"part_{i + 1}.mp4")
     t0 = time.time()
