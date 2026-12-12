@@ -128,7 +128,7 @@ def _hair(cr, style, cx, cy, r, col, lw, back):
             fill_stroke(cr, col, lw)
 
 
-def _face(cr, cx, cy, r, emotion, mouth_open, blink, lw):
+def _face(cr, cx, cy, r, emotion, mouth_open, blink, lw, gaze=0):
     ex = 0.36 * r
     ey = cy - 0.02 * r
     er = 0.19 * r
@@ -148,10 +148,10 @@ def _face(cr, cx, cy, r, emotion, mouth_open, blink, lw):
             cr.restore()
             fill_stroke(cr, (1, 1, 1), lw * 0.8)
             pr = 0.09 * r if emotion != "scared" else 0.06 * r
-            cr.arc(x + 0.02 * r, ey + 0.03 * r, pr, 0, 2 * math.pi)
+            cr.arc(x + 0.02 * r + gaze * 0.07 * r, ey + 0.03 * r, pr, 0, 2 * math.pi)
             cr.set_source_rgb(0.12, 0.12, 0.12)
             cr.fill()
-            cr.arc(x + 0.05 * r, ey - 0.01 * r, pr * 0.35, 0, 2 * math.pi)
+            cr.arc(x + 0.05 * r + gaze * 0.07 * r, ey - 0.01 * r, pr * 0.35, 0, 2 * math.pi)
             cr.set_source_rgb(1, 1, 1)
             cr.fill()
         # брови
@@ -201,17 +201,19 @@ def _face(cr, cx, cy, r, emotion, mouth_open, blink, lw):
         cr.stroke()
 
 
-@lru_cache(maxsize=512)
-def _character_cached(key, emotion, mouth_open, blink):
+@lru_cache(maxsize=2048)
+def _character_cached(key, emotion, mouth_open, blink, pose="down", gaze=0, v2=False):
     spec = dict(key)
     age = spec.get("age", "adult")
     if age not in AGE_PROPS:
         age = "adult"
     P = AGE_PROPS[age]
     H = P["h"]
-    W = int(H * 0.62)
-    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H + 6)
+    W = int(H * (0.98 if v2 else 0.62))
+    pad = int(H * 0.16) if v2 else 0          # место над головой для поднятых рук
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H + 6 + pad)
     cr = cairo.Context(surf)
+    cr.translate(0, pad)
     cr.set_line_join(cairo.LINE_JOIN_ROUND)
     lw = max(2.0, H * 0.008)
     cx = W / 2
@@ -253,18 +255,21 @@ def _character_cached(key, emotion, mouth_open, blink):
     # руки
     arm_w = tw * 0.24
     arm_col = shirt if outfit != "tshirt" else skin
-    for s in (-1, 1):
-        ax = cx + s * (tw / 2 + arm_w * 0.35) - arm_w / 2
-        if outfit == "tshirt":
-            rrect(cr, ax, t_top + 4, arm_w, (t_bot - t_top) * 0.35, arm_w * 0.4)
-            fill_stroke(cr, shirt, lw)
-            rrect(cr, ax + 2, t_top + (t_bot - t_top) * 0.3, arm_w - 4, (t_bot - t_top) * 0.62, arm_w * 0.4)
+    if v2:
+        _arms_v2(cr, pose, cx, tw, t_top, t_bot, arm_w, shirt, skin, outfit, lw)
+    else:
+        for s in (-1, 1):
+            ax = cx + s * (tw / 2 + arm_w * 0.35) - arm_w / 2
+            if outfit == "tshirt":
+                rrect(cr, ax, t_top + 4, arm_w, (t_bot - t_top) * 0.35, arm_w * 0.4)
+                fill_stroke(cr, shirt, lw)
+                rrect(cr, ax + 2, t_top + (t_bot - t_top) * 0.3, arm_w - 4, (t_bot - t_top) * 0.62, arm_w * 0.4)
+                fill_stroke(cr, skin, lw)
+            else:
+                rrect(cr, ax, t_top + 4, arm_w, (t_bot - t_top) * 0.9, arm_w * 0.45)
+                fill_stroke(cr, arm_col if outfit != "suit" else shade(shirt, 1.0), lw)
+            cr.arc(ax + arm_w / 2, t_top + (t_bot - t_top) * 0.92 + arm_w * 0.2, arm_w * 0.5, 0, 2 * math.pi)
             fill_stroke(cr, skin, lw)
-        else:
-            rrect(cr, ax, t_top + 4, arm_w, (t_bot - t_top) * 0.9, arm_w * 0.45)
-            fill_stroke(cr, arm_col if outfit != "suit" else shade(shirt, 1.0), lw)
-        cr.arc(ax + arm_w / 2, t_top + (t_bot - t_top) * 0.92 + arm_w * 0.2, arm_w * 0.5, 0, 2 * math.pi)
-        fill_stroke(cr, skin, lw)
 
     # торс
     rrect(cr, cx - tw / 2, t_top, tw, t_bot - t_top, tw * 0.18)
@@ -301,6 +306,10 @@ def _character_cached(key, emotion, mouth_open, blink):
             cr.set_source_rgb(0.95, 0.85, 0.3)
             cr.fill()
 
+    if v2:
+        _shadow(cr, lambda: rrect(cr, cx - tw / 2, t_top, tw, t_bot - t_top, tw * 0.18),
+                cx - tw * 0.25, t_top + (t_bot - t_top) * 0.3, tw * 0.85)
+
     # шея и голова
     rrect(cr, cx - r * 0.28, cy + r * 0.7, r * 0.56, t_top - cy - r * 0.6, 4)
     fill_stroke(cr, shade(skin, 0.92), lw)
@@ -309,6 +318,8 @@ def _character_cached(key, emotion, mouth_open, blink):
         fill_stroke(cr, skin, lw)
     cr.arc(cx, cy, r, 0, 2 * math.pi)
     fill_stroke(cr, skin, lw)
+    if v2:
+        _shadow(cr, lambda: cr.arc(cx, cy, r, 0, 2 * math.pi), cx - 0.22 * r, cy - 0.18 * r, r * 1.02)
     # румянец
     for s in (-1, 1):
         cr.arc(cx + s * 0.55 * r, cy + 0.3 * r, 0.12 * r, 0, 2 * math.pi)
@@ -322,8 +333,15 @@ def _character_cached(key, emotion, mouth_open, blink):
         cr.close_path()
         fill_stroke(cr, hair, lw)
 
-    _face(cr, cx, cy, r, emotion, mouth_open, blink, lw)
+    _face(cr, cx, cy, r, emotion, mouth_open, blink, lw, gaze)
     _hair(cr, style, cx, cy, r, hair, lw, back=False)
+    if v2 and style != "bald":
+        cr.new_path()
+        cr.arc(cx - 0.1 * r, cy - 0.15 * r, r * 0.78, math.pi * 1.25, math.pi * 1.45)
+        cr.set_source_rgba(1, 1, 1, 0.28)
+        cr.set_line_width(lw * 1.6)
+        cr.set_line_cap(cairo.LINE_CAP_ROUND)
+        cr.stroke()
 
     if spec.get("glasses"):
         for s in (-1, 1):
@@ -334,16 +352,88 @@ def _character_cached(key, emotion, mouth_open, blink):
         cr.move_to(cx - 0.09 * r, cy - 0.04 * r)
         cr.line_to(cx + 0.09 * r, cy - 0.04 * r)
         cr.stroke()
-    return surface_to_pil(surf)
+    img = surface_to_pil(surf)
+    img.info["head"] = (cx, cy + pad, r)
+    return img
 
 
-def character_sprite(spec, emotion="neutral", mouth_open=False, blink=False):
+def _shadow(cr, shape, lx, ly, lr):
+    """Мягкая «целевая» тень: всё, что вне светлого круга (lx, ly, lr), чуть темнее."""
+    cr.save()
+    shape()
+    cr.clip()
+    cr.new_path()
+    cr.set_fill_rule(cairo.FILL_RULE_EVEN_ODD)
+    cr.rectangle(-5000, -5000, 10000, 10000)
+    cr.arc(lx, ly, lr, 0, 2 * math.pi)
+    cr.set_source_rgba(0.25, 0.1, 0.2, 0.16)
+    cr.fill()
+    cr.restore()
+
+
+# поза -> (плечо наружу°, сгиб локтя°) для левой и правой руки.
+# 0 — рука вниз, 90 — в сторону, 180 — вверх; сгиб > 0 — предплечье к голове/телу.
+POSES = {
+    "down": ((8, 0), (8, 0)),
+    "wave1": ((8, 0), (150, 0)),
+    "wave2": ((8, 0), (125, 25)),
+    "hands_up": ((135, 0), (135, 0)),
+    "head": ((115, 120), (115, 120)),        # хватается за голову
+    "fists": ((22, 0), (22, 0)),
+    "point_r": ((8, 0), (92, 0)),
+    "point_l": ((92, 0), (8, 0)),
+    "shrug": ((55, 70), (55, 70)),
+    "chin": ((8, 0), (20, 165)),             # задумался: рука у подбородка
+    "cover": ((40, 150), (40, 150)),         # закрывает лицо (грусть/страх)
+}
+
+
+def _arm(cr, sx, sy, angle, bend, side, length, w, sleeve, skin, outfit, lw, fist=False):
+    """Рука из плеча и предплечья. angle — поворот плеча, bend — сгиб в локте."""
+    up = length * 0.52
+    fore = length * 0.5
+    cr.save()
+    cr.translate(sx, sy)
+    cr.rotate(math.radians(angle))
+    col_up = sleeve
+    col_fore = skin if outfit == "tshirt" else sleeve
+    rrect(cr, -w / 2, -w * 0.3, w, up + w * 0.5, w * 0.45)
+    fill_stroke(cr, col_up, lw)
+    cr.translate(0, up)
+    cr.rotate(math.radians(-bend * side))
+    rrect(cr, -w / 2 + (2 if outfit == "tshirt" else 0), -w * 0.4, w - (4 if outfit == "tshirt" else 0),
+          fore + w * 0.4, w * 0.42)
+    fill_stroke(cr, col_fore, lw)
+    if outfit == "tshirt":                      # рукав футболки поверх плеча
+        cr.rotate(math.radians(bend * side))
+        cr.translate(0, -up)
+        rrect(cr, -w / 2 - 1, -w * 0.3, w + 2, up * 0.6, w * 0.45)
+        fill_stroke(cr, sleeve, lw)
+        cr.translate(0, up)
+        cr.rotate(math.radians(-bend * side))
+    cr.arc(0, fore + w * 0.1, w * (0.62 if fist else 0.5), 0, 2 * math.pi)
+    fill_stroke(cr, shade(skin, 0.95) if fist else skin, lw)
+    cr.restore()
+
+
+def _arms_v2(cr, pose, cx, tw, t_top, t_bot, w, shirt, skin, outfit, lw):
+    left, right = POSES.get(pose, POSES["down"])
+    length = (t_bot - t_top) * 0.95
+    for side, (ang, bend) in ((-1, left), (1, right)):
+        sx = cx + side * (tw / 2 - w * 0.15)
+        sy = t_top + w * 0.45
+        # side=-1 (левая): поворот +ang уводит руку влево; правая — наоборот
+        _arm(cr, sx, sy, -side * ang, bend, side, length, w, shirt, skin, outfit, lw, fist=(pose == "fists"))
+
+
+def character_sprite(spec, emotion="neutral", mouth_open=False, blink=False, pose="down", gaze=0, v2=False):
     keys = ("age", "gender", "skin", "hair_color", "hair_style", "shirt_color", "pants_color",
             "outfit", "glasses", "beard")
     key = tuple((k, spec.get(k)) for k in keys)
     if emotion not in ("neutral", "happy", "sad", "angry", "scared", "surprised"):
         emotion = "neutral"
-    return _character_cached(key, emotion, bool(mouth_open), bool(blink))
+    return _character_cached(key, emotion, bool(mouth_open), bool(blink), pose if v2 else "down",
+                             int(gaze) if v2 else 0, bool(v2))
 
 
 # --------------------------------------------------------------------------- локации
@@ -641,3 +731,74 @@ def background(location, night=False):
         _light(cr, SW / 2, -60, 650, 0.22)
     _vignette(cr)
     return surface_to_pil(surf).convert("RGB")
+
+
+# --------------------------------------------------------------------------- значки эмоций над головой
+
+@lru_cache(maxsize=64)
+def emotion_mark(kind, size=90):
+    """«!», «?», капля пота, злость, слеза, искры — рисуются над головой героя."""
+    S = int(size * 1.4)
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, S, S)
+    cr = cairo.Context(surf)
+    cr.set_line_join(cairo.LINE_JOIN_ROUND)
+    cr.set_line_cap(cairo.LINE_CAP_ROUND)
+    c = S / 2
+    lw = size * 0.06
+    if kind in ("!", "!!"):
+        xs = [c] if kind == "!" else [c - size * 0.22, c + size * 0.22]
+        for x in xs:
+            cr.move_to(x - size * 0.12, c - size * 0.5)
+            cr.line_to(x + size * 0.12, c - size * 0.5)
+            cr.line_to(x + size * 0.06, c + size * 0.15)
+            cr.line_to(x - size * 0.06, c + size * 0.15)
+            cr.close_path()
+            fill_stroke(cr, (0.98, 0.82, 0.2), lw)
+            cr.arc(x, c + size * 0.36, size * 0.1, 0, 2 * math.pi)
+            fill_stroke(cr, (0.98, 0.82, 0.2), lw)
+    elif kind == "?":
+        cr.set_line_width(size * 0.16)
+        cr.arc(c, c - size * 0.18, size * 0.24, math.pi * 1.05, math.pi * 2.3)
+        cr.line_to(c, c + size * 0.15)
+        cr.set_source_rgb(*OUTLINE)
+        cr.set_line_width(size * 0.16 + lw * 2)
+        cr.stroke_preserve()
+        cr.set_source_rgb(0.98, 0.82, 0.2)
+        cr.set_line_width(size * 0.16)
+        cr.stroke()
+        cr.arc(c, c + size * 0.38, size * 0.1, 0, 2 * math.pi)
+        fill_stroke(cr, (0.98, 0.82, 0.2), lw)
+    elif kind in ("sweat", "tear"):
+        col = (0.55, 0.8, 1.0)
+        cr.move_to(c, c - size * 0.4)
+        cr.curve_to(c + size * 0.05, c - size * 0.15, c + size * 0.3, c + size * 0.05, c + size * 0.25, c + size * 0.25)
+        cr.curve_to(c + size * 0.2, c + size * 0.45, c - size * 0.2, c + size * 0.45, c - size * 0.25, c + size * 0.25)
+        cr.curve_to(c - size * 0.3, c + size * 0.05, c - size * 0.05, c - size * 0.15, c, c - size * 0.4)
+        cr.close_path()
+        fill_stroke(cr, col, lw)
+        cr.arc(c - size * 0.08, c + size * 0.15, size * 0.06, 0, 2 * math.pi)
+        cr.set_source_rgba(1, 1, 1, 0.8)
+        cr.fill()
+    elif kind == "anger":
+        for sx, sy in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
+            ox, oy = c + sx * size * 0.34, c + sy * size * 0.34
+            ang = math.atan2(-sy, -sx)
+            cr.new_sub_path()
+            cr.arc(ox, oy, size * 0.24, ang - 0.75, ang + 0.75)
+        cr.set_source_rgb(*OUTLINE)
+        cr.set_line_width(size * 0.12 + lw * 2)
+        cr.stroke_preserve()
+        cr.set_source_rgb(0.9, 0.15, 0.15)
+        cr.set_line_width(size * 0.12)
+        cr.stroke()
+    elif kind == "sparkle":
+        for (dx, dy, k) in ((0, 0, 0.42), (0.32, -0.28, 0.2), (-0.3, 0.3, 0.16)):
+            x, y, s_ = c + dx * size, c + dy * size, k * size
+            cr.move_to(x, y - s_)
+            for a in range(1, 8):
+                rr = s_ if a % 2 == 0 else s_ * 0.3
+                ang = -math.pi / 2 + a * math.pi / 4
+                cr.line_to(x + math.cos(ang) * rr, y + math.sin(ang) * rr)
+            cr.close_path()
+            fill_stroke(cr, (1.0, 0.92, 0.45), lw * 0.7)
+    return surface_to_pil(surf)

@@ -15,6 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import story  # noqa: E402
 from render import render_part  # noqa: E402
+import render2  # noqa: E402
 from tts import synth_part  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -37,6 +38,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--sample", action="store_true")
+    ap.add_argument("--style", type=int, default=0, help="принудительно стиль 1 или 2")
     ap.add_argument("--preview", action="store_true",
                     help="загрузить как скрытое видео по ссылке и не двигать номер части")
     ap.add_argument("--out", default=os.path.join(ROOT, "out"))
@@ -50,6 +52,7 @@ def main():
     if not st["series"] or st["next_part"] >= len(st["series"]["parts"]):
         print("Пишу новый сериал…")
         st["series"] = story.generate_series(st["history"], parts_n)
+        st["series"]["style"] = 2          # новые сериалы — живая анимация (render2)
         st["next_part"] = 0
         st["history"].append(st["series"]["series_title"])
         if not a.dry_run:
@@ -68,7 +71,8 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     video = os.path.join(a.out, f"part_{i + 1}.mp4")
     t0 = time.time()
-    render_part(s, i, wav, mix_wav, lines, dur, video)
+    style = a.style or s.get("style", 1)
+    (render2.render_part if style >= 2 else render_part)(s, i, wav, mix_wav, lines, dur, video)
     print(f"Видео готово: {video} ({dur:.1f} c, рендер {time.time() - t0:.0f} c)")
 
     if a.dry_run:

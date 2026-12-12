@@ -12,6 +12,10 @@ on:
         description: "Тест: загрузить скрытым видео по ссылке, номер части не менять"
         type: boolean
         default: false
+      style2:
+        description: "Тест новой анимации (стиль 2) на текущей части"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -51,7 +55,7 @@ jobs:
           YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
           PARTS_PER_SERIES: ${{ vars.PARTS_PER_SERIES || '6' }}
           PYTHONUNBUFFERED: "1"
-        run: python agent/main.py ${{ inputs.preview && '--preview' || '' }}
+        run: python agent/main.py ${{ inputs.preview && '--preview' || '' }} ${{ inputs.style2 && '--style 2' || '' }}
 
       - name: Сохранить прогресс
         if: always()
