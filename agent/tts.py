@@ -124,39 +124,112 @@ def _gemini_say(client, model, text, voice, emotion):
     return _resample(pcm, rate)
 
 
+def _split_by_pauses(pcm, texts):
+    """Режет аудио с несколькими фразами на куски по самым длинным паузам рядом с ожидаемыми местами."""
+    n = len(texts)
+    if n == 1:
+        return [_trim(pcm)]
+    hop = int(0.01 * RATE)
+    frames = len(pcm) // hop
+    en = np.abs(pcm[: frames * hop].astype(np.float32)).reshape(frames, hop).mean(axis=1)
+    quiet = en < max(120.0, np.percentile(en, 60) * 0.12)
+    # список пауз: (начало, конец) в кадрах по 10 мс
+    gaps, i = [], 0
+    while i < frames:
+        if quiet[i]:
+            j = i
+            while j < frames and quiet[j]:
+                j += 1
+            if j - i >= 12:
+                gaps.append((i, j))
+            i = j
+        else:
+            i += 1
+    voiced = np.where(~quiet)[0]
+    if len(voiced) == 0:
+        raise RuntimeError("пустая озвучка")
+    a0, a1 = voiced[0], voiced[-1]
+    lens = np.array([len(t) + 4 for t in texts], dtype=float)
+    cum = np.cumsum(lens)[:-1] / lens.sum()
+    cuts, used = [], set()
+    for k, c in enumerate(cum):
+        exp = a0 + c * (a1 - a0)
+        win = (a1 - a0) * lens[k] / lens.sum() * 0.6 + 40
+        cand = [(g1 - g0, gi) for gi, (g0, g1) in enumerate(gaps)
+                if gi not in used and abs((g0 + g1) / 2 - exp) < win and (not cuts or g0 > cuts[-1])]
+        if not cand:
+            raise RuntimeError("не нашёл паузу между фразами")
+        _, gi = max(cand)
+        used.add(gi)
+        cuts.append((gaps[gi][0] + gaps[gi][1]) // 2)
+    pieces, prev = [], 0
+    for c in cuts + [frames]:
+        pieces.append(_trim(pcm[prev * hop: c * hop]))
+        prev = c
+    return pieces
+
+
+def _gemini_batch(client, model, texts, voice, emotions):
+    """Одна просьба на персонажа: все его фразы с паузами между ними."""
+    joined = "\n\n".join(texts)
+    if "2.5" in model:
+        moods = ", ".join(sorted({EMOTION_RU.get(e, EMOTION_RU["neutral"]).split(",")[0] for e in emotions}))
+        prompt = ("Прочитай по-русски живо, эмоционально и в хорошем темпе. Это реплики героя мультфильма; "
+                  f"настроение по ходу: {moods}. Между фразами делай паузу в одну секунду.\n\n{joined}")
+    else:
+        prompt = "\n\n...\n\n".join(texts)
+    from google.genai import types
+    resp = client.models.generate_content(
+        model=model, contents=prompt,
+        config=types.GenerateContentConfig(
+            response_modalities=["AUDIO"],
+            speech_config=types.SpeechConfig(
+                voice_config=types.VoiceConfig(
+                    prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=voice))),
+        ),
+    )
+    part = resp.candidates[0].content.parts[0].inline_data
+    mime = part.mime_type or ""
+    rate = int(mime.split("rate=")[1].split(";")[0]) if "rate=" in mime else 24000
+    return _resample(np.frombuffer(part.data, np.int16), rate)
+
+
 def _gemini_part(lines, by_id, hero):
     from story import _client
     client = _client()
     voices = _assign_gemini_voices(list(by_id.values()))
     models = _gemini_models(client)
     print("TTS модели:", models[:4], "голоса:", voices)
-    delay = float(os.environ.get("GEMINI_TTS_DELAY", "4"))
+    # группируем реплики по тому, кто говорит
+    groups = {}
+    for i, ln in enumerate(lines):
+        who = hero if ln["speaker"] == "narrator" else ln["speaker"]
+        groups.setdefault(who, []).append(i)
     for model in models[:3]:
-        out = []
         try:
-            for i, ln in enumerate(lines):
-                who = hero if ln["speaker"] == "narrator" else ln["speaker"]
-                for attempt in range(3):
+            out = [None] * len(lines)
+            for who, idx in groups.items():
+                texts = [clean(lines[i]["text"]) for i in idx]
+                emos = [lines[i].get("emotion", "neutral") for i in idx]
+                pieces = None
+                for attempt in range(2):
                     try:
-                        pcm = _gemini_say(client, model, clean(ln["text"]), voices[who], ln.get("emotion"))
+                        pcm = _gemini_batch(client, model, texts, voices[who], emos)
+                        expect = sum(max(1.0, len(t) * 0.075) for t in texts) + 1.0 * len(texts)
+                        if len(pcm) / RATE > expect * 2.0 + 2:
+                            raise RuntimeError(f"подозрительно длинная озвучка {len(pcm) / RATE:.0f} c")
+                        pieces = _split_by_pauses(pcm, texts)
                         break
                     except Exception as e:
                         msg = repr(e)
-                        if "RESOURCE_EXHAUSTED" in msg and ("per day" in msg.lower() or "PerDay" in msg):
-                            raise                      # дневной лимит — сразу к следующей модели
-                        if ("429" in msg or "RESOURCE_EXHAUSTED" in msg) and attempt < 2:
-                            time.sleep(20 * (attempt + 1))
-                            continue
-                        raise
-                pcm = _trim(pcm)
-                # защита: если звука сильно больше, чем текста, модель прочитала лишнее
-                expect = max(1.2, len(clean(ln["text"])) * 0.075)
-                if len(pcm) / RATE > expect * 2.2 + 1.0:
-                    raise RuntimeError(f"подозрительно длинная озвучка: {len(pcm) / RATE:.1f} c при ожидаемых {expect:.1f} c")
-                out.append(pcm)
-                if i + 1 < len(lines):
-                    time.sleep(delay)
-            print("Озвучка: Gemini", model)
+                        if "RESOURCE_EXHAUSTED" in msg or attempt == 1:
+                            raise
+                        print("TTS повтор:", msg[:150])
+                        time.sleep(5)
+                for i, p in zip(idx, pieces):
+                    out[i] = p
+                time.sleep(2)
+            print("Озвучка: Gemini", model, f"({len(groups)} запроса)")
             return out
         except Exception as e:
             print(f"TTS {model} не сработал:", repr(e)[:200])
