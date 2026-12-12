@@ -64,6 +64,7 @@ jobs:
           PARTS_PER_SERIES: ${{ vars.PARTS_PER_SERIES || '6' }}
           PYTHONUNBUFFERED: "1"
           AUTO_RUN: ${{ inputs.auto || 'false' }}
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
         run: python agent/main.py ${{ inputs.preview && '--preview' || '' }} ${{ inputs.style2 && '--style 2' || '' }}
 
       - name: Сохранить прогресс
