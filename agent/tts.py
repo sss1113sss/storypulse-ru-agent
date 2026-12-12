@@ -308,7 +308,7 @@ def synth_part(part, characters, hero, workdir, seed=0):
         chunks.append(pcm)
         gap = SCENE_GAP if i + 1 < len(lines) and lines[i + 1]["scene"] != ln["scene"] else GAP
         if i + 1 == len(lines):
-            gap = 1.8                # хвост под «продолжение следует»
+            gap = 1.3                # короткий хвост под «продолжение следует» (меньше потерь удержания)
         chunks.append(np.zeros(int(RATE * gap), np.int16))
         t = ln["end"] + gap
     voice = np.concatenate(chunks)

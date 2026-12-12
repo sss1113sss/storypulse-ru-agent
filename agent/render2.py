@@ -269,7 +269,7 @@ def render_part(series, part_idx, wav, mix_wav, lines, duration, out_path):
             else:
                 frame.paste(im, (0, BOX_Y + art.SH + 70), im)
 
-        if t > duration - 1.5:
+        if t > duration - 1.2:
             final = part_idx + 1 == n_parts
             draw_centered(d, BOX_Y + art.SH + 60, "КОНЕЦ" if final else "ПРОДОЛЖЕНИЕ СЛЕДУЕТ...",
                           font(70), YELLOW, 7)
