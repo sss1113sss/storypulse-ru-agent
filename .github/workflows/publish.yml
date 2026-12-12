@@ -20,6 +20,10 @@ on:
         description: "Тест новой анимации (стиль 2) на текущей части"
         type: boolean
         default: false
+      auto:
+        description: "Автозапуск от cron-job.org (защита от дублей)"
+        type: string
+        default: "false"
 
 permissions:
   contents: write
@@ -59,6 +63,7 @@ jobs:
           YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
           PARTS_PER_SERIES: ${{ vars.PARTS_PER_SERIES || '6' }}
           PYTHONUNBUFFERED: "1"
+          AUTO_RUN: ${{ inputs.auto || 'false' }}
         run: python agent/main.py ${{ inputs.preview && '--preview' || '' }} ${{ inputs.style2 && '--style 2' || '' }}
 
       - name: Сохранить прогресс
