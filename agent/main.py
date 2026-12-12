@@ -45,6 +45,13 @@ def main():
     a = ap.parse_args()
 
     st = load_state()
+    # Страховка от пропусков GitHub: у каждого слота есть второй, запасной запуск через ~25 минут.
+    # Если основной уже опубликовал часть недавно, запасной ничего не делает.
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and st.get("uploads"):
+        ago = time.time() - st["uploads"][-1]["time"]
+        if ago < 100 * 60:
+            print(f"Часть уже вышла {ago / 60:.0f} мин назад — запасной запуск не нужен.")
+            return
     parts_n = int(os.environ.get("PARTS_PER_SERIES", "6"))
     if a.sample:
         with open(os.path.join(ROOT, "sample_series.json"), encoding="utf-8") as f:
