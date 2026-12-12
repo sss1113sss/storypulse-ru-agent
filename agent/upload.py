@@ -43,3 +43,34 @@ def upload(path, title, description, tags):
     while resp is None:
         _, resp = req.next_chunk()
     return resp["id"]
+
+
+# --------------------------------------------------------------------------- навык 6: плейлист на сериал
+
+def ensure_playlist(series):
+    """Создаёт плейлист сериала один раз. Нужен доступ youtube (не только upload) — иначе тихо пропускаем."""
+    if series.get("playlist_id"):
+        return series["playlist_id"]
+    try:
+        body = {"snippet": {"title": f"{series['series_title']} — все серии",
+                            "description": f"Мультсериал «{series['series_title']}» по порядку, все части.",
+                            "defaultLanguage": "ru"},
+                "status": {"privacyStatus": "public"}}
+        pl = youtube().playlists().insert(part="snippet,status", body=body).execute()
+        series["playlist_id"] = pl["id"]
+        print("Плейлист создан:", pl["id"])
+        return pl["id"]
+    except Exception as e:
+        print("Плейлист пропущен (нужен расширенный доступ к каналу):", repr(e)[:150])
+        return None
+
+
+def add_to_playlist(playlist_id, video_id):
+    if not playlist_id:
+        return
+    try:
+        youtube().playlistItems().insert(part="snippet", body={"snippet": {
+            "playlistId": playlist_id, "resourceId": {"kind": "youtube#video", "videoId": video_id}}}).execute()
+        print("Добавлено в плейлист.")
+    except Exception as e:
+        print("Не удалось добавить в плейлист:", repr(e)[:150])

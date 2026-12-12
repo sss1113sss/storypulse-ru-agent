@@ -126,7 +126,7 @@ def render_part(series, part_idx, wav, mix_wav, lines, duration, out_path):
     bgs, bases, fx = {}, {}, {}
     for si, sc in enumerate(scenes):
         bgs[si] = art.background(sc["location"], sc["night"])
-        bases[si] = make_base(bgs[si], part_idx + 1, n_parts, part["title"])
+        bases[si] = make_base(bgs[si], part_idx + 1, n_parts, part["title"], brand=True)
         if sc["night"] and sc["location"] in OUTDOOR:
             fx[si] = Particles(rnd, "rain")
         else:

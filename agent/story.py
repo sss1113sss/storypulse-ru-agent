@@ -25,6 +25,10 @@ PROMPT = """Ты сценарист популярного русскоязыч�
 Жанр: {genre}.
 Цель: чтобы зритель не пролистал первые 2 секунды и досмотрел до конца, а потом ждал следующую часть.
 Не повторяй эти уже вышедшие сериалы: {history}.
+{competitors}
+Все сериалы канала происходят в одном вымышленном городе — {city}. Это фирменная «вселенная» канала:
+изредка (не в каждой части) упоминай место, людей или события из прошлых сериалов, но так,
+чтобы новому зрителю всё было понятно без них.
 
 Правила:
 - Рассказ от первого лица (герой — рассказчик, speaker "narrator"), плюс короткие реплики других персонажей.
@@ -106,12 +110,20 @@ def _available_models(client):
     return names
 
 
-def generate_series(history, parts=6):
+def generate_series(history, parts=6, competitors_text="", city="Тихоморск"):
+    comp = ""
+    if competitors_text:
+        comp = ("Вот что сейчас лучше всего смотрят у похожих каналов (названия и просмотры):\n"
+                f"{competitors_text}\n"
+                "Пойми, какие завязки и эмоции там работают, и придумай СВОЮ историю на этой основе — "
+                "с новым поворотом, которого у них ещё не было. Не копируй сюжеты и названия.")
     prompt = PROMPT.format(
         parts=parts,
         genre=random.choice(GENRES),
         history=", ".join(history[-30:]) or "пока нет",
         locations=", ".join(LOCATIONS),
+        competitors=comp,
+        city=city,
     )
     client = _client()
     wanted = os.environ.get("GEMINI_MODEL") or "gemini-flash-latest"
@@ -193,3 +205,90 @@ def punch_up_hook(series, part):
             return
         except Exception as e:
             print("Крючок: модель", model, "не сработала:", repr(e)[:150])
+
+
+# --------------------------------------------------------------------------- навык 2: редактор
+
+EDITOR_PROMPT = """Ты строгий главный редактор вирусного канала мультсериалов в YouTube Shorts.
+Перед тобой черновик сериала в JSON. Улучши его, сохранив тот же JSON-формат, тех же персонажей (id и внешность),
+те же части, сцены и location. Что сделать:
+- первая реплика каждой части — шокирующий крючок до 8 слов (без «однажды», «привет», «в прошлой части»);
+- вычеркни «воду», объяснения и повторы; реплики 4–14 слов, разговорные, живые, с эмоцией;
+- в каждой части каждые 4–6 секунд — новое событие, поворот или резкая реплика;
+- концовка каждой части (кроме последней) — сильный клиффхэнгер; финал — яркая развязка;
+- в каждой реплике ровно одно ключевое слово в *звёздочках*;
+- объём части 75–95 слов.
+Верни ТОЛЬКО исправленный JSON.
+
+Черновик:
+{draft}"""
+
+
+def _gen(prompt, as_json=False, temperature=0.9):
+    client = _client()
+    wanted = os.environ.get("GEMINI_MODEL") or "gemini-flash-latest"
+    last = None
+    for model in [wanted] + [m for m in _available_models(client) if m != wanted][:3]:
+        try:
+            cfg = {"temperature": temperature}
+            if as_json:
+                cfg["response_mime_type"] = "application/json"
+            r = client.models.generate_content(model=model, contents=prompt, config=cfg)
+            t = r.text.strip()
+            if as_json:
+                t = re.sub(r"^```(json)?|```$", "", t).strip()
+                return json.loads(t)
+            return t
+        except Exception as e:
+            last = e
+            print("Gemini", model, "не сработал:", repr(e)[:150])
+    raise RuntimeError(f"Gemini недоступен: {last}")
+
+
+def refine_series(s):
+    """Второй проход: редактор усиливает крючки, темп и клиффхэнгеры. При сбое — оставляет черновик."""
+    try:
+        draft = {k: s[k] for k in ("series_title", "hero", "characters", "parts")}
+        better = _gen(EDITOR_PROMPT.format(draft=json.dumps(draft, ensure_ascii=False)), as_json=True, temperature=0.7)
+        if len(better.get("parts", [])) != len(s["parts"]):
+            raise ValueError("редактор изменил число частей")
+        better["characters"] = s["characters"]          # внешность героев не трогаем
+        better["hero"] = s["hero"]
+        out = validate(better, len(s["parts"]))
+        print("Редактор улучшил сценарий.")
+        return out
+    except Exception as e:
+        print("Редактор пропущен:", repr(e)[:200])
+        return s
+
+
+# --------------------------------------------------------------------------- навык 3: названия
+
+TITLES_PROMPT = """Ты придумываешь названия для YouTube Shorts мультсериала «{title}» на русском.
+Названия должны цеплять в ленте: интрига, конфликт, эмоция, недосказанность, можно 1 эмодзи в конце.
+До 70 символов каждое. Не раскрывай развязку. Номер части писать не нужно.
+{examples}
+Части сериала (по порядку, с кратким содержанием):
+{parts}
+Верни JSON-массив строк — по одному названию на каждую часть, в том же порядке."""
+
+
+def make_titles(s, competitors_text=""):
+    ex = ""
+    if competitors_text:
+        ex = ("Вот названия, которые лучше всего работают у похожих каналов — возьми их стиль и приёмы, "
+              "но не копируй:\n" + competitors_text)
+    parts = "\n".join(
+        f"{i + 1}. {p['title']}: " + " ".join(l["text"].replace("*", "") for sc in p["scenes"][:2] for l in sc["lines"][:2])
+        for i, p in enumerate(s["parts"]))
+    try:
+        titles = _gen(TITLES_PROMPT.format(title=s["series_title"], examples=ex, parts=parts), as_json=True)
+        if isinstance(titles, dict):
+            titles = next(iter(titles.values()))
+        for p, t in zip(s["parts"], titles):
+            t = str(t).strip().strip("«»\"")
+            if 5 <= len(t) <= 80:
+                p["yt_title"] = t
+        print("Названия:", [p.get("yt_title") for p in s["parts"]])
+    except Exception as e:
+        print("Названия по шаблону:", repr(e)[:150])

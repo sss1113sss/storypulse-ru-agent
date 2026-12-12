@@ -59,7 +59,12 @@ def main():
             st = {"series": story.validate(json.load(f)), "next_part": 0, "history": [], "uploads": []}
     if not st["series"] or st["next_part"] >= len(st["series"]["parts"]):
         print("Пишу новый сериал…")
-        st["series"] = story.generate_series(st["history"], parts_n)
+        from competitors import as_text, load_config, top_videos
+        cfg = load_config()
+        comp = as_text(top_videos())                                  # навык 1: разбор конкурентов
+        st["series"] = story.generate_series(st["history"], parts_n, comp, cfg.get("universe_city", "Тихоморск"))
+        st["series"] = story.refine_series(st["series"])               # навык 2: редактор
+        story.make_titles(st["series"], comp)                          # навык 3: названия
         st["series"]["style"] = 2          # новые сериалы — живая анимация (render2)
         st["next_part"] = 0
         st["history"].append(st["series"]["series_title"])
@@ -93,18 +98,32 @@ def main():
     if a.preview:
         os.environ["YT_PRIVACY"] = "unlisted"
     from upload import upload
+    from competitors import load_config
+    from upload import add_to_playlist, ensure_playlist
+    cfg = load_config()
     label = "ФИНАЛ" if i + 1 == n else f"Часть {i + 1}"
-    title = f"{s['series_title']} — {label}: {part['title']}"
+    if part.get("yt_title"):                                           # навык 3
+        title = f"{part['yt_title']} | {s['series_title']}, {label.lower()}"
+    else:
+        title = f"{s['series_title']} — {label}: {part['title']}"
     if len(title) > 90:
         title = title[:90].rsplit(" ", 1)[0]
     title += " #shorts"
     if a.preview:
         title = "[ТЕСТ] " + title
-    desc = (f"{s['series_title']} — часть {i + 1} из {n}.\n"
-            f"Все части сериала — на канале. Подпишись, чтобы не пропустить продолжение!\n\n"
-            f"#shorts #история #мультик #анимация #сериал")
-    vid = upload(video, title, desc, ["история", "мультик", "анимация", "сериал", "shorts",
+    had_playlist = bool(s.get("playlist_id"))
+    playlist = None if a.preview else ensure_playlist(s)               # навык 6
+    if playlist and not had_playlist:                                  # добавляем уже вышедшие части сериала
+        for u in st["uploads"]:
+            if s["series_title"] in u["title"]:
+                add_to_playlist(playlist, u["id"])
+    desc = (f"«{s['series_title']}» — часть {i + 1} из {n}. {part['title']}.\n"
+            + (f"Все серии по порядку: https://www.youtube.com/playlist?list={playlist}\n" if playlist else "")
+            + "\n" + cfg.get("description_footer", "") + "\n\n"   # навык 4
+            + "#shorts #история #мультик #анимация #сериал #чтоесли")
+    vid = upload(video, title, desc, ["история", "мультик", "анимация", "сериал", "shorts", "что если",
                                       s["series_title"]])
+    add_to_playlist(playlist, vid)
     print("Опубликовано: https://youtube.com/shorts/" + vid)
     if a.preview:
         print("Тестовый (скрытый) ролик, номер части не меняю.")

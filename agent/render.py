@@ -121,7 +121,7 @@ def subtitle_image(words):
 
 # --------------------------------------------------------------------------- кадры
 
-def make_base(bg, part_no, parts_total, title):
+def make_base(bg, part_no, parts_total, title, brand=False):
     """Фон всего кадра: размытая сцена, заголовок, жёлтые линии."""
     small = bg.resize((bg.width // 4, bg.height // 4))
     scale = H / small.height
@@ -141,7 +141,22 @@ def make_base(bg, part_no, parts_total, title):
         y += 92
     for yy in (BOX_Y - 6, BOX_Y + art.SH):
         d.rectangle((0, yy, W, yy + 5), fill=YELLOW)
+    if not brand:
+        return back
+    # навык 5: фирменный знак канала — узнаваемый стиль во всех роликах
+    bf = font(40)
+    label_b = "ЧТО ЕСЛИ"
+    bw = bf.getlength(label_b) + 50
+    bx, by = (W - bw) / 2, y_brand(len(tlines))
+    d.rounded_rectangle((bx - 18, by - 10, bx + bw + 18, by + 54), radius=30, fill=(38, 26, 70), outline=YELLOW, width=3)
+    d.text((bx, by), label_b, font=bf, fill=(255, 255, 255))
+    d.text((bx + bf.getlength(label_b) + 8, by - 4), "?", font=font(48), fill=YELLOW)
     return back
+
+
+def y_brand(n_title_lines):
+    """Знак ставим над блоком «ЧАСТЬ … / название»."""
+    return BOX_Y - 40 - 92 * n_title_lines - 80 - 95
 
 
 def positions(n):
