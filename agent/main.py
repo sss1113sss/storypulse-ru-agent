@@ -50,7 +50,7 @@ def main():
     auto = os.environ.get("GITHUB_EVENT_NAME") == "schedule" or os.environ.get("AUTO_RUN") == "true"
     if auto and st.get("uploads"):
         ago = time.time() - st["uploads"][-1]["time"]
-        if ago < 100 * 60:
+        if ago < 50 * 60:
             print(f"Часть уже вышла {ago / 60:.0f} мин назад — запасной запуск не нужен.")
             return
     parts_n = int(os.environ.get("PARTS_PER_SERIES", "6"))
