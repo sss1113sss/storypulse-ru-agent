@@ -81,7 +81,7 @@ def _gemini_models(client):
 
     def rank(n):
         lo = n.lower()
-        return ("pro" in lo, "lite" in lo, n)
+        return ("pro" in lo, "lite" in lo, "2.5" not in lo, n)   # проверенная 2.5 первой
     names.sort(key=rank)
     if wanted:
         names = [wanted] + [n for n in names if n != wanted]
@@ -100,7 +100,12 @@ def _assign_gemini_voices(characters):
 
 def _gemini_say(client, model, text, voice, emotion):
     from google.genai import types
-    prompt = f"Прочитай по-русски {EMOTION_RU.get(emotion, EMOTION_RU['neutral'])}, живо и в хорошем темпе:\n{text}"
+    if "2.5" in model:
+        # модели 2.5 понимают указание стиля и не читают его вслух
+        prompt = f"Прочитай по-русски {EMOTION_RU.get(emotion, EMOTION_RU['neutral'])}, живо и в хорошем темпе:\n{text}"
+    else:
+        # новые модели читают всё, что им дали, — отдаём только текст реплики
+        prompt = text
     resp = client.models.generate_content(
         model=model, contents=prompt,
         config=types.GenerateContentConfig(
@@ -137,11 +142,18 @@ def _gemini_part(lines, by_id, hero):
                         break
                     except Exception as e:
                         msg = repr(e)
+                        if "RESOURCE_EXHAUSTED" in msg and ("per day" in msg.lower() or "PerDay" in msg):
+                            raise                      # дневной лимит — сразу к следующей модели
                         if ("429" in msg or "RESOURCE_EXHAUSTED" in msg) and attempt < 2:
                             time.sleep(20 * (attempt + 1))
                             continue
                         raise
-                out.append(_trim(pcm))
+                pcm = _trim(pcm)
+                # защита: если звука сильно больше, чем текста, модель прочитала лишнее
+                expect = max(1.2, len(clean(ln["text"])) * 0.075)
+                if len(pcm) / RATE > expect * 2.2 + 1.0:
+                    raise RuntimeError(f"подозрительно длинная озвучка: {len(pcm) / RATE:.1f} c при ожидаемых {expect:.1f} c")
+                out.append(pcm)
                 if i + 1 < len(lines):
                     time.sleep(delay)
             print("Озвучка: Gemini", model)
