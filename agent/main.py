@@ -47,7 +47,12 @@ def main():
     st = load_state()
     # Страховка: запуск идёт и от cron-job.org (AUTO_RUN), и от расписания GitHub, плюс запасные через ~25 минут.
     # Если основной уже опубликовал часть недавно, запасной ничего не делает.
-    auto = os.environ.get("GITHUB_EVENT_NAME") == "schedule" or os.environ.get("AUTO_RUN") == "true"
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule":
+        # Встроенный cron GitHub срабатывает с опозданием на часы и даёт лишние выпуски.
+        # Расписание ведёт cron-job.org (workflow_dispatch с auto=true).
+        print("Запуск по cron GitHub пропущен — расписание ведёт cron-job.org.")
+        return
+    auto = os.environ.get("AUTO_RUN") == "true"
     if auto and st.get("uploads"):
         ago = time.time() - st["uploads"][-1]["time"]
         if ago < 50 * 60:
