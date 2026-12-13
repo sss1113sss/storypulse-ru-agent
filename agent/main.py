@@ -83,6 +83,7 @@ def main():
     print(f"«{s['series_title']}» — часть {i + 1}/{n}: {part['title']}")
 
     story.punch_up_hook(s, part)
+    story.add_recap(s, i)
     work = os.path.join(a.out, "work")
     shutil.rmtree(work, ignore_errors=True)
     from tts import SkipPart
@@ -108,7 +109,7 @@ def main():
     cfg = load_config()
     label = "ФИНАЛ" if i + 1 == n else f"Часть {i + 1}"
     if part.get("yt_title"):                                           # навык 3
-        title = f"{part['yt_title']} | {s['series_title']}, {label.lower()}"
+        title = part["yt_title"]                                   # номер части — только в описании
     else:
         title = f"{s['series_title']} — {label}: {part['title']}"
     if len(title) > 90:
