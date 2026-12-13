@@ -1,6 +1,6 @@
 {
  "series": {
-  "series_title": "Чужой паспорт",
+  "series_title": "Что если за окном минус 60?",
   "hero": "c1",
   "characters": [
    {
@@ -8,625 +8,570 @@
     "name": "Артём",
     "gender": "male",
     "age": "teen",
-    "skin": "light",
-    "hair_style": "curly",
+    "skin": "fair",
+    "hair_style": "short",
     "hair_color": "dark_brown",
     "outfit": "hoodie",
-    "shirt_color": "orange",
-    "pants_color": "denim",
-    "glasses": false,
+    "shirt_color": "teal",
+    "pants_color": "charcoal",
+    "glasses": true,
     "beard": false
    },
    {
     "id": "c2",
-    "name": "Елена",
-    "gender": "female",
-    "age": "adult",
-    "skin": "fair",
-    "hair_style": "ponytail",
+    "name": "Марк",
+    "gender": "male",
+    "age": "teen",
+    "skin": "tan",
+    "hair_style": "spiky",
     "hair_color": "blonde",
-    "outfit": "dress",
-    "shirt_color": "teal",
-    "pants_color": "beige",
+    "outfit": "tshirt",
+    "shirt_color": "red",
+    "pants_color": "black",
     "glasses": false,
     "beard": false
    },
    {
     "id": "c3",
-    "name": "Виктор",
-    "gender": "male",
-    "age": "adult",
-    "skin": "olive",
-    "hair_style": "short",
-    "hair_color": "black",
-    "outfit": "coat",
-    "shirt_color": "charcoal",
-    "pants_color": "black",
-    "glasses": true,
-    "beard": true
+    "name": "Алиса",
+    "gender": "female",
+    "age": "teen",
+    "skin": "light",
+    "hair_style": "ponytail",
+    "hair_color": "ginger",
+    "outfit": "hoodie",
+    "shirt_color": "yellow",
+    "pants_color": "denim",
+    "glasses": false,
+    "beard": false
    }
   ],
   "parts": [
    {
-    "title": "Находка в подвале",
+    "title": "Ледяная ловушка",
     "scenes": [
      {
-      "location": "basement",
+      "location": "classroom",
       "night": false,
-      "caption": "СТАРЫЙ ПОДВАЛ",
+      "caption": "УРОК ФИЗИКИ",
       "characters": [
-       "c1"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "surprised",
-        "text": "Вся моя жизнь оказалась сплошным обманом из-за одного шаткого *кирпича*."
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Мама попросила меня спуститься в погреб за банками с *вареньем*."
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "surprised",
-        "text": "Я неловко задел стену и случайно обнаружил в темной нише старинный *тайник*."
-       }
-      ]
-     },
-     {
-      "location": "basement",
-      "night": false,
-      "caption": "ТАЙНАЯ ШКАТУЛКА",
-      "characters": [
-       "c1"
+       "c1",
+       "c2"
       ],
       "lines": [
        {
         "speaker": "narrator",
         "emotion": "scared",
-        "text": "Внутри лежал чужой заграничный паспорт с фотографией моей родной *мамы*."
+        "text": "Минус шестьдесят градусов вмиг разорвали школьные *окна*!"
        },
        {
         "speaker": "narrator",
         "emotion": "surprised",
-        "text": "Но самое жуткое лежало на дне коробки под толстой пачкой *денег*."
+        "text": "Ртуть в градуснике со звоном взорвалась от *мороза*."
+       },
+       {
+        "speaker": "c2",
+        "emotion": "angry",
+        "text": "Быстро снимай пуховик, очкарик, иначе выбью *зубы*!"
+       }
+      ]
+     },
+     {
+      "location": "school_corridor",
+      "night": true,
+      "caption": "БЛЭКАУТ",
+      "characters": [
+       "c1",
+       "c2",
+       "c3"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "scared",
+        "text": "Свет погас, а трубы отопления затрещали от *льда*."
+       },
+       {
+        "speaker": "c3",
+        "emotion": "scared",
+        "text": "Выход завалило гигантским сугробом, мы в смертельной *ловушке*!"
+       },
+       {
+        "speaker": "c2",
+        "emotion": "angry",
+        "text": "Вся еда теперь моя, а слабаки пусть *подыхают*!"
+       }
+      ]
+     },
+     {
+      "location": "gym",
+      "night": true,
+      "caption": "ИЗГНАНИЕ",
+      "characters": [
+       "c1",
+       "c3"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "sad",
+        "text": "Марк пинком вышвырнул меня замерзать в темный *спортзал*."
+       },
+       {
+        "speaker": "c3",
+        "emotion": "surprised",
+        "text": "Я с тобой, этот псих забрал наши последние *рюкзаки*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Сквозь разодранные маты я нащупал железное кольцо *люка*."
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "scared",
+        "text": "А из ледяной темноты внизу донёсся жуткий *рёв*!"
+       }
+      ]
+     }
+    ],
+    "yt_title": "Что если за окном резко наступит минус 60 градусов? 🥶"
+   },
+   {
+    "title": "Тайный бункер",
+    "scenes": [
+     {
+      "location": "gym",
+      "night": true,
+      "caption": "ПОД МАТАМИ",
+      "characters": [
+       "c1",
+       "c3"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "В черной яме прятался не монстр, а *бункер*!"
+       },
+       {
+        "speaker": "c3",
+        "emotion": "surprised",
+        "text": "Прыгай вниз скорее, оттуда веет спасительным *теплом*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "happy",
+        "text": "Мы захлопнули бронированную крышку прямо перед носом *смерти*."
+       }
+      ]
+     },
+     {
+      "location": "basement",
+      "night": true,
+      "caption": "ПОДЗЕМЕЛЬЕ",
+      "characters": [
+       "c1",
+       "c3"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "В пыльном убежище глухо урчал старый дизельный *генератор*."
+       },
+       {
+        "speaker": "c3",
+        "emotion": "happy",
+        "text": "Тут запасы сухпайков, аптечки и канистры с *водой*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "neutral",
+        "text": "Мой дед строил этот схрон на случай *катастрофы*."
+       }
+      ]
+     },
+     {
+      "location": "basement",
+      "night": true,
+      "caption": "ТРЕВОГА",
+      "characters": [
+       "c1",
+       "c3"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Внезапно старый монитор охраны замигал кроваво-красным *сигналом*."
+       },
+       {
+        "speaker": "c3",
+        "emotion": "scared",
+        "text": "Кошмар, Марк выломал дверь в оружейную пожарным *топором*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "scared",
+        "text": "Он гонит замерзающих школьников прямо на верную *гибель*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "angry",
+        "text": "И его безумный взгляд устремлен прямо в нашу *камеру*!"
+       }
+      ]
+     }
+    ],
+    "yt_title": "Что если под твоей школой спрятан тайный бункер? 🔦"
+   },
+   {
+    "title": "Захваченная школа",
+    "scenes": [
+     {
+      "location": "basement",
+      "night": true,
+      "caption": "У МОНИТОРА",
+      "characters": [
+       "c1",
+       "c3"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "scared",
+        "text": "Марк взял малышей в заложники на *морозе*!"
+       },
+       {
+        "speaker": "c3",
+        "emotion": "scared",
+        "text": "Он запер первоклашек в ледяном неотапливаемом *классе*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "angry",
+        "text": "Психопат требует отдать бункер, угрожая сжечь *школу*."
+       }
+      ]
+     },
+     {
+      "location": "school_corridor",
+      "night": true,
+      "caption": "РАЗВЕДКА",
+      "characters": [
+       "c1",
+       "c2"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "neutral",
+        "text": "Я полез по тесной вентиляции прямо к *коридору*."
+       },
+       {
+        "speaker": "c2",
+        "emotion": "angry",
+        "text": "Бросайте парты в костер, нам нужно только *пламя*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "angry",
+        "text": "Но угарный газ уже начал заполнять заблокированное *крыло*."
+       }
+      ]
+     },
+     {
+      "location": "basement",
+      "night": true,
+      "caption": "ПЛАН СПАСЕНИЯ",
+      "characters": [
+       "c1",
+       "c3"
+      ],
+      "lines": [
+       {
+        "speaker": "c3",
+        "emotion": "sad",
+        "text": "У детей осталось меньше получаса до полного *обморожения*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Я могу направить раскаленный пар по дедушкиным *трубам*."
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "scared",
+        "text": "Только главный вентиль находится прямо за спиной у *Марка*."
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "scared",
+        "text": "А в его руке уже горит подожжённый *факел*!"
+       }
+      ]
+     }
+    ],
+    "yt_title": "Что если хулиган захватит детей в ледяной школе? 😱"
+   },
+   {
+    "title": "Опасная вылазка",
+    "scenes": [
+     {
+      "location": "school_corridor",
+      "night": true,
+      "caption": "В ЛОГОВЕ",
+      "characters": [
+       "c1",
+       "c2"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "scared",
+        "text": "Огненный факел чиркнул в сантиметре от *глаз*!"
+       },
+       {
+        "speaker": "c2",
+        "emotion": "angry",
+        "text": "Ты сдохнешь первым, жалкий очкарик в своем дурацком *капюшоне*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "neutral",
+        "text": "Я нажал на рычаг и ослепил его струей из *огнетушителя*."
+       }
+      ]
+     },
+     {
+      "location": "classroom",
+      "night": true,
+      "caption": "СПАСЕНИЕ ДЕТЕЙ",
+      "characters": [
+       "c1",
+       "c3"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "happy",
+        "text": "Алиса сорвала монтировкой замок и распахнула запертую *дверь*."
+       },
+       {
+        "speaker": "c3",
+        "emotion": "happy",
+        "text": "Бегите в спортзал, люк в тепло открыт для *каждого*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "scared",
+        "text": "Внезапно потолочные балки оглушительно затрещали под тяжестью *снега*."
+       }
+      ]
+     },
+     {
+      "location": "school_corridor",
+      "night": true,
+      "caption": "ОБВАЛ",
+      "characters": [
+       "c1",
+       "c2"
+      ],
+      "lines": [
+       {
+        "speaker": "c2",
+        "emotion": "scared",
+        "text": "Помогите, мою ногу намертво придавило рухнувшей бетонной *плитой*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Марк беспомощно хрипел, утопая в ледяном крошеве и *пыли*."
        },
        {
         "speaker": "narrator",
         "emotion": "sad",
-        "text": "Там было фото двух крошечных младенцев с подписью: наши любимые *сыновья*."
+        "text": "Крыша всей школы начала со страшным грохотом рушиться прямо на *него*!"
+       }
+      ]
+     }
+    ],
+    "yt_title": "Что если твой враг решит сжечь тебя заживо? 🔥"
+   },
+   {
+    "title": "Выбор во тьме",
+    "scenes": [
+     {
+      "location": "school_corridor",
+      "night": true,
+      "caption": "ПОД ЗАВАЛОМ",
+      "characters": [
+       "c1",
+       "c2"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Я не брошу даже злейшего врага на *морозе*!"
+       },
+       {
+        "speaker": "c2",
+        "emotion": "scared",
+        "text": "Зачем ты спасаешь меня после всего этого *кошмара*?"
        },
        {
         "speaker": "narrator",
+        "emotion": "angry",
+        "text": "Хватайся за пожарный рукав и ползи изо всех *сил*!"
+       }
+      ]
+     },
+     {
+      "location": "gym",
+      "night": true,
+      "caption": "БЕГ К ЛЮКУ",
+      "characters": [
+       "c1",
+       "c2",
+       "c3"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
         "emotion": "scared",
-        "text": "У меня никогда не было брата, по крайней мере, так мне всегда *твердили*."
+        "text": "Мы кубарем влетели в спортзал за миг до гигантского *обвала*."
+       },
+       {
+        "speaker": "c3",
+        "emotion": "scared",
+        "text": "Прыгайте в шахту, бетонный потолок рушится прямо на *нас*!"
+       },
+       {
+        "speaker": "c2",
+        "emotion": "sad",
+        "text": "Прости за всё, Артём, я оказался законченным ничтожным *трусом*!"
        }
       ]
      },
      {
       "location": "basement",
-      "night": false,
-      "caption": "ОПАСНЫЙ МОМЕНТ",
+      "night": true,
+      "caption": "В ЛОВУШКЕ",
       "characters": [
        "c1",
-       "c2"
+       "c3"
       ],
       "lines": [
        {
         "speaker": "narrator",
         "emotion": "scared",
-        "text": "Вдруг тяжелая дубовая дверь наверху с громким скрипом резко *распахнулась*."
+        "text": "Входной люк намертво запечатало тоннами битого кирпича и *льда*."
        },
        {
-        "speaker": "c2",
-        "emotion": "angry",
-        "text": "Артём, почему ты копаешься в темноте и не зажигаешь *свет*?"
+        "speaker": "c3",
+        "emotion": "scared",
+        "text": "Датчик воздуха пищит, кислорода в бункере осталось всего на *полчаса*!"
        },
        {
         "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Я лихорадочно запихнул снимок в карман и едва сдержал предательскую *дрожь*."
-       },
-       {
-        "speaker": "c2",
         "emotion": "surprised",
-        "text": "Что это упало на пол, ты что-то там *нашел*?"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Мама медленно спускалась по лестнице, и ее глаза потемнели от *ярости*."
+        "text": "И тут сквозь вечную мерзлоту раздался чудовищный скрежет *бура*!"
        }
       ]
      }
-    ]
+    ],
+    "yt_title": "Что если ради жизни придётся спасти злейшего врага? ❄️"
    },
    {
-    "title": "Слежка у ворот",
+    "title": "Рассвет Тихоморска",
     "scenes": [
      {
-      "location": "kitchen",
-      "night": false,
-      "caption": "УТРО НА КУХНЕ",
+      "location": "basement",
+      "night": true,
+      "caption": "СТУК В СТЕНУ",
       "characters": [
        "c1",
-       "c2"
+       "c3"
       ],
       "lines": [
        {
         "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Меня парализовал леденящий *страх* прямо за завтраком."
+        "emotion": "surprised",
+        "text": "Стальную стену бункера вспорол ослепительный луч *плазмы*!"
+       },
+       {
+        "speaker": "c3",
+        "emotion": "surprised",
+        "text": "Это же тяжелый штурмовой вездеход спасателей города *Тихоморск*!"
        },
        {
         "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Мама спокойно наливала чай, будто вчерашней тревоги вовсе не *было*."
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Я набрался смелости и спросил, не хотела ли она родить *двойняшек*."
-       },
-       {
-        "speaker": "c2",
-        "emotion": "angry",
-        "text": "Прекрати молоть ерунду и немедленно допивай свой остывший *чай*!"
+        "emotion": "happy",
+        "text": "Они поймали радиосигнал, который транслировал дедушкин аварийный *передатчик*."
        }
       ]
      },
      {
       "location": "street",
       "night": false,
-      "caption": "ВОЗЛЕ ДОМА",
+      "caption": "НА ВОЛЕ",
       "characters": [
        "c1",
+       "c2",
        "c3"
       ],
       "lines": [
        {
         "speaker": "narrator",
-        "emotion": "surprised",
-        "text": "Ее кружка с грохотом разбилась, выдавая неподдельный ужас в ее широко распахнутых *глазах*."
+        "emotion": "happy",
+        "text": "Ослепительное утреннее солнце залило заснеженный город после вечной *тьмы*."
        },
        {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Я быстро выскочил на улицу, чтобы просто отдышаться и прийти в *себя*."
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "surprised",
-        "text": "Возле нашего забора стоял незнакомый мужчина в длинном темном *пальто*."
+        "speaker": "c2",
+        "emotion": "neutral",
+        "text": "Артём вытащил меня из ада, он герой этой *трагедии*!"
        },
        {
         "speaker": "c3",
-        "emotion": "neutral",
-        "text": "Здравствуй, Артём, ты очень похож на своего пропавшего *брата*."
+        "emotion": "happy",
+        "text": "Ты доказал, что человечность греет лучше любого адского *пламени*."
        }
       ]
      },
      {
       "location": "street",
       "night": false,
-      "caption": "ПРЕДЛОЖЕНИЕ",
+      "caption": "ФИНАЛ",
       "characters": [
        "c1",
        "c3"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "От этих слов у меня мгновенно подкосились ноги и пересохло в *горле*."
-       },
-       {
-        "speaker": "c3",
-        "emotion": "neutral",
-        "text": "Твоя мать скрывает чудовищную правду, но я могу открыть тебе *глаза*."
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Мужчина протянул мне визитку и загадочно указал рукой в сторону старого *парка*."
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "surprised",
-        "text": "На его запястье блеснул точно такой же серебряный браслет, как на *фотографии*."
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Чужое прошлое",
-    "scenes": [
-     {
-      "location": "park",
-      "night": false,
-      "caption": "ТАЙНАЯ ВСТРЕЧА",
-      "characters": [
-       "c1",
-       "c3"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Этот незнакомец знал то, о чём я *молчал*."
-       },
-       {
-        "speaker": "c3",
-        "emotion": "neutral",
-        "text": "Меня зовут Виктор, и я частный детектив из очень далекого *города*."
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "surprised",
-        "text": "Он достал из кожаной папки газетную вырезку пятнадцатилетней давности о громком *похищении*."
-       },
-       {
-        "speaker": "c3",
-        "emotion": "sad",
-        "text": "Твой настоящий отец и брат все эти годы безутешно искали украденного *ребенка*."
-       }
-      ]
-     },
-     {
-      "location": "park",
-      "night": false,
-      "caption": "СТРАШНЫЕ СЛОВА",
-      "characters": [
-       "c1",
-       "c3"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "sad",
-        "text": "Буквы в старой статье расплывались перед глазами от подступающих горячих *слез*."
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Выходит, женщина, которая вырастила меня с пеленок, на самом деле *воровка*?"
-       },
-       {
-        "speaker": "c3",
-        "emotion": "angry",
-        "text": "Женщина в твоем доме — опасная беглянка, сменившая имя и чужую *судьбу*."
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "sad",
-        "text": "Мой привычный уютный мир рухнул прямо в эту промозглую осеннюю *секунду*."
-       }
-      ]
-     },
-     {
-      "location": "street",
-      "night": true,
-      "caption": "ПУТЬ ДОМОЙ",
-      "characters": [
-       "c1",
-       "c3"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "angry",
-        "text": "Я сжимал в кулаке разоблачительную статью и шагал прямиком к нашему *крыльцу*."
-       },
-       {
-        "speaker": "c3",
-        "emotion": "neutral",
-        "text": "Не бойся ничего, парень, полиция уже ждет моего условного *звонка*."
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "angry",
-        "text": "Я толкнул входную дверь, твердо решив заставить маму ответить за всю *ложь*."
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "В темном окне второго этажа внезапно мелькнул силуэт с телефонной *трубкой*."
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Жестокое признание",
-    "scenes": [
-     {
-      "location": "kitchen",
-      "night": true,
-      "caption": "ПРЯМОЙ РАЗГОВОР",
-      "characters": [
-       "c1",
-       "c2"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "angry",
-        "text": "Я швырнул снимок на стол: объяснись *немедленно*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "angry",
-        "text": "Скажи мне правду, мама, сколько еще лет ты собиралась мне *врать*?"
-       },
-       {
-        "speaker": "c2",
-        "emotion": "sad",
-        "text": "Сынок, ты ничего не понимаешь, этот человек на улице смертельно *опасен*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "angry",
-        "text": "Это ты опасна, раз украла меня у родного отца и родного *брата*!"
-       }
-      ]
-     },
-     {
-      "location": "kitchen",
-      "night": true,
-      "caption": "ГОРЬКАЯ ПРАВДА",
-      "characters": [
-       "c1",
-       "c2"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "surprised",
-        "text": "Мама закрыла лицо руками и неожиданно горько и безнадежно *зарыдала*."
-       },
-       {
-        "speaker": "c2",
-        "emotion": "sad",
-        "text": "Твой отец был жестоким криминальным авторитетом, который разрушил всю нашу *семью*."
-       },
-       {
-        "speaker": "c2",
-        "emotion": "sad",
-        "text": "Твой брат погиб при пожаре, а отец хотел забрать тебя в свою *банду*."
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "surprised",
-        "text": "Я замер, осознав, что незнакомец в пальто цинично использовал меня ради своей *выгоды*."
-       }
-      ]
-     },
-     {
-      "location": "kitchen",
-      "night": true,
-      "caption": "ВТОРЖЕНИЕ",
-      "characters": [
-       "c1",
-       "c2"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Внезапно в прихожей со звоном разлетелось на мелкие осколки оконное *стекло*."
-       },
-       {
-        "speaker": "c2",
-        "emotion": "scared",
-        "text": "Беги быстрее через черный ход в сторону нашего старого *гаража*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Тяжелые шаги в темноте коридора не оставляли нам ни единого шанса на *спасение*."
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Ловушка в гараже",
-    "scenes": [
-     {
-      "location": "garage",
-      "night": true,
-      "caption": "ЗАПАДНЯ",
-      "characters": [
-       "c1",
-       "c2",
-       "c3"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Мы в *ловушке*: дверь гаража наглухо заперта!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Из густой тени прямо перед нами бесшумно вырос высокий силуэт *детектива*."
-       },
-       {
-        "speaker": "c3",
-        "emotion": "angry",
-        "text": "Игра окончена, беглянка, верни то, что по праву принадлежит твоему *мужу*!"
-       }
-      ]
-     },
-     {
-      "location": "garage",
-      "night": true,
-      "caption": "ЗАЩИТА",
-      "characters": [
-       "c1",
-       "c2",
-       "c3"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Он сжимал в руках тяжелую металлическую монтировку и зловеще *ухмылялся*."
-       },
-       {
-        "speaker": "c2",
-        "emotion": "angry",
-        "text": "Ты тронешь моего ребенка только через мой остывший *труп*, Виктор!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "angry",
-        "text": "Мама решительно заслонила меня собой, забыв про собственный парализующий *страх*."
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "angry",
-        "text": "Я схватил ржавый гаечный ключ с верстака, готовый драться за нее до *конца*."
-       }
-      ]
-     },
-     {
-      "location": "garage",
-      "night": true,
-      "caption": "ФИНАЛЬНЫЙ РЫВОК",
-      "characters": [
-       "c1",
-       "c2",
-       "c3"
-      ],
-      "lines": [
-       {
-        "speaker": "c3",
-        "emotion": "angry",
-        "text": "Глупый щенок, ты даже не представляешь, против кого посмел поднять *руку*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Мужчина резко шагнул вперед, замахиваясь для сокрушительного и безжалостного *удара*."
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "surprised",
-        "text": "Но в этот миг тишину ночи разорвал истошный вой приближающихся полицейских *сирен*."
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Мама нажала тревожную кнопку на брелоке, но бандит уже летел прямо на *нас*."
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Цена спасения",
-    "scenes": [
-     {
-      "location": "garage",
-      "night": true,
-      "caption": "ЗАДЕРЖАНИЕ",
-      "characters": [
-       "c1",
-       "c2",
-       "c3"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "surprised",
-        "text": "Вспышка мигалок резко *ослепила* разъярённого нападавшего!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "surprised",
-        "text": "Полицейские повалили сообщника моего отца на землю и защелкнули тяжелые *наручники*."
-       },
-       {
-        "speaker": "c3",
-        "emotion": "angry",
-        "text": "Вы все равно пожалеете об этом, когда босс узнает о вашей *выходке*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "happy",
-        "text": "Мама крепко прижала меня к себе, шепча, что теперь весь кошмар *позади*."
-       }
-      ]
-     },
-     {
-      "location": "hospital",
-      "night": false,
-      "caption": "СЛЕДУЮЩИЙ ДЕНЬ",
-      "characters": [
-       "c1",
-       "c2"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "На следующий день следователь в больничном кабинете подтвердил всю страшную мамину *историю*."
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Отец годами искал нас, чтобы скрыть следы своих прошлых темных *махинаций*."
-       },
-       {
-        "speaker": "c2",
-        "emotion": "sad",
-        "text": "Прости, что заставила тебя так долго жить во всепоглощающей *лжи*."
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "happy",
-        "text": "Ты спасла мне жизнь ценой собственного покоя, и я бесконечно *благодарен*."
-       }
-      ]
-     },
-     {
-      "location": "home_room",
-      "night": false,
-      "caption": "НОВАЯ ЖИЗНЬ",
-      "characters": [
-       "c1"
       ],
       "lines": [
        {
         "speaker": "narrator",
         "emotion": "happy",
-        "text": "Мы вернулись домой, где наконец-то исчез этот липкий, многолетний *страх*."
+        "text": "Алиса с улыбкой сжала мою согретую и дрожащую *руку*."
        },
        {
         "speaker": "narrator",
-        "emotion": "happy",
-        "text": "Я поставил наше общее фото на стол и крепко обнял свою настоящую *маму*."
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "happy",
-        "text": "Семья — это не документы и чужие тайны, а те, кто защищает тебя любой *ценой*."
+        "emotion": "neutral",
+        "text": "И я понял, что никакой мороз больше не одолеет *нас*."
        }
       ]
      }
-    ]
+    ],
+    "yt_title": "Что если стену бункера начнёт резать луч плазмы? 🚨"
    }
   ],
-  "playlist_id": "PLEuF4DdTKZUg"
+  "style": 2,
+  "playlist_id": "PLRpDlUhHPUlk"
  },
- "next_part": 6,
+ "next_part": 1,
  "history": [
-  "Чужой паспорт"
+  "Чужой паспорт",
+  "Что если за окном минус 60?"
  ],
  "uploads": [
   {
@@ -658,6 +603,11 @@
    "id": "RMaR6zwVkhw",
    "title": "Чужой паспорт — ФИНАЛ: Цена спасения #shorts",
    "time": 1797140857
+  },
+  {
+   "id": "djXuKbK4rY0",
+   "title": "Что если за окном резко наступит минус 60 градусов? 🥶 | Что если за окном минус 60?, #shorts",
+   "time": 1797145682
   }
  ]
 }
