@@ -572,7 +572,8 @@
    }
   ],
   "style": 2,
-  "playlist_id": "PLRpDlUhHPUlk"
+  "playlist_id": "PLRpDlUhHPUlk",
+  "store_tag": "s-minus60"
  },
  "next_part": 5,
  "history": [
@@ -634,6 +635,22 @@
    "id": "MWwU_OFyaf0",
    "title": "Что если ради жизни придётся спасти злейшего врага? ❄️ #shorts",
    "time": 1797240128
+  }
+ ],
+ "films": [
+  {
+   "tag": "s-chuzhoy",
+   "title": "Чужой паспорт",
+   "n": 6,
+   "parts": [
+    "Находка в подвале",
+    "Слежка у ворот",
+    "Чужое прошлое",
+    "Жестокое признание",
+    "Ловушка в гараже",
+    "Финал: Цена спасения"
+   ],
+   "playlist_id": "PLEuF4DdTKZUg"
   }
  ]
 }

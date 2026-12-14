@@ -34,6 +34,45 @@ def save_state(st):
         json.dump(st, f, ensure_ascii=False, indent=1)
 
 
+def process_films(st):
+    """Собирает готовые сериалы в одно длинное видео и публикует (одно за запуск)."""
+    queue = [f for f in st.get("films", []) if not f.get("video_id")]
+    if not queue:
+        return
+    film = queue[0]
+    try:
+        import store
+        from compile import compile_series
+        from competitors import load_config
+        from upload import add_to_playlist, upload
+        paths, missing = store.part_paths(film["tag"], film["n"])
+        if missing:
+            print("Полный фильм: не хватает частей", missing, "— пропускаю")
+            film["video_id"] = "skipped"
+            return
+        out = os.path.join(ROOT, "out", "film.mp4")
+        print(f"Собираю полный фильм «{film['title']}»…")
+        chapters = compile_series(paths, out, film["parts"])
+        cfg = load_config()
+        desc = (f"Мультсериал «{film['title']}» — все {film['n']} серий подряд, одним видео.\n\n"
+                f"Серии:\n{chapters}\n\n"
+                + (f"Плейлист с короткими сериями: https://www.youtube.com/playlist?list={film['playlist_id']}\n\n"
+                   if film.get("playlist_id") else "")
+                + cfg.get("description_footer", "") + "\n\n#мультик #история #мультсериал #анимация #чтоесли")
+        title = f"{film['title']} — все серии подряд | мультсериал"
+        vid = upload(out, title[:100], desc, ["мультсериал", "история", "мультик", "анимация", "что если",
+                                               film["title"], "все серии"])
+        film["video_id"] = vid
+        add_to_playlist(film.get("playlist_id"), vid)
+        print("Полный фильм опубликован: https://youtu.be/" + vid)
+        store.drop(film["tag"])
+    except Exception as e:
+        print("Полный фильм не собран (попробую в следующий раз):", repr(e)[:300])
+        film["tries"] = film.get("tries", 0) + 1
+        if film["tries"] >= 3:
+            film["video_id"] = "failed"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
@@ -51,6 +90,9 @@ def main():
         # Встроенный cron GitHub срабатывает с опозданием на часы и даёт лишние выпуски.
         # Расписание ведёт cron-job.org (workflow_dispatch с auto=true).
         print("Запуск по cron GitHub пропущен — расписание ведёт cron-job.org.")
+        if any(not f.get("video_id") for f in st.get("films", [])):
+            process_films(st)
+            save_state(st)
         return
     auto = os.environ.get("AUTO_RUN") == "true"
     if auto and st.get("uploads"):
@@ -71,6 +113,7 @@ def main():
         st["series"] = story.refine_series(st["series"])               # навык 2: редактор
         story.make_titles(st["series"], comp)                          # навык 3: названия
         st["series"]["style"] = 2          # новые сериалы — живая анимация (render2)
+        st["series"]["store_tag"] = f"s{len(st['history']) + 1}"
         st["next_part"] = 0
         st["history"].append(st["series"]["series_title"])
         if not a.dry_run:
@@ -138,6 +181,21 @@ def main():
     st["uploads"] = st["uploads"][-200:]
     st["next_part"] = i + 1
     save_state(st)
+    if s.get("store_tag"):                                             # для полного фильма
+        try:
+            import store
+            store.save_part(s["store_tag"], i, video)
+            if i + 1 == n:
+                st.setdefault("films", []).append({
+                    "tag": s["store_tag"], "title": s["series_title"], "n": n,
+                    "parts": [p.get("yt_title") or p["title"] for p in s["parts"]],
+                    "playlist_id": s.get("playlist_id")})
+                save_state(st)
+        except Exception as e:
+            print("Сохранение для полного фильма не удалось:", repr(e)[:300])
+    if any(not f.get("video_id") for f in st.get("films", [])):
+        process_films(st)
+        save_state(st)
 
 
 if __name__ == "__main__":
