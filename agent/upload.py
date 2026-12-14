@@ -19,7 +19,7 @@ def youtube():
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
 
-def upload(path, title, description, tags):
+def upload(path, title, description, tags, publish_at=None):
     body = {
         "snippet": {
             "title": title[:100],
@@ -30,10 +30,12 @@ def upload(path, title, description, tags):
             "defaultAudioLanguage": "ru",
         },
         "status": {
-            "privacyStatus": os.environ.get("YT_PRIVACY", "public"),
+            "privacyStatus": "private" if publish_at else os.environ.get("YT_PRIVACY", "public"),
             "selfDeclaredMadeForKids": False,
         },
     }
+    if publish_at:                     # отложенная публикация (ISO 8601, UTC)
+        body["status"]["publishAt"] = publish_at
     req = youtube().videos().insert(
         part="snippet,status", body=body,
         media_body=MediaFileUpload(path, mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True),

@@ -20,6 +20,7 @@ from tts import synth_part  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "state.json")
+FILM_HOUR = 17          # время выхода длинного видео по Ташкенту
 
 
 def load_state():
@@ -40,6 +41,21 @@ def process_films(st):
     if not queue:
         return
     film = queue[0]
+    # Shorts не трогаем (3 в день), а длинное видео — не чаще раза в 2 дня, в своё время: 17:00 по Ташкенту,
+    # между Shorts 14:17 и 19:47. Загружаем заранее с отложенной публикацией.
+    import datetime as dt
+    tz = dt.timezone(dt.timedelta(hours=5))
+    now = dt.datetime.now(tz)
+    last = st.get("last_film_at")
+    earliest = now + dt.timedelta(hours=1)
+    if last:
+        earliest = max(earliest, dt.datetime.fromtimestamp(last, tz) + dt.timedelta(hours=47))
+        if earliest - now > dt.timedelta(hours=30):
+            print("Полный фильм ждёт своей очереди (раз в 2 дня).")
+            return
+    when = earliest.replace(hour=FILM_HOUR, minute=0, second=0, microsecond=0)
+    if when < earliest:
+        when += dt.timedelta(days=1)
     try:
         import store
         from compile import compile_series
@@ -61,10 +77,13 @@ def process_films(st):
                 + cfg.get("description_footer", "") + "\n\n#мультик #история #мультсериал #анимация #чтоесли")
         title = f"{film['title']} — все серии подряд | мультсериал"
         vid = upload(out, title[:100], desc, ["мультсериал", "история", "мультик", "анимация", "что если",
-                                               film["title"], "все серии"])
+                                               film["title"], "все серии"],
+                     publish_at=when.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
         film["video_id"] = vid
+        film["publish_at"] = when.isoformat()
+        st["last_film_at"] = int(when.timestamp())
         add_to_playlist(film.get("playlist_id"), vid)
-        print("Полный фильм опубликован: https://youtu.be/" + vid)
+        print(f"Полный фильм загружен, выйдет {when:%d.%m %H:%M} (Ташкент): https://youtu.be/" + vid)
         store.drop(film["tag"])
     except Exception as e:
         print("Полный фильм не собран (попробую в следующий раз):", repr(e)[:300])
