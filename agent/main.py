@@ -144,6 +144,8 @@ def main():
     n = len(s["parts"])
     print(f"«{s['series_title']}» — часть {i + 1}/{n}: {part['title']}")
 
+    if not part.get("yt_title"):                                       # названия не сгенерировались — пробуем ещё раз
+        story.make_titles(s)
     story.punch_up_hook(s, part)
     story.add_recap(s, i)
     work = os.path.join(a.out, "work")
@@ -173,7 +175,7 @@ def main():
     if part.get("yt_title"):                                           # навык 3
         title = part["yt_title"]                                   # номер части — только в описании
     else:
-        title = f"{s['series_title']} — {label}: {part['title']}"
+        title = f"{s['series_title']} {part['title']}" if s['series_title'].endswith("?") else f"{part['title']} | {s['series_title']}"
     if len(title) > 90:
         title = title[:90].rsplit(" ", 1)[0]
     title += " #shorts"
