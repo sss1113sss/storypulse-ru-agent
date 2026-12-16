@@ -45,7 +45,20 @@ jobs:
           cache: pip
 
       - name: ffmpeg
+        id: ffmpeg
+        continue-on-error: true
         uses: AnimMouse/setup-ffmpeg@v1
+
+      - name: ffmpeg (запасной способ)
+        if: steps.ffmpeg.outcome != 'success'
+        timeout-minutes: 8
+        run: |
+          which ffmpeg && exit 0
+          if pip install -q static-ffmpeg && static_ffmpeg_paths >/dev/null; then
+            python -c 'import os,static_ffmpeg.run as r;print(os.path.dirname(r.get_or_fetch_platform_executables_else_raise()[0]))' >> "$GITHUB_PATH"
+            exit 0
+          fi
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
 
       - name: cairo
         run: ldconfig -p | grep -q libcairo.so.2 || sudo apt-get install -y -qq --no-install-recommends libcairo2
