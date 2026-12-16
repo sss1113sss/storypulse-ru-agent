@@ -130,17 +130,14 @@ def generate_series(history, parts=6, competitors_text="", city="Тихомор�
         city=city,
     )
     client = _client()
-    wanted = os.environ.get("GEMINI_MODEL") or "gemini-flash-latest"
-    models = [wanted] + [m for m in _available_models(client) if m != wanted]
+    models = _model_order(client)
     print("Модели Gemini:", models[:6])
     last_err = None
-    attempts = [(m, k) for m in models[:4] for k in range(2)]
+    attempts = [(m, k) for m in models for k in range(2)]
     for model, _ in attempts:
         try:
-            resp = client.models.generate_content(
-                model=model, contents=prompt,
-                config={"response_mime_type": "application/json", "temperature": 1.0},
-            )
+            resp = _call(client, model, prompt,
+                         {"response_mime_type": "application/json", "temperature": 1.0})
             text = resp.text.strip()
             text = re.sub(r"^```(json)?|```$", "", text).strip()
             return validate(json.loads(text), parts)
@@ -195,11 +192,10 @@ def punch_up_hook(series, part):
     lines0 = part["scenes"][0]["lines"]
     nxt = lines0[1]["text"].replace("*", "") if len(lines0) > 1 else ""
     client = _client()
-    wanted = os.environ.get("GEMINI_MODEL") or "gemini-flash-latest"
-    for model in [wanted] + [m for m in _available_models(client) if m != wanted][:3]:
+    for model in _model_order(client):
         try:
-            r = client.models.generate_content(model=model, contents=HOOK_PROMPT.format(
-                title=series["series_title"], part=part["title"], text=first["text"], nxt=nxt))
+            r = _call(client, model, HOOK_PROMPT.format(
+                title=series["series_title"], part=part["title"], text=first["text"], nxt=nxt), None)
             new = r.text.strip().strip("«»\"").splitlines()[0].strip()
             if 2 <= len(new.replace("*", "").split()) <= 10:
                 print("Крючок:", first["text"], "→", new)
@@ -229,16 +225,38 @@ EDITOR_PROMPT = """Ты строгий главный редактор виру�
 {draft}"""
 
 
+def _model_order(client):
+    """Основная модель, затем запасные; lite-версия — всегда в конце как последний шанс."""
+    wanted = os.environ.get("GEMINI_MODEL") or "gemini-flash-latest"
+    order = [wanted] + [m for m in _available_models(client) if m != wanted][:4]
+    if "gemini-flash-lite-latest" not in order:
+        order.append("gemini-flash-lite-latest")
+    return order
+
+
+def _call(client, model, prompt, cfg):
+    """Запрос с повторами при перегрузке (503/500); квота (429) и «нет модели» (404) — сразу дальше."""
+    import time
+    for k in range(3):
+        try:
+            return client.models.generate_content(model=model, contents=prompt, config=cfg)
+        except Exception as e:
+            msg = repr(e)
+            if k < 2 and any(c in msg for c in ("503", "500", "UNAVAILABLE", "INTERNAL", "DEADLINE")):
+                time.sleep(10 * (k + 1))
+                continue
+            raise
+
+
 def _gen(prompt, as_json=False, temperature=0.9):
     client = _client()
-    wanted = os.environ.get("GEMINI_MODEL") or "gemini-flash-latest"
     last = None
-    for model in [wanted] + [m for m in _available_models(client) if m != wanted][:3]:
+    for model in _model_order(client):
         try:
             cfg = {"temperature": temperature}
             if as_json:
                 cfg["response_mime_type"] = "application/json"
-            r = client.models.generate_content(model=model, contents=prompt, config=cfg)
+            r = _call(client, model, prompt, cfg)
             t = r.text.strip()
             if as_json:
                 t = re.sub(r"^```(json)?|```$", "", t).strip()
