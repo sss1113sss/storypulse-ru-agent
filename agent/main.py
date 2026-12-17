@@ -92,6 +92,14 @@ def process_films(st):
             film["video_id"] = "failed"
 
 
+# вопрос к зрителю в описании: комментарии — сильный сигнал для рекомендаций
+QUESTIONS = [
+    "А что бы сделал ты на месте героя? Пиши в комментариях 👇",
+    "Как думаешь, что будет дальше? Угадаешь — напиши в комментариях 👇",
+    "Кому из героев ты веришь? Пиши в комментариях 👇",
+]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
@@ -125,9 +133,12 @@ def main():
             st = {"series": story.validate(json.load(f)), "next_part": 0, "history": [], "uploads": []}
     if not st["series"] or st["next_part"] >= len(st["series"]["parts"]):
         print("Пишу новый сериал…")
-        from competitors import as_text, load_config, top_videos
+        from competitors import as_text, load_config, own_as_text, own_stats, top_videos
         cfg = load_config()
         comp = as_text(top_videos())                                  # навык 1: разбор конкурентов
+        own = own_as_text(own_stats(st.get("uploads")))                # учимся на своих просмотрах
+        if own:
+            comp = (comp + "\n\n" + own).strip()
         st["series"] = story.generate_series(st["history"], parts_n, comp, cfg.get("universe_city", "Тихоморск"))
         st["series"] = story.refine_series(st["series"])               # навык 2: редактор
         story.make_titles(st["series"], comp)                          # навык 3: названия
@@ -189,6 +200,7 @@ def main():
                 add_to_playlist(playlist, u["id"])
     desc = (f"«{s['series_title']}» — часть {i + 1} из {n}. {part['title']}.\n"
             + (f"Все серии по порядку: https://www.youtube.com/playlist?list={playlist}\n" if playlist else "")
+            + ("\n" + QUESTIONS[(i + len(st["history"])) % len(QUESTIONS)] + "\n" if i + 1 < n else "\n")
             + "\n" + cfg.get("description_footer", "") + "\n\n"   # навык 4
             + "#shorts #история #мультик #анимация #сериал #чтоесли")
     vid = upload(video, title, desc, ["история", "мультик", "анимация", "сериал", "shorts", "что если",

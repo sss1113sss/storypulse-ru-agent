@@ -133,6 +133,8 @@ def render_part(series, part_idx, wav, mix_wav, lines, duration, out_path):
             fx[si] = Particles(rnd, "dust")
 
     subs = [c for ln in lines for c in subtitle_chunks(ln)]
+    if subs:                      # крючок на экране уже с первого кадра (лента Shorts решает за 1–2 секунды)
+        subs[0] = (0.0,) + tuple(subs[0][1:])
     blink = {cid: (rnd.randint(70, 130), rnd.randint(0, 100)) for cid in by_id}
     mood = {}
     flicker_off = set()
@@ -241,8 +243,6 @@ def render_part(series, part_idx, wav, mix_wav, lines, duration, out_path):
         cx0 = min(max(fxp - cw / 2, 0), art.SW - cw)
         cy0 = min(max(fyp - chh / 2, 0), art.SH - chh)
         view = scene.resize((art.SW, art.SH), Image.BILINEAR, box=(cx0, cy0, cx0 + cw, cy0 + chh))
-        if t < 0.1:
-            view = Image.blend(Image.new("RGB", view.size, (255, 255, 255)), view, t / 0.1)
 
         shake = 0.0
         if t < 0.45:
