@@ -57,3 +57,39 @@ def top_videos(limit=20):
 
 def as_text(videos):
     return "\n".join(f"- «{v['title']}» — {v['views']:,} просмотров".replace(",", " ") for v in videos)
+
+
+def own_stats(uploads, min_age_hours=48):
+    """Просмотры наших собственных роликов (старше 2 суток, чтобы сравнение было честным).
+    [{title, views}] от лучших к худшим, или [] если ключа нет/ошибка."""
+    import time
+    key = os.environ.get("YT_API_KEY")
+    now = time.time()
+    ids = [u["id"] for u in uploads or [] if u.get("id") and now - u.get("time", now) > min_age_hours * 3600][-50:]
+    if not key or not ids:
+        return []
+    try:
+        from googleapiclient.discovery import build
+        yt = build("youtube", "v3", developerKey=key, cache_discovery=False)
+        vs = yt.videos().list(part="snippet,statistics", id=",".join(ids)).execute()
+        out = [{"title": v["snippet"]["title"], "views": int(v.get("statistics", {}).get("viewCount", 0))}
+               for v in vs.get("items", [])]
+        out.sort(key=lambda x: -x["views"])
+        if out:
+            print("Наши ролики: лучший", out[0]["title"][:50], out[0]["views"], "| худший", out[-1]["title"][:50], out[-1]["views"])
+        return out
+    except Exception as e:
+        print("Статистика своих роликов недоступна:", repr(e)[:200])
+        return []
+
+
+def own_as_text(stats, k=5):
+    """Лучшие и худшие свои ролики — чтобы агент делал больше того, что зашло нашему зрителю."""
+    if len(stats) < 4:
+        return ""
+    k = min(k, len(stats) // 2)
+    best = "\n".join(f"- «{v['title']}» — {v['views']} просмотров" for v in stats[:k])
+    worst = "\n".join(f"- «{v['title']}» — {v['views']} просмотров" for v in stats[-k:])
+    return ("Наши собственные ролики. Лучше всего зашли нашему зрителю:\n" + best
+            + "\nХуже всего (так НЕ делать — другие завязки и названия):\n" + worst
+            + "\nДелай больше того, что объединяет лучшие: тип завязки, эмоция, формулировка названия.")
