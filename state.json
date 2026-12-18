@@ -1,6 +1,6 @@
 {
  "series": {
-  "series_title": "Хлам на миллион",
+  "series_title": "Что если заработать миллион за неделю?",
   "hero": "c1",
   "characters": [
    {
@@ -9,10 +9,10 @@
     "gender": "male",
     "age": "teen",
     "skin": "light",
-    "hair_style": "spiky",
-    "hair_color": "dark_brown",
+    "hair_style": "short",
+    "hair_color": "brown",
     "outfit": "hoodie",
-    "shirt_color": "navy",
+    "shirt_color": "orange",
     "pants_color": "charcoal",
     "glasses": false,
     "beard": false
@@ -23,7 +23,7 @@
     "gender": "male",
     "age": "teen",
     "skin": "fair",
-    "hair_style": "short",
+    "hair_style": "spiky",
     "hair_color": "blonde",
     "outfit": "tshirt",
     "shirt_color": "red",
@@ -33,68 +33,68 @@
    },
    {
     "id": "c3",
-    "name": "Марк",
+    "name": "Мама",
+    "gender": "female",
+    "age": "adult",
+    "skin": "light",
+    "hair_style": "ponytail",
+    "hair_color": "dark_brown",
+    "outfit": "dress",
+    "shirt_color": "teal",
+    "pants_color": "beige",
+    "glasses": false,
+    "beard": false
+   },
+   {
+    "id": "c4",
+    "name": "Буров",
     "gender": "male",
     "age": "adult",
     "skin": "tan",
     "hair_style": "bald",
     "hair_color": "black",
     "outfit": "suit",
-    "shirt_color": "black",
+    "shirt_color": "navy",
     "pants_color": "charcoal",
-    "glasses": true,
+    "glasses": false,
     "beard": true
    }
   ],
   "parts": [
    {
-    "title": "Долг или улица",
+    "title": "Что если задолжал полмиллиона?",
     "scenes": [
      {
-      "location": "street",
-      "night": true,
-      "caption": "ПОЛНОЧЬ",
+      "location": "hospital",
+      "night": false,
+      "caption": "БОЛЬНИЦА",
       "characters": [
        "c1",
-       "c3"
+       "c3",
+       "c4"
       ],
       "lines": [
        {
         "speaker": "narrator",
         "emotion": "scared",
-        "text": "Бандиты выбивают дверь нашей квартиры *прямо* сейчас!"
+        "text": "Коллекторы вышвыривают мою больную маму на *улицу*!"
+       },
+       {
+        "speaker": "c4",
+        "emotion": "angry",
+        "text": "Плати полмиллиона за долг, иначе выброшу *аппараты*!"
        },
        {
         "speaker": "c3",
-        "emotion": "angry",
-        "text": "Гони долг матери, иначе вышвырну вас на *мороз*!"
-       }
-      ]
-     },
-     {
-      "location": "kitchen",
-      "night": true,
-      "caption": "НА КУХНЕ",
-      "characters": [
-       "c1"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
         "emotion": "sad",
-        "text": "Мама рыдает, а в кармане нет ни *рубля*."
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Я спасу семью любой ценой, клянусь этой *ночью*!"
+        "text": "Артём, у нас же нет ни *копейки*..."
        }
       ]
      },
      {
       "location": "school_corridor",
       "night": false,
-      "caption": "УТРОМ В ШКОЛЕ",
+      "caption": "ШКОЛА",
       "characters": [
        "c1",
        "c2"
@@ -102,20 +102,25 @@
       "lines": [
        {
         "speaker": "c2",
-        "emotion": "happy",
-        "text": "Эй, нищеброд, забирай мой разбитый *хлам*!"
+        "emotion": "angry",
+        "text": "Лови, нищеброд, разбитый флагман прямо в *рыло*!"
        },
        {
         "speaker": "narrator",
         "emotion": "surprised",
-        "text": "Мажор выбросил флагман из-за микроскопической трещины на *стекле*."
+        "text": "Мажор швырнул топ-гаджет в мусорное *ведро*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "neutral",
+        "text": "Я выхватил трубку прямо из-под его *ног*!"
        }
       ]
      },
      {
       "location": "garage",
       "night": true,
-      "caption": "СТАРЫЙ ГАРАЖ",
+      "caption": "ГАРАЖ",
       "characters": [
        "c1"
       ],
@@ -123,25 +128,30 @@
        {
         "speaker": "narrator",
         "emotion": "happy",
-        "text": "За ночь в гараже я превратил обрубок в *шедевр*."
+        "text": "За два часа я восстановил сгоревшую *плату*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Покупатель в сети сразу скинул сорок *тысяч*!"
        },
        {
         "speaker": "narrator",
         "emotion": "scared",
-        "text": "Покупатель уже платит, но за спиной щелкает *пистолет*!"
+        "text": "Но в темноте снаружи загремел железный *засов*!"
        }
       ]
      }
     ],
-    "yt_title": "Что если бандиты выбивают дверь твоей квартиры? 🚪"
+    "yt_title": "Что если мажор швырнул в тебя разбитый флагман? 📱"
    },
    {
-    "title": "Школьный подпольный бизнес",
+    "title": "Что если хлам приносит миллионы?",
     "scenes": [
      {
       "location": "school_corridor",
       "night": false,
-      "caption": "КОРИДОР ШКОЛЫ",
+      "caption": "УТРО В ШКОЛЕ",
       "characters": [
        "c1",
        "c2"
@@ -149,191 +159,23 @@
       "lines": [
        {
         "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Мой школьный шкафчик залили черной *кровью*!"
+        "emotion": "angry",
+        "text": "Школьный мажор разбил об меня мой *ноутбук*!"
        },
        {
         "speaker": "narrator",
         "emotion": "neutral",
-        "text": "Я прокачиваю выброшенный хлам, чтобы закрыть смертельный *долг* семьи."
+        "text": "Я спасаю больную маму от долга, перепродавая *хлам*."
        },
        {
         "speaker": "c2",
         "emotion": "angry",
-        "text": "Откуда у нищего урода пачка наличных в *кармане*?!"
+        "text": "Откуда у бомжа деньги на фирменные *кроссы*?!"
        }
       ]
      },
      {
       "location": "classroom",
-      "night": false,
-      "caption": "НА УРОКЕ",
-      "characters": [
-       "c1"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Я молча достал неоновые наушники прямо на *уроке*."
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "surprised",
-        "text": "Вся школа тут же выстроилась ко мне в *очередь*!"
-       }
-      ]
-     },
-     {
-      "location": "garage",
-      "night": true,
-      "caption": "ГАРАЖ НОЧЬЮ",
-      "characters": [
-       "c1",
-       "c3"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "happy",
-        "text": "За три дня я поднял две сотни *тысяч*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Но ночью тяжелую дверь гаража срезает огненная *болгарка*!"
-       },
-       {
-        "speaker": "c3",
-        "emotion": "angry",
-        "text": "Ты зарабатываешь на моей территории без моего *разрешения*?!"
-       }
-      ]
-     }
-    ],
-    "yt_title": "Что если школьный хлам сделает тебя богатым? 🎧",
-    "recap_done": true
-   },
-   {
-    "title": "Огонь и предательство",
-    "scenes": [
-     {
-      "location": "garage",
-      "night": true,
-      "caption": "ПОЖАР В ГАРАЖЕ",
-      "characters": [
-       "c1",
-       "c3"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Моя мастерская полыхает прямо на моих *глазах*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Я спасал мать от бандитов, поднимая миллионы на выброшенном *хламе*."
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "sad",
-        "text": "Я спасал мать от бандитов, кастомизируя дорогую *технику*."
-       },
-       {
-        "speaker": "c3",
-        "emotion": "angry",
-        "text": "Завтра отдашь квартиру, иначе сгоришь вместе с *хламом*!"
-       }
-      ]
-     },
-     {
-      "location": "street",
-      "night": true,
-      "caption": "У ГАРАЖЕЙ",
-      "characters": [
-       "c1",
-       "c2"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "angry",
-        "text": "Сквозь пламя я увидел смеющегося Влада с *канистрой*!"
-       },
-       {
-        "speaker": "c2",
-        "emotion": "happy",
-        "text": "Нищие не имеют права на красивую жизнь в *Тихоморске*!"
-       }
-      ]
-     },
-     {
-      "location": "home_room",
-      "night": true,
-      "caption": "ДОМАШНИЙ ПК",
-      "characters": [
-       "c1"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "sad",
-        "text": "Все оборудование превратилось в пепел за пару *секунд*."
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "surprised",
-        "text": "Но чертежи секретных боевых дронов уцелели на *сервере*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "И в этот момент в монитор влетает снайперская *пуля*!"
-       }
-      ]
-     }
-    ],
-    "yt_title": "Что если твой школьный булли сжёг всё дотла? 🔥",
-    "recap_done": true
-   },
-   {
-    "title": "Сделка с дьяволом",
-    "scenes": [
-     {
-      "location": "office",
-      "night": false,
-      "caption": "ОФИС В ЦЕНТРЕ",
-      "characters": [
-       "c1",
-       "c3"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Мне приставили дуло к виску прямо в *кабинете*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Я спасал маму от бандитов, поднимая миллионы на *хламе*, пока мастерскую не сожгли."
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "После поджога мастерской бандиты загнали меня в угол огромным *долгом*."
-       },
-       {
-        "speaker": "c3",
-        "emotion": "angry",
-        "text": "Взломай охрану морского порта, и твоя семья будет *жить*!"
-       }
-      ]
-     },
-     {
-      "location": "school_corridor",
       "night": false,
       "caption": "ПЕРЕМЕНА",
       "characters": [
@@ -343,224 +185,396 @@
       "lines": [
        {
         "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Оказалось, этот мафиози — родной отец школьного мажора *Влада*!"
+        "emotion": "surprised",
+        "text": "Вся школа тайком понесла мне разбитые *смартфоны*."
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "happy",
+        "text": "Мой дешёвый ремонт разорвал сервисы всего *города*!"
        },
        {
         "speaker": "c2",
-        "emotion": "happy",
-        "text": "Теперь ты станешь нашей ручной собачонкой навсегда, *неудачник*!"
+        "emotion": "angry",
+        "text": "Ты банкротишь моего батю, мелкая ты *крыса*!"
        }
       ]
      },
      {
-      "location": "home_room",
+      "location": "street",
       "night": true,
-      "caption": "НОЧЬ РАСПЛАТЫ",
+      "caption": "ВЕЧЕР",
       "characters": [
-       "c1"
+       "c1",
+       "c4"
       ],
       "lines": [
        {
         "speaker": "narrator",
-        "emotion": "angry",
-        "text": "Они думали, что сломали меня своими угрозами и *шантажом*."
+        "emotion": "happy",
+        "text": "За трое суток я поднял двести *тысяч*!"
        },
        {
-        "speaker": "narrator",
-        "emotion": "surprised",
-        "text": "Но я вшил в программу смертоносный цифровой *вирус*!"
+        "speaker": "c4",
+        "emotion": "angry",
+        "text": "Стой, пацан, живым ты отсюда не *уйдёшь*!"
        },
        {
         "speaker": "narrator",
         "emotion": "scared",
-        "text": "Таймер запустился: через час кто-то из нас *погибнет*!"
+        "text": "За его спиной блеснуло дуло боевого *пистолета*!"
        }
       ]
      }
     ],
-    "yt_title": "Что если отец твоего булли — главарь мафии? 🔫",
-    "recap_done": true
+    "yt_title": "Что если делать миллионы на школьном хламе? 💸"
    },
    {
-    "title": "Ловушка захлопнулась",
+    "title": "Что если враги украли твой бизнес?",
     "scenes": [
      {
-      "location": "office",
+      "location": "garage",
       "night": true,
-      "caption": "ЛОГОВО ВРАГА",
+      "caption": "ОБЛАВА",
       "characters": [
        "c1",
-       "c3"
+       "c4"
       ],
       "lines": [
        {
         "speaker": "narrator",
         "emotion": "scared",
-        "text": "Автоматы наведены мне прямо между *глаз*!"
+        "text": "Бандиты выбили дверь и приставили ствол к *виску*!"
        },
        {
         "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Я поднимал миллионы на выброшенном *хламе*, пока мафия не взяла маму в заложники!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Мафия заставила меня взломать порт под угрозой расправы над *матерью*."
-       },
-       {
-        "speaker": "c3",
-        "emotion": "angry",
-        "text": "Скачивай секретные коды, иначе вылетишь в окно прямо *сейчас*!"
-       }
-      ]
-     },
-     {
-      "location": "office",
-      "night": true,
-      "caption": "ОДИН КЛИК",
-      "characters": [
-       "c1",
-       "c2"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Я с ледяной ухмылкой нажал клавишу ввода на *ноутбуке*."
-       },
-       {
-        "speaker": "c2",
-        "emotion": "happy",
-        "text": "Отец, прикончи его, он смотрит на нас слишком *дерзко*!"
-       }
-      ]
-     },
-     {
-      "location": "office",
-      "night": true,
-      "caption": "КРАСНЫЙ КОД",
-      "characters": [
-       "c1"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "surprised",
-        "text": "Внезапно все экраны синдиката вспыхнули зловещим красным *огнем*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "happy",
-        "text": "Мой вирус слил всю черную бухгалтерию спецназу прямо в *эфир*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Здание заблокировано, и бронированные двери взрываются снаружи *динамитом*!"
-       }
-      ]
-     }
-    ],
-    "yt_title": "Что если мафия держит тебя под прицелом автоматов? 💻",
-    "recap_done": true
-   },
-   {
-    "title": "Новая империя",
-    "scenes": [
-     {
-      "location": "office",
-      "night": true,
-      "caption": "СПЕЦОПЕРАЦИЯ",
-      "characters": [
-       "c1",
-       "c3"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "surprised",
-        "text": "Спецназ вынес бронированную дверь мощным *взрывом*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Я спасал мать от бандитов, поднимая миллионы на выброшенном *хламе*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Я уничтожил преступную империю Марка, рискнув собственной *жизнью*."
-       },
-       {
-        "speaker": "c3",
-        "emotion": "scared",
-        "text": "Не стреляйте, щенок подставил нас и уничтожил мой *бизнес*!"
-       }
-      ]
-     },
-     {
-      "location": "school_corridor",
-      "night": false,
-      "caption": "ДЕНЬ СПУСТЯ",
-      "characters": [
-       "c1",
-       "c2"
-      ],
-      "lines": [
-       {
-        "speaker": "c2",
         "emotion": "sad",
-        "text": "Артём, умоляю, спаси, отца посадят, а нас выгонят на *улицу*!"
+        "text": "Коллекторы отбирают квартиру мамы, а я спас её *бизнесом*."
+       },
+       {
+        "speaker": "c4",
+        "emotion": "angry",
+        "text": "Твоя хата сгорит, если не отдашь все *деньги*!"
+       }
+      ]
+     },
+     {
+      "location": "garage",
+      "night": true,
+      "caption": "ТАЙНА ВРАГА",
+      "characters": [
+       "c1",
+       "c2"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "В гараж с мерзкой ухмылкой зашёл мажор *Влад*!"
+       },
+       {
+        "speaker": "c2",
+        "emotion": "happy",
+        "text": "Мой папа забирает твою мастерскую себе, *неудачник*!"
        },
        {
         "speaker": "narrator",
+        "emotion": "sad",
+        "text": "Они погрузили коробки с заказами в свой *микроавтобус*."
+       }
+      ]
+     },
+     {
+      "location": "street",
+      "night": true,
+      "caption": "ПОЛНОЧЬ",
+      "characters": [
+       "c1"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
         "emotion": "neutral",
-        "text": "Я молча перешагнул через слезы вчерашнего жестокого *булли*."
+        "text": "До выселения мамы на улицу оставалось сорок *часов*."
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "happy",
+        "text": "Но бандиты не знали, какой сюрприз спрятан *внутри*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Через минуту их главный сервер вспыхнет адским *пламенем*?!"
+       }
+      ]
+     }
+    ],
+    "yt_title": "Что если мажор с бандитами отберёт твой бизнес? 🔫"
+   },
+   {
+    "title": "Что если нажать одну кнопку?",
+    "scenes": [
+     {
+      "location": "shop",
+      "night": false,
+      "caption": "МАГАЗИН ВРАГА",
+      "characters": [
+       "c1",
+       "c2"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Они продают мои телефоны с витрины торгового *центра*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "angry",
+        "text": "Олигарх ограбил меня, чтобы отнять квартиру больной *мамы*."
+       },
+       {
+        "speaker": "c2",
+        "emotion": "happy",
+        "text": "Мы поднимем миллионы на твоих схемах, жалкий *раб*!"
        }
       ]
      },
      {
       "location": "shop",
       "night": false,
-      "caption": "ФИНАЛ",
+      "caption": "СБОЙ СИСТЕМЫ",
+      "characters": [
+       "c1",
+       "c4"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "happy",
+        "text": "Я лишь усмехнулся и нажал красную кнопку на *смартфоне*."
+       },
+       {
+        "speaker": "c4",
+        "emotion": "scared",
+        "text": "Тревога, вся база данных и кассы моментально *заблокированы*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "happy",
+        "text": "Мой скрытый вирус превратил их дорогущие гаджеты в *кирпичи*!"
+       }
+      ]
+     },
+     {
+      "location": "home_room",
+      "night": true,
+      "caption": "ЗВОНОК",
       "characters": [
        "c1"
       ],
       "lines": [
        {
         "speaker": "narrator",
-        "emotion": "happy",
-        "text": "Федералы выплатили мне пятьдесят миллионов за разгром опаснейшего *синдиката*."
+        "emotion": "surprised",
+        "text": "Толпа обманутых покупателей разносит их элитный бутик в *щепки*!"
        },
        {
         "speaker": "narrator",
-        "emotion": "happy",
-        "text": "Я навсегда закрыл долги семьи и купил маме шикарную *квартиру*."
+        "emotion": "neutral",
+        "text": "На экране высветился панический звонок от самого *олигарха*."
        },
        {
         "speaker": "narrator",
-        "emotion": "happy",
-        "text": "Теперь на центральном проспекте сияет вывеска моей собственной технологической *корпорации*!"
+        "emotion": "scared",
+        "text": "Успею ли я спасти маму до прихода *полиции*?"
        }
       ]
      }
     ],
-    "yt_title": "Что если вчерашний булли рыдает у твоих ног? 💥",
-    "recap_done": true
+    "yt_title": "Что если одна красная кнопка разорит олигарха? 🔴"
+   },
+   {
+    "title": "Что если олигарх встанет на колени?",
+    "scenes": [
+     {
+      "location": "office",
+      "night": false,
+      "caption": "КАБИНЕТ БУРОВА",
+      "characters": [
+       "c1",
+       "c4"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Всесильный олигарх рухнул на колени передо *мной*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "neutral",
+        "text": "Я заблокировал краденую партию гаджетов, полностью разорив *врагов*."
+       },
+       {
+        "speaker": "c4",
+        "emotion": "scared",
+        "text": "Сними блокировку, меня посадят за неустойку в двадцать *миллионов*!"
+       }
+      ]
+     },
+     {
+      "location": "office",
+      "night": false,
+      "caption": "РАСПЛАТА",
+      "characters": [
+       "c1",
+       "c2",
+       "c4"
+      ],
+      "lines": [
+       {
+        "speaker": "c2",
+        "emotion": "angry",
+        "text": "Батя, не позорься, перед тобой же дворовый *нищеброд*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Отец с размаху влепил мажору сокрушительную *пощёчину*!"
+       },
+       {
+        "speaker": "c4",
+        "emotion": "angry",
+        "text": "Заткнись, этот пацан умножил нас на *ноль*!"
+       }
+      ]
+     },
+     {
+      "location": "street",
+      "night": false,
+      "caption": "УЛЬТИМАТУМ",
+      "characters": [
+       "c1"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "neutral",
+        "text": "Я молча положил на стол документ о прощении *долга*."
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "happy",
+        "text": "И потребовал отдать мне половину акций их сервисной *сети*."
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "scared",
+        "text": "Но в кармане у Бурова щёлкнул спрятанный *электрошокер*?!"
+       }
+      ]
+     }
+    ],
+    "yt_title": "Что если олигарх упал на колени перед школьником? 😱"
+   },
+   {
+    "title": "Что если победить систему?",
+    "scenes": [
+     {
+      "location": "office",
+      "night": false,
+      "caption": "ДОГОВОР",
+      "characters": [
+       "c1",
+       "c4"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Олигарх дрожащей рукой переписал на меня свой *бизнес*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "happy",
+        "text": "Я разгромил врагов их же оружием ради спасения *матери*."
+       },
+       {
+        "speaker": "c4",
+        "emotion": "sad",
+        "text": "Забирай документы, только не уничтожай репутацию моей *фирмы*!"
+       }
+      ]
+     },
+     {
+      "location": "hospital",
+      "night": false,
+      "caption": "СПАСЕНИЕ",
+      "characters": [
+       "c1",
+       "c3"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "happy",
+        "text": "Мы оплатили лучшую операцию в самой дорогой *клинике*."
+       },
+       {
+        "speaker": "c3",
+        "emotion": "happy",
+        "text": "Сынок, ты спас нас от гибели своим *умом*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "happy",
+        "text": "Врачи вышли с улыбкой: мама будет полностью *здорова*!"
+       }
+      ]
+     },
+     {
+      "location": "shop",
+      "night": false,
+      "caption": "НОВАЯ ЖИЗНЬ",
+      "characters": [
+       "c1",
+       "c2"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "happy",
+        "text": "Теперь бывший мажор Влад моет полы в моём *сервисе*."
+       },
+       {
+        "speaker": "c2",
+        "emotion": "sad",
+        "text": "Босс, я отсортировал детали, можно мне пойти на *обед*?"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "happy",
+        "text": "Никогда не сдавайся: даже из пепла можно построить *миллион*!"
+       }
+      ]
+     }
+    ],
+    "yt_title": "Что если победить олигарха одним только умом? 🧠"
    }
   ],
   "style": 2,
-  "store_tag": "s4",
-  "playlist_id": "PLeoU-b_lIm3o"
+  "store_tag": "s5",
+  "playlist_id": "PLbcIKPjPkveY"
  },
- "next_part": 6,
+ "next_part": 1,
  "history": [
   "Чужой паспорт",
   "Что если за окном минус 60?",
   "Что если лучший друг украл твоё имя?",
-  "Хлам на миллион"
+  "Хлам на миллион",
+  "Что если заработать миллион за неделю?"
  ],
  "uploads": [
   {
@@ -682,6 +696,11 @@
    "id": "AsT3tmdmRLU",
    "title": "Что если вчерашний булли рыдает у твоих ног? 💥 #shorts",
    "time": 1797605458
+  },
+  {
+   "id": "EKQP7_c4wjY",
+   "title": "Что если мажор швырнул в тебя разбитый флагман? 📱 #shorts",
+   "time": 1797616466
   }
  ],
  "films": [
