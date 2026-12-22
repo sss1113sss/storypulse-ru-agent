@@ -1,59 +1,99 @@
 {
  "series": {
-  "series_title": "Что если изгой станет твоим боссом?",
+  "series_title": "Что если твой нищий отец тайно владеет городом?",
   "hero": "c1",
   "characters": [
    {
     "id": "c1",
-    "name": "Арсений",
+    "name": "Артём",
     "gender": "male",
     "age": "teen",
     "skin": "light",
     "hair_style": "spiky",
     "hair_color": "dark_brown",
     "outfit": "hoodie",
-    "shirt_color": "charcoal",
-    "pants_color": "black",
+    "shirt_color": "navy",
+    "pants_color": "charcoal",
     "glasses": false,
     "beard": false
    },
    {
     "id": "c2",
-    "name": "Влад",
+    "name": "Виктор",
+    "gender": "male",
+    "age": "adult",
+    "skin": "fair",
+    "hair_style": "short",
+    "hair_color": "gray",
+    "outfit": "uniform",
+    "shirt_color": "olive",
+    "pants_color": "khaki",
+    "glasses": false,
+    "beard": true
+   },
+   {
+    "id": "c3",
+    "name": "Марк",
     "gender": "male",
     "age": "teen",
-    "skin": "fair",
+    "skin": "light",
     "hair_style": "short",
     "hair_color": "blonde",
     "outfit": "tshirt",
     "shirt_color": "red",
-    "pants_color": "navy",
+    "pants_color": "denim",
     "glasses": false,
     "beard": false
    },
    {
-    "id": "c3",
-    "name": "Алиса",
-    "gender": "female",
-    "age": "teen",
-    "skin": "light",
-    "hair_style": "ponytail",
-    "hair_color": "ginger",
-    "outfit": "dress",
-    "shirt_color": "teal",
-    "pants_color": "white",
-    "glasses": false,
+    "id": "c4",
+    "name": "Горский",
+    "gender": "male",
+    "age": "adult",
+    "skin": "tan",
+    "hair_style": "bald",
+    "hair_color": "black",
+    "outfit": "suit",
+    "shirt_color": "charcoal",
+    "pants_color": "black",
+    "glasses": true,
     "beard": false
    }
   ],
   "parts": [
    {
-    "title": "Часть 1: Публичный позор",
+    "title": "Часть 1: Тайна в подвале",
     "scenes": [
      {
       "location": "classroom",
       "night": false,
-      "caption": "ВЫПУСКНОЙ КЛАСС",
+      "caption": "УРОК ИСТОРИИ",
+      "characters": [
+       "c1",
+       "c3"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Нищий дворник сжёг миллион баксов на моих *глазах*!"
+       },
+       {
+        "speaker": "c3",
+        "emotion": "angry",
+        "text": "Эй, твой убогий папаша доедает мусор за мои *деньги*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "sad",
+        "text": "Мажор Марк при всех втоптал мой рюкзак в школьную *грязь*."
+       }
+      ]
+     },
+     {
+      "location": "kitchen",
+      "night": true,
+      "caption": "ДОМА В ПОЛНОЧЬ",
       "characters": [
        "c1",
        "c2"
@@ -62,76 +102,51 @@
        {
         "speaker": "narrator",
         "emotion": "scared",
-        "text": "Мой научный проект сожгли на глазах всей *школы*!"
+        "text": "Но в полночь отец спустился в бетонный *бункер*."
        },
        {
         "speaker": "c2",
-        "emotion": "angry",
-        "text": "Нищий урод никогда не поступит в нормальный *университет*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "sad",
-        "text": "Влад растоптал пепел и плюнул мне под *ноги*."
-       }
-      ]
-     },
-     {
-      "location": "school_corridor",
-      "night": false,
-      "caption": "КОРИДОР",
-      "characters": [
-       "c1",
-       "c3"
-      ],
-      "lines": [
-       {
-        "speaker": "c3",
-        "emotion": "angry",
-        "text": "Арсений, ты жалкий неудачник, навсегда исчезни из моей *жизни*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "sad",
-        "text": "Весь коридор дико заржал и начал снимать *видео*."
+        "emotion": "neutral",
+        "text": "Сегодня мы вернём полный контроль над этим глупым *городом*."
        }
       ]
      },
      {
       "location": "basement",
       "night": true,
-      "caption": "ТАЙНЫЙ ПОДВАЛ",
+      "caption": "СТАРЫЙ ПОДВАЛ",
       "characters": [
-       "c1"
+       "c1",
+       "c2"
       ],
       "lines": [
        {
         "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Я закрылся в сыром подвале на целых два *года*."
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "angry",
-        "text": "Каждую секунду я качал тело и писал секретный *код*."
-       },
-       {
-        "speaker": "narrator",
         "emotion": "surprised",
-        "text": "И вот мой первый вирус обрушил сервера их *семьи*!"
+        "text": "В стене загорелся скрытый монитор бронированного *хранилища*."
+       },
+       {
+        "speaker": "c2",
+        "emotion": "angry",
+        "text": "Каждый обидчик заплатит кровью за слёзы моего *сына*."
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "scared",
+        "text": "Внутри лежал золотой ключ и документ верховного *хозяина*!"
        }
       ]
      }
     ],
-    "yt_title": "Что если твою мечту сожгли на глазах всей школы? 🔥"
+    "yt_title": "Что если твой нищий отец сжёг миллион долларов? 😱"
    },
    {
-    "title": "Часть 2: Неузнаваемый гость",
+    "title": "Часть 2: Хозяин Тихоморска",
     "scenes": [
      {
-      "location": "gym",
-      "night": false,
-      "caption": "СПОРТЗАЛ",
+      "location": "basement",
+      "night": true,
+      "caption": "ТАЙНЫЙ БУНКЕР",
       "characters": [
        "c1",
        "c2"
@@ -140,426 +155,411 @@
        {
         "speaker": "narrator",
         "emotion": "surprised",
-        "text": "Школьный задира не узнал меня после двухлетней *прокачки*!"
+        "text": "Я узнал страшную тайну моего нищего *отца*!"
        },
        {
         "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Они сожгли мое будущее, а я вернулся тайным *миллиардером*."
-       },
-       {
-        "speaker": "c2",
-        "emotion": "angry",
-        "text": "Эй, качок, свали с моего любимого элитного *тренажера*!"
-       }
-      ]
-     },
-     {
-      "location": "gym",
-      "night": false,
-      "caption": "ТОТ ЖЕ ДЕНЬ",
-      "characters": [
-       "c1",
-       "c2"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "happy",
-        "text": "Я играючи поднял его центнер одной левой *рукой*."
-       },
-       {
-        "speaker": "c2",
         "emotion": "scared",
-        "text": "Кто ты такой, почему твои глаза мне так *знакомы*?!"
-       }
-      ]
-     },
-     {
-      "location": "street",
-      "night": true,
-      "caption": "УЛИЦА ГОРОДА",
-      "characters": [
-       "c1",
-       "c2",
-       "c3"
-      ],
-      "lines": [
+        "text": "Оказалось, обычный школьный уборщик втайне владеет всеми заводами нашего *города*."
+       },
        {
-        "speaker": "c3",
+        "speaker": "c2",
         "emotion": "surprised",
-        "text": "Влад, этот дерзкий громила только что сел в *майбах*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Я открыл красную папку и холодным взглядом оценил *документ*."
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "angry",
-        "text": "Завтра их особняк пойдет с молотка за чудовищные *долги*!"
+        "text": "Артём, ты не должен был вскрывать этот *сейф*!"
        }
       ]
-     }
-    ],
-    "yt_title": "Что если нищий изгой вернулся тайным миллиардером? 💰",
-    "recap_done": true
-   },
-   {
-    "title": "Часть 3: Полный выкуп",
-    "scenes": [
+     },
      {
-      "location": "office",
+      "location": "home_room",
       "night": false,
-      "caption": "ГЛАВНЫЙ ОФИС",
+      "caption": "СЛЕДУЮЩЕЕ УТРО",
       "characters": [
        "c1",
        "c2"
       ],
       "lines": [
        {
-        "speaker": "narrator",
-        "emotion": "surprised",
-        "text": "Я купил корпорацию своего главного врага за *гроши*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Они сожгли мое будущее в школе, а сегодня я их *босс*."
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Мажоры разрушили мою юность, но я выкупил их *империю*."
-       },
-       {
         "speaker": "c2",
-        "emotion": "angry",
-        "text": "Охрана, немедленно выкиньте этого оборванца вон из моего *кабинета*!"
-       }
-      ]
-     },
-     {
-      "location": "office",
-      "night": false,
-      "caption": "СОВЕТ ДИРЕКТОРОВ",
-      "characters": [
-       "c1",
-       "c2"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
         "emotion": "neutral",
-        "text": "Я с грохотом швырнул контрольный пакет прямо на *стол*."
-       },
-       {
-        "speaker": "c2",
-        "emotion": "scared",
-        "text": "Это подделка, у бывшего изгоя нет таких безумных *бабок*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "happy",
-        "text": "Теперь ты работаешь на меня, жалкий маменькин *сынок*."
-       }
-      ]
-     },
-     {
-      "location": "office",
-      "night": false,
-      "caption": "МИНУТУ СПУСТЯ",
-      "characters": [
-       "c1",
-       "c3"
-      ],
-      "lines": [
-       {
-        "speaker": "c3",
-        "emotion": "scared",
-        "text": "Арсений, пощади нас, я готова ради тебя на *все*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "angry",
-        "text": "Внезапно дверь вышибли крепкие парни с заряженным *оружием*!"
-       }
-      ]
-     }
-    ],
-    "yt_title": "Что если нищий изгой купил компанию твоего отца? 💼",
-    "recap_done": true
-   },
-   {
-    "title": "Часть 4: Ночная засада",
-    "scenes": [
-     {
-      "location": "garage",
-      "night": true,
-      "caption": "ТЁМНЫЙ ГАРАЖ",
-      "characters": [
-       "c1",
-       "c2"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Они заманили меня в ловушку ради кровавой *мести*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Я был униженным изгоем, а теперь *выкупил* компанию своего школьного мучителя."
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Я отобрал компанию у школьного тирана, и он обезумел от *ярости*."
-       },
-       {
-        "speaker": "c2",
-        "emotion": "angry",
-        "text": "Подпиши отказ от бизнеса, иначе живым отсюда не *выйдешь*!"
-       }
-      ]
-     },
-     {
-      "location": "garage",
-      "night": true,
-      "caption": "РАСПРАВА",
-      "characters": [
-       "c1",
-       "c2"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Влад со всей дури замахнулся ржавой стальной *арматурой*."
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "angry",
-        "text": "Я заблокировал смертельный удар и впечатал его в *стену*."
-       },
-       {
-        "speaker": "c2",
-        "emotion": "scared",
-        "text": "Откуда у ботана сила настоящего тренированного *монстра*?!"
-       }
-      ]
-     },
-     {
-      "location": "garage",
-      "night": true,
-      "caption": "ФИНАЛ ДРАКИ",
-      "characters": [
-       "c1",
-       "c2",
-       "c3"
-      ],
-      "lines": [
-       {
-        "speaker": "c3",
-        "emotion": "scared",
-        "text": "Брось арматуру, на улице воют полицейские *сирены*!"
+        "text": "Я притворялся бродягой десять лет ради твоей личной *безопасности*."
        },
        {
         "speaker": "narrator",
         "emotion": "surprised",
-        "text": "Но Влад дико оскалился и нажал кнопку на старом *диктофоне*..."
-       }
-      ]
-     }
-    ],
-    "yt_title": "Что если школьный задира заманил тебя в ловушку? 💀",
-    "recap_done": true
-   },
-   {
-    "title": "Часть 5: Страшный компромат",
-    "scenes": [
-     {
-      "location": "street",
-      "night": true,
-      "caption": "НОЧНАЯ УЛИЦА",
-      "characters": [
-       "c1",
-       "c2"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Враг раскопал самую грязную тайну моей *семьи*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Я был школьным изгоем, но разбогател и стал *боссом* своего мучителя."
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Загнанный в угол мажор нашел компромат, грозящий мне пожизненным *сроком*."
+        "text": "Отец нажал кнопку и заблокировал счета корпорации нашего *обидчика*."
        },
        {
         "speaker": "c2",
         "emotion": "angry",
-        "text": "Весь город узнает, что твой папаша обычный беглый *вор*!"
-       }
-      ]
-     },
-     {
-      "location": "street",
-      "night": true,
-      "caption": "МОМЕНТ ИСТИНЫ",
-      "characters": [
-       "c1",
-       "c2",
-       "c3"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "surprised",
-        "text": "Из динамика зазвучал искаженный голос моего пропавшего *отца*."
-       },
-       {
-        "speaker": "c2",
-        "emotion": "angry",
-        "text": "Верни акции, или запись прямо сейчас сольют в *СМИ*!"
-       },
-       {
-        "speaker": "c3",
-        "emotion": "scared",
-        "text": "Влад, остановись, твой отец лично подстроил ту старую *аварию*!"
-       }
-      ]
-     },
-     {
-      "location": "street",
-      "night": true,
-      "caption": "РАЗОБЛАЧЕНИЕ",
-      "characters": [
-       "c1",
-       "c2"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "angry",
-        "text": "Я моментально выхватил кассету и переломил ее пополам об *колено*."
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "happy",
-        "text": "Позади нас с визгом затормозил бронированный конвой следственного *комитета*!"
-       }
-      ]
-     }
-    ],
-    "yt_title": "Что если враг раскопал страшную тайну твоей семьи? 📁",
-    "recap_done": true
-   },
-   {
-    "title": "Часть 6: Сладкая расплата",
-    "scenes": [
-     {
-      "location": "classroom",
-      "night": false,
-      "caption": "РОДНАЯ ШКОЛА",
-      "characters": [
-       "c1",
-       "c2"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "surprised",
-        "text": "Главный задира школы теперь драит мой школьный *туалет*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Я был нищим изгоем, а теперь разбогател и стал *боссом* своего мучителя."
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Я разоблачил клан обидчиков и полностью завладел всем их *бизнесом*."
-       },
-       {
-        "speaker": "c2",
-        "emotion": "sad",
-        "text": "Босс, полы в кабинете физики вымыты до идеального *блеска*..."
-       }
-      ]
-     },
-     {
-      "location": "classroom",
-      "night": false,
-      "caption": "ТРИУМФ",
-      "characters": [
-       "c1",
-       "c3"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "happy",
-        "text": "Я вернулся сюда генеральным спонсором и полноправным хозяином этой *земли*."
-       },
-       {
-        "speaker": "c3",
-        "emotion": "sad",
-        "text": "Арсений, умоляю, прости меня, я люблю только *тебя*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Я брезгливо оттолкнул ее руку и молча надел *пиджак*."
+        "text": "Собирайся в школу, мажор Марк получит жестокий *урок*."
        }
       ]
      },
      {
       "location": "school_corridor",
       "night": false,
-      "caption": "НОВАЯ ЖИЗНЬ",
+      "caption": "В ШКОЛЕ",
       "characters": [
-       "c1"
+       "c1",
+       "c3"
       ],
       "lines": [
        {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Никогда не смейтесь над молчаливым пацаном в дешевом *худи*."
+        "speaker": "c3",
+        "emotion": "angry",
+        "text": "Падай на колени и вылизывай мой грязный *ботинок*!"
        },
        {
         "speaker": "narrator",
-        "emotion": "happy",
-        "text": "Завтра этот униженный изгой может стать вашим единственным *боссом*!"
+        "emotion": "neutral",
+        "text": "Вдруг личный телефон Марка разразился паническим *звонком*."
        }
       ]
      }
     ],
-    "yt_title": "Что если школьный тиран стал твоим уборщиком? 👑",
-    "recap_done": true
+    "yt_title": "Что если нищий школьный уборщик владеет городом? 🤫"
+   },
+   {
+    "title": "Часть 3: Крах мажора",
+    "scenes": [
+     {
+      "location": "school_corridor",
+      "night": false,
+      "caption": "ЗВОНОК СВЕРХУ",
+      "characters": [
+       "c1",
+       "c3"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Семья главного школьного мажора внезапно стала *нищей*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "neutral",
+        "text": "Мой папа дворник тайно управлял городом и обнулил счета наглого *одноклассника*."
+       },
+       {
+        "speaker": "c3",
+        "emotion": "scared",
+        "text": "Папа, почему у нашей семьи отобрали весь *бизнес*?!"
+       }
+      ]
+     },
+     {
+      "location": "office",
+      "night": false,
+      "caption": "КАБИНЕТ БОССА",
+      "characters": [
+       "c1",
+       "c2",
+       "c3"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Мы вошли на верхний этаж небоскрёба главной *корпорации*."
+       },
+       {
+        "speaker": "c2",
+        "emotion": "neutral",
+        "text": "Контракт расторгнут, выметайтесь из кабинета прямо на *улицу*."
+       },
+       {
+        "speaker": "c3",
+        "emotion": "scared",
+        "text": "Умоляю, пощадите компанию, господин верховный *владелец*!"
+       }
+      ]
+     },
+     {
+      "location": "street",
+      "night": false,
+      "caption": "У ВХОДА",
+      "characters": [
+       "c1",
+       "c2"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "У парадного входа с визгом затормозил бронированный *кортеж*."
+       },
+       {
+        "speaker": "c2",
+        "emotion": "scared",
+        "text": "Охрана, назад, сюда явился самый опасный бандит нашего *региона*!"
+       }
+      ]
+     }
+    ],
+    "yt_title": "Что если нищий отец за минуту разорил олигарха? 💸"
+   },
+   {
+    "title": "Часть 4: Незваный гость",
+    "scenes": [
+     {
+      "location": "street",
+      "night": false,
+      "caption": "ОПАСНАЯ ВСТРЕЧА",
+      "characters": [
+       "c1",
+       "c2",
+       "c4"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "scared",
+        "text": "Смертельный враг отца приставил к нам *пистолет*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "neutral",
+        "text": "Отец раскрыл тайное богатство, но теперь криминальный авторитет начал кровавую *охоту*."
+       },
+       {
+        "speaker": "c4",
+        "emotion": "angry",
+        "text": "Ты слишком долго прятался под маской жалкого *бомжа*!"
+       }
+      ]
+     },
+     {
+      "location": "office",
+      "night": false,
+      "caption": "ПЕРЕГОВОРЫ",
+      "characters": [
+       "c1",
+       "c2",
+       "c4"
+      ],
+      "lines": [
+       {
+        "speaker": "c4",
+        "emotion": "angry",
+        "text": "Перепиши все заводы города, или твой щенок не доживёт до *рассвета*."
+       },
+       {
+        "speaker": "c2",
+        "emotion": "angry",
+        "text": "Ты никогда не получишь власть над жизнями этих невинных *людей*."
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "scared",
+        "text": "Вооружённые боевики Горского наглухо перекрыли бронированными решётками все *выходы*."
+       }
+      ]
+     },
+     {
+      "location": "office",
+      "night": false,
+      "caption": "ЛОВУШКА В ОФИСЕ",
+      "characters": [
+       "c1",
+       "c2",
+       "c4"
+      ],
+      "lines": [
+       {
+        "speaker": "c4",
+        "emotion": "neutral",
+        "text": "Подписывай отказ от империи, время вышло прямо *сейчас*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Отец взял ручку и нарисовал на бланке кровавый *крест*."
+       }
+      ]
+     }
+    ],
+    "yt_title": "Что если бандит приставил пистолет к твоему отцу? 😨"
+   },
+   {
+    "title": "Часть 5: Засада в темноте",
+    "scenes": [
+     {
+      "location": "office",
+      "night": false,
+      "caption": "ПРЯМОЙ ВЫЗОВ",
+      "characters": [
+       "c1",
+       "c2",
+       "c4"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Отец швырнул горящие бумаги в лицо *бандиту*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "scared",
+        "text": "Мафиози Горский заблокировал нас в небоскрёбе, требуя отдать всю власть над *городом*."
+       },
+       {
+        "speaker": "c4",
+        "emotion": "angry",
+        "text": "Пристрелите обоих ублюдков прямо на этом *месте*!"
+       }
+      ]
+     },
+     {
+      "location": "garage",
+      "night": true,
+      "caption": "ПОБЕГ В ГАРАЖ",
+      "characters": [
+       "c1",
+       "c2"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "scared",
+        "text": "Мы кубарем скатились по лестнице в темноту заброшенного *гаража*."
+       },
+       {
+        "speaker": "c2",
+        "emotion": "neutral",
+        "text": "Артём, скорее пробивайся к главному щитку аварийной *тревоги*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Из мрака выскочила зловещая тень с железной *арматурой*."
+       }
+      ]
+     },
+     {
+      "location": "garage",
+      "night": true,
+      "caption": "НЕОЖИДАННЫЙ ВРАГ",
+      "characters": [
+       "c1",
+       "c3"
+      ],
+      "lines": [
+       {
+        "speaker": "c3",
+        "emotion": "angry",
+        "text": "Ты сломал мне жизнь, я размозжу твой поганый *череп*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "scared",
+        "text": "Сзади раздались выстрелы приближающихся наёмников безжалостного *Горского*."
+       }
+      ]
+     }
+    ],
+    "yt_title": "Что если отец швырнул горящие бумаги в мафиози? 🔥"
+   },
+   {
+    "title": "Часть 6: Разоблачение века",
+    "scenes": [
+     {
+      "location": "garage",
+      "night": true,
+      "caption": "ФИНАЛЬНЫЙ ШАНС",
+      "characters": [
+       "c1",
+       "c3"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "scared",
+        "text": "Оружие выстрелило в сантиметре от моей *головы*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Опасная мафия загнала нас в тупик подземки, пытаясь отобрать тайную власть моего *отца*."
+       },
+       {
+        "speaker": "c1",
+        "emotion": "angry",
+        "text": "Марк, очнись, бандиты убьют нас обоих ради сокрытия *улик*!"
+       }
+      ]
+     },
+     {
+      "location": "garage",
+      "night": true,
+      "caption": "ВСПЫШКА СВЕТА",
+      "characters": [
+       "c2",
+       "c3",
+       "c4"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Мажор опомнился и дёрнул пожарный рычаг блокировки стальных *ворот*."
+       },
+       {
+        "speaker": "c4",
+        "emotion": "scared",
+        "text": "Какого чёрта, откройте двери, нас заперли в этой *ловушке*!"
+       },
+       {
+        "speaker": "c2",
+        "emotion": "happy",
+        "text": "Камеры ведут прямую трансляцию твоих преступлений на все экраны *страны*!"
+       }
+      ]
+     },
+     {
+      "location": "street",
+      "night": false,
+      "caption": "СПУСТЯ МЕСЯЦ",
+      "characters": [
+       "c1",
+       "c2"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "happy",
+        "text": "Спецназ повязал банду, а отец превратил заводы в народные *парки*."
+       },
+       {
+        "speaker": "c2",
+        "emotion": "happy",
+        "text": "Главное богатство человека — это чистая совесть и крепкая *семья*."
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "happy",
+        "text": "Теперь весь мир гордится моим легендарным *отцом*!"
+       }
+      ]
+     }
+    ],
+    "yt_title": "Что если пуля пролетела в сантиметре от головы? 😱"
    }
   ],
   "style": 2,
-  "store_tag": "s6",
-  "playlist_id": "PLMSIu71WTy-Q"
+  "store_tag": "s7",
+  "playlist_id": "PLHcS2sarsdQE"
  },
- "next_part": 6,
+ "next_part": 1,
  "history": [
   "Чужой паспорт",
   "Что если за окном минус 60?",
   "Что если лучший друг украл твоё имя?",
   "Хлам на миллион",
   "Что если заработать миллион за неделю?",
-  "Что если изгой станет твоим боссом?"
+  "Что если изгой станет твоим боссом?",
+  "Что если твой нищий отец тайно владеет городом?"
  ],
  "uploads": [
   {
@@ -741,6 +741,11 @@
    "id": "7xqMIXsiuYs",
    "title": "Что если школьный тиран стал твоим уборщиком? 👑 #shorts",
    "time": 1797951370
+  },
+  {
+   "id": "oKbIBi0w2hc",
+   "title": "Что если твой нищий отец сжёг миллион долларов? 😱 #shorts",
+   "time": 1797961980
   }
  ],
  "films": [
