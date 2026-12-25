@@ -75,6 +75,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
           PARTS_PER_SERIES: ${{ vars.PARTS_PER_SERIES || '6' }}
+          THEME: ${{ vars.THEME || '' }}
           PYTHONUNBUFFERED: "1"
           AUTO_RUN: ${{ inputs.auto || 'false' }}
           YT_API_KEY: ${{ secrets.YT_API_KEY }}

@@ -49,6 +49,7 @@ https://aistudio.google.com/apikey → **Create API key** → скопируйт
 | Переменная | По умолчанию | Что делает |
 |---|---|---|
 | `PARTS_PER_SERIES` | 6 | частей в сериале |
+| `THEME` | (пусто) | тема следующего сериала: `school`, `love`, `family`, `money` или `humor`. Пусто — темы идут по очереди, без повторов подряд |
 | `YT_PRIVACY` | public | public / unlisted / private |
 | `GEMINI_MODEL` | gemini-flash-latest | модель Gemini |
 
