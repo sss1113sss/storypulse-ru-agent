@@ -139,8 +139,14 @@ def main():
         own = own_as_text(own_stats(st.get("uploads")))                # учимся на своих просмотрах
         if own:
             comp = (comp + "\n\n" + own).strip()
-        st["series"] = story.generate_series(st["history"], parts_n, comp, cfg.get("universe_city", "Тихоморск"))
+        # темы по очереди (школа, любовь, семья, деньги, юмор); прошлые сериалы были про школу
+        recent = st.get("themes") or (["school"] if st.get("history") else [])
+        theme = story.pick_theme(recent)
+        st["series"] = story.generate_series(st["history"], parts_n, comp, cfg.get("universe_city", "Тихоморск"),
+                                             theme=theme)
         st["series"] = story.refine_series(st["series"])               # навык 2: редактор
+        st["series"]["theme"] = theme
+        st["themes"] = (recent + [theme])[-20:]
         story.make_titles(st["series"], comp)                          # навык 3: названия
         st["series"]["style"] = 2          # новые сериалы — живая анимация (render2)
         st["series"]["store_tag"] = f"s{len(st['history']) + 1}"
