@@ -141,7 +141,7 @@ def main():
             comp = (comp + "\n\n" + own).strip()
         # темы по очереди (школа, любовь, семья, деньги, юмор); прошлые сериалы были про школу
         recent = st.get("themes") or (["school"] if st.get("history") else [])
-        theme = story.pick_theme(recent)
+        theme = st.pop("next_theme", None) or story.pick_theme(recent)   # next_theme — заказ на один сериал
         st["series"] = story.generate_series(st["history"], parts_n, comp, cfg.get("universe_city", "Тихоморск"),
                                              theme=theme)
         st["series"] = story.refine_series(st["series"])               # навык 2: редактор
