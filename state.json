@@ -1,159 +1,153 @@
 {
  "series": {
-  "series_title": "Что если открыть элитный ресторан из доширака? 🍜",
+  "series_title": "Что если дедушка тайно владел городом?",
   "hero": "c1",
   "characters": [
    {
     "id": "c1",
-    "name": "Тим",
+    "name": "Арсений",
     "gender": "male",
     "age": "teen",
     "skin": "light",
     "hair_style": "spiky",
-    "hair_color": "ginger",
+    "hair_color": "dark_brown",
     "outfit": "hoodie",
     "shirt_color": "navy",
-    "pants_color": "denim",
+    "pants_color": "charcoal",
     "glasses": false,
     "beard": false
    },
    {
     "id": "c2",
-    "name": "Гоша",
+    "name": "Дед Семён",
     "gender": "male",
-    "age": "teen",
+    "age": "old",
     "skin": "fair",
-    "hair_style": "curly",
-    "hair_color": "brown",
-    "outfit": "tshirt",
-    "shirt_color": "yellow",
-    "pants_color": "charcoal",
+    "hair_style": "bald",
+    "hair_color": "gray",
+    "outfit": "coat",
+    "shirt_color": "khaki",
+    "pants_color": "brown",
     "glasses": true,
-    "beard": false
+    "beard": true
    },
    {
     "id": "c3",
+    "name": "Мама Ольга",
+    "gender": "female",
+    "age": "adult",
+    "skin": "light",
+    "hair_style": "bun",
+    "hair_color": "brown",
+    "outfit": "tshirt",
+    "shirt_color": "teal",
+    "pants_color": "blue",
+    "glasses": false,
+    "beard": false
+   },
+   {
+    "id": "c4",
     "name": "Виктор",
     "gender": "male",
     "age": "adult",
-    "skin": "tan",
-    "hair_style": "bald",
-    "hair_color": "dark_brown",
+    "skin": "fair",
+    "hair_style": "short",
+    "hair_color": "black",
     "outfit": "suit",
-    "shirt_color": "maroon",
-    "pants_color": "charcoal",
+    "shirt_color": "charcoal",
+    "pants_color": "black",
     "glasses": false,
-    "beard": true
+    "beard": false
    }
   ],
   "parts": [
    {
-    "title": "Часть 1: Гениальный стартап",
+    "title": "Секрет в подвале",
     "scenes": [
      {
-      "location": "garage",
+      "location": "street",
       "night": false,
-      "caption": "СТАРТАП В ГАРАЖЕ",
+      "caption": "УТРО СНОСА",
       "characters": [
        "c1",
-       "c2"
+       "c3",
+       "c4"
       ],
       "lines": [
        {
         "speaker": "narrator",
-        "emotion": "surprised",
-        "text": "Моя адская сковородка только что с грохотом *взорвалась*!"
-       },
-       {
-        "speaker": "c2",
         "emotion": "scared",
-        "text": "Тим, туши! Элитные рестораны высокой кухни обычно не *пылают*!"
+        "text": "Тяжёлый бульдозер сминает наш дом прямо *сейчас*!"
        },
        {
-        "speaker": "narrator",
-        "emotion": "happy",
-        "text": "А я просто заваривал пачку дешёвого доширака в ржавом *ведре*."
-       }
-      ]
-     },
-     {
-      "location": "garage",
-      "night": false,
-      "caption": "ПЕРВЫЙ КЛИЕНТ",
-      "characters": [
-       "c1",
-       "c2"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "sad",
-        "text": "Мой коммерческий талант пока способны оценить только бездомные *коты*."
+        "speaker": "c4",
+        "emotion": "angry",
+        "text": "Живо выметайтесь, весь Тихоморск теперь принадлежит только *мне*!"
        },
-       {
-        "speaker": "c2",
-        "emotion": "surprised",
-        "text": "Ложись! К нашему гаражу идёт свирепый ресторанный критик *Виктор*!"
-       }
-      ]
-     },
-     {
-      "location": "garage",
-      "night": false,
-      "caption": "ДЕГУСТАЦИЯ",
-      "characters": [
-       "c1",
-       "c3"
-      ],
-      "lines": [
        {
         "speaker": "c3",
-        "emotion": "angry",
-        "text": "Где этот кулинарный гений? Требую подать легендарное *дефлопе*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Я накрыл сгоревшую лапшу лопухом и с ужасом понёс *клиенту*!"
+        "emotion": "sad",
+        "text": "Умоляю, нам с сыном совершенно некуда *идти*!"
        }
       ]
-     }
-    ],
-    "yt_title": "Что если выдать горящий гараж за элитный ресторан? 🔥"
-   },
-   {
-    "title": "Часть 2: Мишлен из гаража",
-    "scenes": [
+     },
      {
-      "location": "garage",
+      "location": "street",
       "night": false,
-      "caption": "ВЕРДИКТ",
+      "caption": "ШАГ ДЕДУШКИ",
       "characters": [
        "c1",
-       "c3"
+       "c2",
+       "c4"
       ],
       "lines": [
        {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Критик со звоном выплюнул вилку прямо в *стену*!"
+        "speaker": "c2",
+        "emotion": "neutral",
+        "text": "Не реви, дочка, этот хам подавится собственной *жадностью*!"
        },
        {
         "speaker": "narrator",
         "emotion": "neutral",
-        "text": "Мы продаём копеечную лапшу под видом королевского деликатеса в *гараже*."
+        "text": "Дедуля вечно мнит себя крутым агентом, забывая *очки*."
        },
        {
-        "speaker": "c3",
+        "speaker": "c2",
         "emotion": "surprised",
-        "text": "Боже мой... Эта жжёная горечь — абсолютно чистый *гений*!"
+        "text": "Арсений, пулей лети в подвал за синей *коробкой*!"
        }
       ]
      },
      {
-      "location": "garage",
+      "location": "basement",
       "night": false,
-      "caption": "ТРИУМФ",
+      "caption": "ТАЙНИК",
+      "characters": [
+       "c1"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Внутри хранились секретные архивные чертежи всей набережной *города*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "scared",
+        "text": "И единственным законным хозяином миллиардного района значился семилетний *я*!"
+       }
+      ]
+     }
+    ],
+    "yt_title": "Что если нищий дедушка тайно владеет всем городом? 🏙️"
+   },
+   {
+    "title": "Детская подпись",
+    "scenes": [
+     {
+      "location": "kitchen",
+      "night": false,
+      "caption": "НА КУХНЕ",
       "characters": [
        "c1",
        "c2",
@@ -161,165 +155,26 @@
       ],
       "lines": [
        {
-        "speaker": "c2",
-        "emotion": "happy",
-        "text": "Он реально поверил, что кусок гари — это редкий *трюфель*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "happy",
-        "text": "Кажется, моя полная кулинарная бездарность наконец приносит солидные *дивиденды*."
-       },
-       {
-        "speaker": "c3",
-        "emotion": "happy",
-        "text": "Ставлю высший балл! Завтра приведу обедать самого *мэра*!"
-       }
-      ]
-     },
-     {
-      "location": "garage",
-      "night": false,
-      "caption": "НОВАЯ БЕДА",
-      "characters": [
-       "c1",
-       "c2"
-      ],
-      "lines": [
-       {
-        "speaker": "c2",
-        "emotion": "scared",
-        "text": "Тим, мэр не станет хлебать бульон из собачьей *миски*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "И тут над нашими головами с треском лопнула водопроводная *труба*!"
-       }
-      ]
-     }
-    ],
-    "yt_title": "Что если скормить критику доширак под видом трюфеля? 🍜",
-    "recap_done": true
-   },
-   {
-    "title": "Часть 3: Потоп высокой кухни",
-    "scenes": [
-     {
-      "location": "garage",
-      "night": false,
-      "caption": "КАТАСТРОФА",
-      "characters": [
-       "c1",
-       "c2"
-      ],
-      "lines": [
-       {
         "speaker": "narrator",
         "emotion": "surprised",
-        "text": "Ледяной фонтан сбил Гошу прямо в помойное *ведро*!"
+        "text": "Моя детская закорючка стоит полтора миллиарда *рублей*!"
        },
        {
         "speaker": "narrator",
         "emotion": "neutral",
-        "text": "Мы продаём копеечный *доширак* как элитный деликатес, а сегодня к нам нагрянет мэр!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Мы открыли элитный ресторан в гараже, а теперь ждём *мэра*."
-       },
-       {
-        "speaker": "c2",
-        "emotion": "scared",
-        "text": "Спасай запасы! Вся дорогая лапша уже всплыла к *потолку*!"
-       }
-      ]
-     },
-     {
-      "location": "garage",
-      "night": false,
-      "caption": "ГЕНИАЛЬНАЯ ИДЕЯ",
-      "characters": [
-       "c1",
-       "c2"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Спокойно, мы назовём это эксклюзивным подводным рестораном европейской *кухни*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "happy",
-        "text": "Моя способность мгновенно выкручиваться из позора точно заслуживает отдельной *нобелевки*."
-       },
-       {
-        "speaker": "c2",
-        "emotion": "surprised",
-        "text": "Смотри в щель, чёрный кортеж перекрыл всю нашу *улицу*!"
-       }
-      ]
-     },
-     {
-      "location": "street",
-      "night": false,
-      "caption": "У ВХОДА",
-      "characters": [
-       "c1",
-       "c3"
-      ],
-      "lines": [
-       {
-        "speaker": "c3",
-        "emotion": "happy",
-        "text": "Господин мэр, вас ждёт взрыв эмоций в этих *трущобах*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "И в этот миг железная дверь гаража рухнула на *лимузин*!"
-       }
-      ]
-     }
-    ],
-    "yt_title": "Что если твой элитный ресторан затопило перед мэром? 🌊",
-    "recap_done": true
-   },
-   {
-    "title": "Часть 4: Мэр на мокром месте",
-    "scenes": [
-     {
-      "location": "street",
-      "night": false,
-      "caption": "АВАРИЯ",
-      "characters": [
-       "c1",
-       "c3"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Наша ржавая дверь сплющила крышу мэрского *лимузина*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Мы варим доширак в затопленном гараже, притворяясь мишленовскими *поварами*."
+        "text": "Олигарх сносит наш дом, не зная о грандиозном дедушкином *секрете*."
        },
        {
         "speaker": "c3",
         "emotion": "surprised",
-        "text": "Браво! Шеф лично крушит скучные рамки ради дорогих *гостей*!"
+        "text": "Папа, откуда у обычного скромного сантехника эти золотые *патенты*?"
        }
       ]
      },
      {
-      "location": "garage",
+      "location": "kitchen",
       "night": false,
-      "caption": "ПРИЁМ ГОСТЕЙ",
+      "caption": "ПРАВДА",
       "characters": [
        "c1",
        "c2"
@@ -327,105 +182,74 @@
       "lines": [
        {
         "speaker": "c2",
-        "emotion": "scared",
-        "text": "Они же идут прямо по колено в грязной *жиже*!"
-       },
-       {
-        "speaker": "narrator",
         "emotion": "neutral",
-        "text": "Приветствуем вип-персон в авторском плавучем ресторане глубоководного *Тихоморска*!"
+        "text": "Я лично проектировал этот порт и подарил его *внуку*."
        },
        {
         "speaker": "narrator",
-        "emotion": "sad",
-        "text": "Я вру так уверенно, что сам почти поверил в этот *бред*."
-       }
-      ]
-     },
-     {
-      "location": "garage",
-      "night": false,
-      "caption": "ГЛАВНОЕ БЛЮДО",
-      "characters": [
-       "c1",
-       "c3"
-      ],
-      "lines": [
-       {
-        "speaker": "c3",
         "emotion": "happy",
-        "text": "Мэр в диком восторге и требует подать главное *блюдо*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "А в кипящем чане вместо деликатеса всплыл грязный шерстяной *носок*!"
-       }
-      ]
-     }
-    ],
-    "yt_title": "Что если случайно раздавить лимузин самого мэра? 😱",
-    "recap_done": true
-   },
-   {
-    "title": "Часть 5: Носок высокой кухни",
-    "scenes": [
-     {
-      "location": "garage",
-      "night": false,
-      "caption": "ДЕГУСТАЦИЯ ВЕКА",
-      "characters": [
-       "c1",
-       "c2"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Мэр подцепил вилкой мокрый вонючий шерстяной *носок*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Мы кормим мэра дешёвой лапшой в гараже, выдавая её за *шедевр*."
-       },
-       {
-        "speaker": "c2",
-        "emotion": "scared",
-        "text": "Шеф, соври скорее, что это редчайший глубоководный *кальмар*!"
+        "text": "Обалдеть, я официально стал самым богатым бездомным во всей *школе*."
        }
       ]
      },
      {
-      "location": "garage",
+      "location": "home_room",
       "night": false,
-      "caption": "НЕМОЙ ШОК",
+      "caption": "ОБЫСК",
       "characters": [
        "c1",
-       "c3"
+       "c4"
       ],
       "lines": [
        {
-        "speaker": "c3",
-        "emotion": "surprised",
-        "text": "Потрясающая упругость! Это молекулярная вытяжка из элитных водорослей *Байкала*?"
-       },
-       {
         "speaker": "narrator",
-        "emotion": "sad",
-        "text": "В этот момент я искренне пожалел, что прогуливал уроки *химии*."
+        "emotion": "scared",
+        "text": "Входная дубовая дверь внезапно с треском слетела с *петель*!"
        },
        {
-        "speaker": "c3",
+        "speaker": "c4",
         "emotion": "angry",
-        "text": "Погодите-ка... Почему на этом редком кальмаре выбит сороковой *размер*?!"
+        "text": "Живо отдайте печать мэра, или я вас живьём *закопаю*!"
+       }
+      ]
+     }
+    ],
+    "yt_title": "Что если твоя детская закорючка стоит 1,5 миллиарда? 💸"
+   },
+   {
+    "title": "Ночной побег",
+    "scenes": [
+     {
+      "location": "home_room",
+      "night": true,
+      "caption": "АТАКА",
+      "characters": [
+       "c1",
+       "c2",
+       "c4"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "scared",
+        "text": "Озверевший олигарх швырнул шкаф прямо в *дедушку*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "neutral",
+        "text": "Жадный застройщик отчаянно охотится за дедушкиной печатью на владение *городом*."
+       },
+       {
+        "speaker": "c4",
+        "emotion": "angry",
+        "text": "Эта драгоценная бумага сделает меня полноправным королём всего золотого *побережья*!"
        }
       ]
      },
      {
       "location": "garage",
-      "night": false,
-      "caption": "РАЗОБЛАЧЕНИЕ",
+      "night": true,
+      "caption": "В ГАРАЖЕ",
       "characters": [
        "c1",
        "c2"
@@ -433,112 +257,273 @@
       "lines": [
        {
         "speaker": "c2",
-        "emotion": "scared",
-        "text": "Охрана достаёт наручники, нас сейчас посадят за кулинарный *террор*!"
-       },
-       {
-        "speaker": "narrator",
         "emotion": "surprised",
-        "text": "И внезапно стену гаража проломила моя разъярённая *бабушка*!"
-       }
-      ]
-     }
-    ],
-    "yt_title": "Что если выдать вонючий носок за элитный деликатес? 🧦",
-    "recap_done": true
-   },
-   {
-    "title": "Часть 6: Бабушкин ресторан",
-    "scenes": [
-     {
-      "location": "garage",
-      "night": false,
-      "caption": "ЯВЛЕНИЕ БАБУЛИ",
-      "characters": [
-       "c1",
-       "c3"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "surprised",
-        "text": "Бабушка с криком огрела шваброй испуганного *мэра*!"
+        "text": "Внук, живо прыгай в семейный фургон, рванём в *мэрию*!"
        },
        {
         "speaker": "narrator",
         "emotion": "neutral",
-        "text": "Мы продавали мэру дешёвый *доширак* в гараже под видом ресторана высокой кухни!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Наш фальшивый гаражный ресторан разоблачили, когда мэр чуть не съел *носок*."
-       },
-       {
-        "speaker": "c3",
-        "emotion": "scared",
-        "text": "Женщина, стойте! Перед вами законный глава всей нашей городской *администрации*!"
+        "text": "Наш ржавый старый драндулет тарахтел громче стаи перепуганных *коров*."
        }
       ]
      },
      {
       "location": "garage",
-      "night": false,
-      "caption": "ДОМАШНИЙ ОБЕД",
+      "night": true,
+      "caption": "ПОГОНЯ",
       "characters": [
        "c1",
-       "c3"
+       "c2"
       ],
       "lines": [
        {
         "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Бабуля мигом выплеснула помои и выставила таз со сдобной *выпечкой*."
+        "emotion": "scared",
+        "text": "Огромный бронированный внедорожник наглухо перекрыл нам единственный выезд со *двора*!"
        },
        {
-        "speaker": "c3",
-        "emotion": "happy",
-        "text": "Божественные небеса! Это самое вкусное горячее блюдо во всей *галактике*!"
+        "speaker": "c2",
+        "emotion": "surprised",
+        "text": "Арсений, держись изо всех сил, ныряем в подземный *тоннель*!"
+       }
+      ]
+     }
+    ],
+    "yt_title": "Что если олигарх напал на деда из-за тайной печати? 💥"
+   },
+   {
+    "title": "Тайный тоннель",
+    "scenes": [
+     {
+      "location": "basement",
+      "night": true,
+      "caption": "ПОД ЗЕМЛЁЙ",
+      "characters": [
+       "c1",
+       "c2"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Бетонный пол гаража провалился в бездонную *пропасть*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "neutral",
+        "text": "Спасая дом от сноса, мы мчимся дедушкиными секретными *катакомбами*."
        },
        {
         "speaker": "narrator",
         "emotion": "happy",
-        "text": "Мой грандиозный стартап с треском проиграл бабушкиным горячим *пирожкам*."
+        "text": "Оказывается, дед годами долбил подвал вовсе не для соленых *огурцов*."
+       }
+      ]
+     },
+     {
+      "location": "office",
+      "night": true,
+      "caption": "АРХИВ МЭРИИ",
+      "characters": [
+       "c1",
+       "c2",
+       "c4"
+      ],
+      "lines": [
+       {
+        "speaker": "c2",
+        "emotion": "neutral",
+        "text": "Этот тайный лабиринт ведёт прямо в главный сейф городской *мэрии*."
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "scared",
+        "text": "Но у массивной бронированной двери нас уже поджидал безумный *Виктор*!"
+       },
+       {
+        "speaker": "c4",
+        "emotion": "angry",
+        "text": "Дядя Семён, ты бросил меня на произвол судьбы двадцать лет *назад*!"
+       }
+      ]
+     },
+     {
+      "location": "office",
+      "night": true,
+      "caption": "РАЗГАДКА",
+      "characters": [
+       "c1",
+       "c2"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Дедушка внезапно бросил ключи и крепко обнял заклятого *племянника*!"
+       }
+      ]
+     }
+    ],
+    "yt_title": "Что если дедушка прорыл тайный тоннель в сейф мэрии? 🏦"
+   },
+   {
+    "title": "Семейный узел",
+    "scenes": [
+     {
+      "location": "office",
+      "night": true,
+      "caption": "СКАНДАЛ",
+      "characters": [
+       "c1",
+       "c2",
+       "c4"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Грозный олигарх упал на колени и *разрыдался*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "neutral",
+        "text": "Опасный застройщик оказался дедушкиным племянником, годами копившим детские горькие *обиды*."
+       },
+       {
+        "speaker": "c4",
+        "emotion": "sad",
+        "text": "Ты подарил весь цветущий город внуку, а меня бессердечно *выгнал*!"
+       }
+      ]
+     },
+     {
+      "location": "office",
+      "night": true,
+      "caption": "ДОКУМЕНТ",
+      "characters": [
+       "c1",
+       "c2",
+       "c4"
+      ],
+      "lines": [
+       {
+        "speaker": "c2",
+        "emotion": "sad",
+        "text": "Глупый мальчик, скорей открой второе потайное дно этой железной *папки*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "neutral",
+        "text": "Семейные разборки у нас всегда получаются эпичнее любых бразильских *сериалов*."
+       },
+       {
+        "speaker": "c4",
+        "emotion": "surprised",
+        "text": "Тут оформлен благотворительный строительный фонд на моё имя с самого *детства*?"
+       }
+      ]
+     },
+     {
+      "location": "office",
+      "night": true,
+      "caption": "ВЫБОР",
+      "characters": [
+       "c1",
+       "c4"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "scared",
+        "text": "За окном тяжёлые бульдозеры уже тронулись на сокрушительный таран нашего *дома*!"
+       }
+      ]
+     }
+    ],
+    "yt_title": "Что если грозный олигарх упал на колени перед дедом? 😳"
+   },
+   {
+    "title": "Новый Тихоморск",
+    "scenes": [
+     {
+      "location": "street",
+      "night": false,
+      "caption": "ОТМЕНА СНОСА",
+      "characters": [
+       "c1",
+       "c3",
+       "c4"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Многотонный ковш экскаватора замер в миллиметре от *окна*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "neutral",
+        "text": "Узнав правду о дедушкиной заботе, Виктор помчался останавливать безумный *снос*."
+       },
+       {
+        "speaker": "c4",
+        "emotion": "happy",
+        "text": "Глушите моторы, мы строим здесь огромный бесплатный семейный *парк*!"
        }
       ]
      },
      {
       "location": "street",
       "night": false,
-      "caption": "ГОД СПУСТЯ",
+      "caption": "ПРИМИРЕНИЕ",
       "characters": [
-       "c1",
-       "c2"
+       "c2",
+       "c3",
+       "c4"
       ],
       "lines": [
        {
+        "speaker": "c3",
+        "emotion": "happy",
+        "text": "Брат, бросай дурацкую стройку и заходи пробовать горячий яблочный *пирог*!"
+       },
+       {
         "speaker": "c2",
         "emotion": "happy",
-        "text": "Теперь у бабули лучший ресторан города, а мы смирно чистим *картошку*!"
+        "text": "Тепло родного очага во сто крат ценнее любых бетонных коробок и *миллиардов*."
+       }
+      ]
+     },
+     {
+      "location": "park",
+      "night": false,
+      "caption": "СПУСТЯ МЕСЯЦ",
+      "characters": [
+       "c1"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "neutral",
+        "text": "Быть властелином города прикольно, но мамины сочные пироги явно *круче*."
        },
        {
         "speaker": "narrator",
         "emotion": "happy",
-        "text": "Зато нас кормят бесплатно и полиция больше не ищет *шеф-повара*."
+        "text": "Старая дедушкина тайна спасла не просто наш квартал, а вернула *семью*!"
        }
       ]
      }
     ],
-    "yt_title": "Что если бабушка нападет на мэра города со шваброй? 🧹",
-    "recap_done": true
+    "yt_title": "Что если ковш экскаватора замер в миллиметре от окна? 😱"
    }
   ],
-  "theme": "humor",
+  "theme": "family",
   "style": 2,
-  "store_tag": "s9",
-  "playlist_id": "PLM5mRuS-FOQM"
+  "store_tag": "s10",
+  "playlist_id": "PLZ5TraOu_RVg"
  },
- "next_part": 6,
+ "next_part": 1,
  "history": [
   "Чужой паспорт",
   "Что если за окном минус 60?",
@@ -548,7 +533,8 @@
   "Что если изгой станет твоим боссом?",
   "Что если твой нищий отец тайно владеет городом?",
   "Что если нищий отец купил твою школу?",
-  "Что если открыть элитный ресторан из доширака? 🍜"
+  "Что если открыть элитный ресторан из доширака? 🍜",
+  "Что если дедушка тайно владел городом?"
  ],
  "uploads": [
   {
@@ -820,6 +806,11 @@
    "id": "GUyGoNq_tDU",
    "title": "Что если бабушка нападет на мэра города со шваброй? 🧹 #shorts",
    "time": 1798480308
+  },
+  {
+   "id": "1dNoDF4u9_E",
+   "title": "Что если нищий дедушка тайно владеет всем городом? 🏙️ #shorts",
+   "time": 1798536260
   }
  ],
  "films": [
@@ -969,6 +960,7 @@
  "last_film_at": 1798545600,
  "themes": [
   "school",
-  "humor"
+  "humor",
+  "family"
  ]
 }
