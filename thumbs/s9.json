@@ -1,0 +1,54 @@
+{
+ "title": "Что если открыть элитный ресторан из доширака? 🍜",
+ "cast": {
+  "characters": [
+   {
+    "id": "c1",
+    "name": "Тим",
+    "gender": "male",
+    "age": "teen",
+    "skin": "light",
+    "hair_style": "spiky",
+    "hair_color": "ginger",
+    "outfit": "hoodie",
+    "shirt_color": "navy",
+    "pants_color": "denim",
+    "glasses": false,
+    "beard": false
+   },
+   {
+    "id": "c2",
+    "name": "Гоша",
+    "gender": "male",
+    "age": "teen",
+    "skin": "fair",
+    "hair_style": "curly",
+    "hair_color": "brown",
+    "outfit": "tshirt",
+    "shirt_color": "yellow",
+    "pants_color": "charcoal",
+    "glasses": true,
+    "beard": false
+   },
+   {
+    "id": "c3",
+    "name": "Виктор",
+    "gender": "male",
+    "age": "adult",
+    "skin": "tan",
+    "hair_style": "bald",
+    "hair_color": "dark_brown",
+    "outfit": "suit",
+    "shirt_color": "maroon",
+    "pants_color": "charcoal",
+    "glasses": false,
+    "beard": true
+   }
+  ],
+  "hero": "c1",
+  "rival": "c3",
+  "location": "garage",
+  "night": false
+ },
+ "thumb_text": "РЕСТОРАН ИЗ ДОШИРАКА"
+}

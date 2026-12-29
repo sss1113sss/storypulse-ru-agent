@@ -35,8 +35,58 @@ def save_state(st):
         json.dump(st, f, ensure_ascii=False, indent=1)
 
 
+THUMBS = os.path.join(ROOT, "thumbs")   # thumbs/<tag>.json — герои и текст обложки для старых сериалов
+
+
+def film_cast(film):
+    if film.get("cast"):
+        return film["cast"], film.get("thumb_text")
+    p = os.path.join(THUMBS, f"{film['tag']}.json")
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as f:
+            d = json.load(f)
+        return d.get("cast"), d.get("thumb_text")
+    return None, None
+
+
+def apply_thumbnail(film):
+    """Рисует обложку 1280x720 и ставит её на длинное видео. Неудача — попробуем в следующий запуск."""
+    cast, text = film_cast(film)
+    if not cast:
+        return
+    try:
+        from thumb import fallback_text, make_thumbnail, set_thumbnail
+        out = os.path.join(ROOT, "out", f"thumb_{film['tag']}.jpg")
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        make_thumbnail(cast, text or fallback_text(film["title"]), out)
+        set_thumbnail(film["video_id"], out)
+        film["thumb"] = "done"
+        print("Обложка поставлена: https://youtu.be/" + film["video_id"])
+    except Exception as e:
+        film["thumb_tries"] = film.get("thumb_tries", 0) + 1
+        print("Обложка не поставлена (попробую ещё):", repr(e)[:300])
+        if film["thumb_tries"] >= 4:
+            film["thumb"] = "failed"
+
+
+def process_thumbs(st):
+    for film in st.get("films", []):
+        vid = film.get("video_id")
+        if vid and vid not in ("skipped", "failed") and not film.get("thumb"):
+            if film_cast(film)[0]:
+                apply_thumbnail(film)
+
+
+def pending_work(st):
+    films = st.get("films", [])
+    return any(not f.get("video_id") for f in films) or any(
+        f.get("video_id") not in (None, "skipped", "failed") and not f.get("thumb") and film_cast(f)[0]
+        for f in films)
+
+
 def process_films(st):
-    """Собирает готовые сериалы в одно длинное видео и публикует (одно за запуск)."""
+    """Собирает готовые сериалы в одно длинное видео и публикует (одно за запуск), ставит обложки."""
+    process_thumbs(st)
     queue = [f for f in st.get("films", []) if not f.get("video_id")]
     if not queue:
         return
@@ -83,6 +133,7 @@ def process_films(st):
         film["publish_at"] = when.isoformat()
         st["last_film_at"] = int(when.timestamp())
         add_to_playlist(film.get("playlist_id"), vid)
+        apply_thumbnail(film)                                          # навык 7: своя обложка
         print(f"Полный фильм загружен, выйдет {when:%d.%m %H:%M} (Ташкент): https://youtu.be/" + vid)
         store.drop(film["tag"])
     except Exception as e:
@@ -117,7 +168,7 @@ def main():
         # Встроенный cron GitHub срабатывает с опозданием на часы и даёт лишние выпуски.
         # Расписание ведёт cron-job.org (workflow_dispatch с auto=true).
         print("Запуск по cron GitHub пропущен — расписание ведёт cron-job.org.")
-        if any(not f.get("video_id") for f in st.get("films", [])):
+        if pending_work(st):
             process_films(st)
             save_state(st)
         return
@@ -225,14 +276,20 @@ def main():
             import store
             store.save_part(s["store_tag"], i, video)
             if i + 1 == n:
-                st.setdefault("films", []).append({
-                    "tag": s["store_tag"], "title": s["series_title"], "n": n,
-                    "parts": [p.get("yt_title") or p["title"] for p in s["parts"]],
-                    "playlist_id": s.get("playlist_id")})
+                film = {"tag": s["store_tag"], "title": s["series_title"], "n": n,
+                        "parts": [p.get("yt_title") or p["title"] for p in s["parts"]],
+                        "playlist_id": s.get("playlist_id")}
+                try:                                                   # для обложки полного фильма
+                    from thumb import cast_from_series
+                    film["cast"] = cast_from_series(s)
+                    film["thumb_text"] = story.thumb_text(s)
+                except Exception as e:
+                    print("Данные для обложки не сохранены:", repr(e)[:200])
+                st.setdefault("films", []).append(film)
                 save_state(st)
         except Exception as e:
             print("Сохранение для полного фильма не удалось:", repr(e)[:300])
-    if any(not f.get("video_id") for f in st.get("films", [])):
+    if pending_work(st):
         process_films(st)
         save_state(st)
 

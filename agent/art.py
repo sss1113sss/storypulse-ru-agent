@@ -202,13 +202,13 @@ def _face(cr, cx, cy, r, emotion, mouth_open, blink, lw, gaze=0):
 
 
 @lru_cache(maxsize=2048)
-def _character_cached(key, emotion, mouth_open, blink, pose="down", gaze=0, v2=False):
+def _character_cached(key, emotion, mouth_open, blink, pose="down", gaze=0, v2=False, scale=1.0):
     spec = dict(key)
     age = spec.get("age", "adult")
     if age not in AGE_PROPS:
         age = "adult"
     P = AGE_PROPS[age]
-    H = P["h"]
+    H = int(P["h"] * scale)          # scale > 1 — крупный персонаж для обложки
     W = int(H * (0.98 if v2 else 0.62))
     pad = int(H * 0.16) if v2 else 0          # место над головой для поднятых рук
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H + 6 + pad)
@@ -426,14 +426,15 @@ def _arms_v2(cr, pose, cx, tw, t_top, t_bot, w, shirt, skin, outfit, lw):
         _arm(cr, sx, sy, -side * ang, bend, side, length, w, shirt, skin, outfit, lw, fist=(pose == "fists"))
 
 
-def character_sprite(spec, emotion="neutral", mouth_open=False, blink=False, pose="down", gaze=0, v2=False):
+def character_sprite(spec, emotion="neutral", mouth_open=False, blink=False, pose="down", gaze=0, v2=False,
+                     scale=1.0):
     keys = ("age", "gender", "skin", "hair_color", "hair_style", "shirt_color", "pants_color",
             "outfit", "glasses", "beard")
     key = tuple((k, spec.get(k)) for k in keys)
     if emotion not in ("neutral", "happy", "sad", "angry", "scared", "surprised"):
         emotion = "neutral"
     return _character_cached(key, emotion, bool(mouth_open), bool(blink), pose if v2 else "down",
-                             int(gaze) if v2 else 0, bool(v2))
+                             int(gaze) if v2 else 0, bool(v2), float(scale))
 
 
 # --------------------------------------------------------------------------- локации

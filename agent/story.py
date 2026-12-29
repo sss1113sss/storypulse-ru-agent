@@ -416,6 +416,32 @@ def make_titles(s, competitors_text=""):
         print("Названия по шаблону:", repr(e)[:150])
 
 
+THUMB_PROMPT = """Придумай текст для обложки длинного YouTube-видео: мультсериал «{title}», все серии подряд.
+На обложке крупно нарисован испуганный главный герой, за ним злится соперник.
+Текст — 1–3 слова ЗАГЛАВНЫМИ, до 20 символов, читается с телефона за полсекунды.
+Он не повторяет название, а дополняет его: самый яркий предмет, ставка или шок из сюжета
+(«ДОШИРАК ЗА 5000₽», «УБОРЩИК-МИЛЛИАРДЕР», «МИНУС 60»). Без «что если», без эмодзи, без кавычек.
+Сюжет по частям:
+{parts}
+Верни только текст."""
+
+
+def thumb_text(s):
+    """1–3 слова для обложки полного фильма (навык 7). Без Gemini — ключевые слова названия."""
+    import re as _re
+    from thumb import fallback_text
+    parts = "\n".join(f"{i + 1}. {p.get('yt_title') or p['title']}" for i, p in enumerate(s["parts"]))
+    try:
+        t = _gen(THUMB_PROMPT.format(title=s["series_title"], parts=parts), temperature=0.8)
+        t = _re.sub(r"[«»\"*]", "", t.strip().splitlines()[0]).strip().upper()
+        if 1 <= len(t.split()) <= 3 and 3 <= len(t) <= 24:
+            print("Текст обложки:", t)
+            return t
+    except Exception as e:
+        print("Текст обложки по шаблону:", repr(e)[:150])
+    return fallback_text(s["series_title"])
+
+
 RECAP_PROMPT = """Мультсериал «{title}» в YouTube Shorts. Эту часть ({idx}-ю) увидят люди, которые НЕ видели прошлые части.
 Завязка и прошлые события сериала:
 {before}
