@@ -482,6 +482,11 @@
        {
         "speaker": "narrator",
         "emotion": "neutral",
+        "text": "Оказалось, мой дедушка тайно владел городом, и олигарх чуть не снёс наш *дом*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "neutral",
         "text": "Узнав правду о дедушкиной заботе, Виктор помчался останавливать безумный *снос*."
        },
        {
@@ -534,7 +539,8 @@
       ]
      }
     ],
-    "yt_title": "Что если ковш экскаватора замер в миллиметре от окна? 😱"
+    "yt_title": "Что если ковш экскаватора замер в миллиметре от окна? 😱",
+    "recap_done": true
    }
   ],
   "theme": "family",
@@ -542,7 +548,7 @@
   "store_tag": "s10",
   "playlist_id": "PLZ5TraOu_RVg"
  },
- "next_part": 5,
+ "next_part": 6,
  "history": [
   "Чужой паспорт",
   "Что если за окном минус 60?",
@@ -850,6 +856,11 @@
    "id": "VUlm5Rfe2TE",
    "title": "Что если грозный олигарх упал на колени перед дедом? 😳 #shorts",
    "time": 1798643391
+  },
+  {
+   "id": "ALUrOiyGEVk",
+   "title": "Что если ковш экскаватора замер в миллиметре от окна? 😱 #shorts",
+   "time": 1798653174
   }
  ],
  "films": [
@@ -997,6 +1008,85 @@
    "video_id": "ZmIIgTJF-io",
    "publish_at": "2026-12-31T17:00:00+05:00",
    "thumb": "done"
+  },
+  {
+   "tag": "s10",
+   "title": "Что если дедушка тайно владел городом?",
+   "n": 6,
+   "parts": [
+    "Что если нищий дедушка тайно владеет всем городом? 🏙️",
+    "Что если твоя детская закорючка стоит 1,5 миллиарда? 💸",
+    "Что если олигарх напал на деда из-за тайной печати? 💥",
+    "Что если дедушка прорыл тайный тоннель в сейф мэрии? 🏦",
+    "Что если грозный олигарх упал на колени перед дедом? 😳",
+    "Что если ковш экскаватора замер в миллиметре от окна? 😱"
+   ],
+   "playlist_id": "PLZ5TraOu_RVg",
+   "cast": {
+    "characters": [
+     {
+      "id": "c1",
+      "name": "Арсений",
+      "gender": "male",
+      "age": "teen",
+      "skin": "light",
+      "hair_style": "spiky",
+      "hair_color": "dark_brown",
+      "outfit": "hoodie",
+      "shirt_color": "navy",
+      "pants_color": "charcoal",
+      "glasses": false,
+      "beard": false
+     },
+     {
+      "id": "c2",
+      "name": "Дед Семён",
+      "gender": "male",
+      "age": "old",
+      "skin": "fair",
+      "hair_style": "bald",
+      "hair_color": "gray",
+      "outfit": "coat",
+      "shirt_color": "khaki",
+      "pants_color": "brown",
+      "glasses": true,
+      "beard": true
+     },
+     {
+      "id": "c3",
+      "name": "Мама Ольга",
+      "gender": "female",
+      "age": "adult",
+      "skin": "light",
+      "hair_style": "bun",
+      "hair_color": "brown",
+      "outfit": "tshirt",
+      "shirt_color": "teal",
+      "pants_color": "blue",
+      "glasses": false,
+      "beard": false
+     },
+     {
+      "id": "c4",
+      "name": "Виктор",
+      "gender": "male",
+      "age": "adult",
+      "skin": "fair",
+      "hair_style": "short",
+      "hair_color": "black",
+      "outfit": "suit",
+      "shirt_color": "charcoal",
+      "pants_color": "black",
+      "glasses": false,
+      "beard": false
+     }
+    ],
+    "hero": "c1",
+    "rival": "c4",
+    "location": "office",
+    "night": true
+   },
+   "thumb_text": "РИСУНОК ЗА МИЛЛИАРД"
   }
  ],
  "last_film_at": 1798718400,
