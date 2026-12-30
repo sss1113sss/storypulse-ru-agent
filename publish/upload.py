@@ -16,7 +16,7 @@ if raw:
 else:
     info = {"client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"],
             "refresh_token": os.environ["YT_REFRESH_TOKEN"], "token_uri": "https://oauth2.googleapis.com/token"}
-creds = Credentials.from_authorized_user_info(info, ["https://www.googleapis.com/auth/youtube.upload"])
+creds = Credentials.from_authorized_user_info(info)
 creds.refresh(Request())
 yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
 meta = json.loads((HERE / "meta.json").read_text(encoding="utf-8"))
