@@ -1,20 +1,37 @@
 name: Длинная история (проверка)
 
-# Пишет, озвучивает и собирает одну длинную историю «Что если ты…» на 8–12 минут.
-# На YouTube НЕ загружает: ролик, обложка и описание лежат в артефакте «long-story» этого запуска (7 дней).
+# Длинная история «Что если ты…» на 8–12 минут. На YouTube НЕ загружает.
+# Ручной запуск с галочкой new — новый сценарий. Озвучка и рисование идут кусками по ночам
+# (23:30–12:30 по Ташкенту), чтобы не забрать дневной лимит озвучки у сериалов Shorts.
+# Готовые куски — в ветке long-work. Когда история собрана, ролик лежит в артефакте «long-story» запуска.
 # Короткие сериалы это не трогает и номер части не меняет.
-# Озвучка расходует дневной лимит Gemini: лучше запускать после вечерней части (22:47) и до 13:00 по Ташкенту.
 
 on:
+  schedule:
+    # 23:30, 01:30, 03:30, 05:30, 08:30 и 11:30 по Ташкенту — продолжить незаконченную историю
+    - cron: "30 18 * * *"
+    - cron: "30 20 * * *"
+    - cron: "30 22 * * *"
+    - cron: "30 0 * * *"
+    - cron: "30 3 * * *"
+    - cron: "30 6 * * *"
   workflow_dispatch:
     inputs:
+      new:
+        description: "Начать новую историю (прошлая неопубликованная удалится)"
+        type: boolean
+        default: false
       topic:
-        description: "Своя тема (например: ты слышишь мысли всех учителей). Пусто = агент придумает сам"
+        description: "Своя тема для новой истории (например: ты слышишь мысли всех учителей). Пусто = агент придумает сам"
         type: string
         default: ""
+      now:
+        description: "Озвучивать сразу, не ждать ночи (может забрать лимит у сериалов)"
+        type: boolean
+        default: false
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: long-story
@@ -23,7 +40,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
 
@@ -56,7 +73,7 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-flash-latest' }}
           LONG_TOPIC: ${{ inputs.topic }}
           PYTHONUNBUFFERED: "1"
-        run: python agent/longstory.py --out out/long
+        run: python agent/longstory.py --out out/long ${{ inputs.new && '--new' || '' }} ${{ inputs.now && '--now' || '' }}
 
       - name: Ролик на проверку (артефакт long-story)
         if: always()

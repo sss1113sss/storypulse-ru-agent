@@ -6,10 +6,11 @@ what-if-каналов: холодный старт, радость от сил�
 
 Сериалы Shorts этот файл не трогает: свой state не меняет, номер части не двигает.
 
-  python agent/longstory.py --out out/long                 # написать, озвучить, собрать (без YouTube)
-  python agent/longstory.py --out out/long --topic "..."   # своя тема
-  python agent/longstory.py --script my.json --out out/long  # готовый сценарий, без Gemini
-  python agent/longstory.py --publish out/long             # выложить проверенный ролик и поставить обложку
+  python agent/longstory.py --new                          # новая история (озвучка — в ночное окно)
+  python agent/longstory.py                                # продолжить незаконченную
+  python agent/longstory.py --new --topic "..."            # своя тема
+  python agent/longstory.py --script my.json               # готовый сценарий, без Gemini
+  python agent/longstory.py --publish                      # выложить проверенный ролик и поставить обложку
 """
 import argparse
 import json
@@ -221,32 +222,102 @@ def units(s):
     return out
 
 
-def build(s, out_dir):
+def render_unit(r, i, ci, u, characters, path, tmp):
     import render2
+    shutil.rmtree(tmp, ignore_errors=True)
+    wav, mix_wav, lines, dur = synth_chapter(u, characters, tmp, seed=ci)   # одна музыка на главу
+    r["badge"] = f"ГЛАВА {ci + 1}"            # вместо «ЧАСТЬ 1/6» в шапке кадра
+    render2.render_part(r, i, wav, mix_wav, lines, dur, path)
+    shutil.rmtree(tmp, ignore_errors=True)
+    return dur
+
+
+def compile_all(s, folder, video):
+    """Склеивает готовые куски в одно видео 16:9, возвращает метки глав для описания."""
     from compile import compile_series
-    os.makedirs(out_dir, exist_ok=True)
     pieces = units(s)
-    r = dict(s, parts=[u for _, u in pieces], style=2)    # для картинки: кусок = «часть»
-    paths = []
-    t0 = time.time()
-    for i, (ci, u) in enumerate(pieces):
-        print(f"Глава {ci + 1}/{len(s['parts'])}, кусок {i + 1}/{len(pieces)}: {u['title']}")
-        work = os.path.join(out_dir, "work", f"u{i + 1}")
-        shutil.rmtree(work, ignore_errors=True)
-        wav, mix_wav, lines, dur = synth_chapter(u, s["characters"], work, seed=ci)   # одна музыка на главу
-        r["badge"] = f"ГЛАВА {ci + 1}"            # вместо «ЧАСТЬ 1/6» в шапке кадра
-        p = os.path.join(out_dir, "work", f"u{i + 1}.mp4")
-        render2.render_part(r, i, wav, mix_wav, lines, dur, p)
-        paths.append(p)
-        print(f"  готово: {dur:.0f} c, прошло {time.time() - t0:.0f} c")
-    video = os.path.join(out_dir, "long.mp4")
+    paths = [os.path.join(folder, f"u{i + 1}.mp4") for i in range(len(pieces))]
     marks = compile_series(paths, video, [u["title"] for _, u in pieces]).splitlines()
     seen, chapters = set(), []                   # в описании — по одной метке на главу
     for (ci, _), m in zip(pieces, marks):
         if ci not in seen:
             seen.add(ci)
             chapters.append(m)
-    return video, "\n".join(chapters)
+    return "\n".join(chapters)
+
+
+# --------------------------------------------------------------------------- работа частями по ночам
+# Бесплатный лимит озвучки Gemini маленький и общий с сериалами Shorts. Поэтому история озвучивается
+# кусками в «окно» после вечерней части (23:30–12:30 по Ташкенту; лимит Gemini обновляется в 13:00),
+# а готовые куски хранятся в ветке long-work. Кончился лимит — пауза до следующей ночи.
+
+WORK_BRANCH = "long-work"
+TZ_OFFSET = 5                       # Ташкент
+WINDOW = ((23, 30), (12, 30))
+
+
+def _now():
+    import datetime as dt
+    return dt.datetime.now(dt.timezone(dt.timedelta(hours=TZ_OFFSET)))
+
+
+def in_window(now=None):
+    now = now or _now()
+    hm = (now.hour, now.minute)
+    return hm >= WINDOW[0] or hm < WINDOW[1]
+
+
+def next_window(now=None):
+    import datetime as dt
+    now = now or _now()
+    start = now.replace(hour=WINDOW[0][0], minute=WINDOW[0][1], second=0, microsecond=0)
+    if now >= start:
+        start += dt.timedelta(days=1)
+    return int(start.timestamp())
+
+
+def _git(*args, cwd=ROOT, check=True):
+    import subprocess
+    return subprocess.run(["git", *args], cwd=cwd, check=check, capture_output=True, text=True)
+
+
+def open_work():
+    wt = os.path.join(ROOT, "out", "long_wt")
+    if os.path.isdir(wt):
+        return wt
+    os.makedirs(os.path.dirname(wt), exist_ok=True)
+    if _git("fetch", "--depth", "1", "origin", WORK_BRANCH, check=False).returncode == 0:
+        _git("worktree", "add", "--detach", wt, "FETCH_HEAD")
+    else:
+        _git("worktree", "add", "--detach", wt, "HEAD")
+        for name in os.listdir(wt):
+            if name != ".git":
+                p = os.path.join(wt, name)
+                shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
+    return wt
+
+
+def push_work(wt, message):
+    _git("config", "user.name", "storypulse-bot", cwd=wt)
+    _git("config", "user.email", "bot@users.noreply.github.com", cwd=wt)
+    _git("checkout", "-q", "--orphan", "tmp-long", cwd=wt, check=False)
+    _git("add", "-A", ".", cwd=wt)
+    _git("commit", "-q", "--allow-empty", "-m", message, cwd=wt)
+    _git("push", "-q", "-f", "origin", f"HEAD:{WORK_BRANCH}", cwd=wt)
+    _git("checkout", "-q", "--detach", cwd=wt, check=False)
+    _git("branch", "-D", "tmp-long", cwd=wt, check=False)
+
+
+def _read(path, default):
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    return default
+
+
+def _write(path, obj):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=1)
 
 
 def thumbnail(s, out_dir):
@@ -285,45 +356,93 @@ def load_state():
 
 
 def make(a):
+    """Один запуск: при необходимости пишет сценарий, озвучивает и рисует сколько успеет, сохраняет."""
+    from tts import SkipPart
     cfg = load_cfg()
     st = load_state()
-    if a.script:
-        with open(a.script, encoding="utf-8") as f:
-            s = normalize(json.load(f), cfg)
-    else:
-        history = st.get("history", []) + [x["title"] for x in st.get("long_stories", [])]
-        s = generate(history, a.topic.strip(), cfg)
+    wt = open_work()
+    sp, pp = os.path.join(wt, "script.json"), os.path.join(wt, "progress.json")
+    if a.new or a.script or not os.path.exists(sp):
+        if not (a.new or a.script):
+            print("Незаконченной истории нет. Новая пишется только по ручному запуску.")
+            return
+        for name in os.listdir(wt):                       # прошлая неопубликованная история уходит
+            if name != ".git":
+                p = os.path.join(wt, name)
+                shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
+        if a.script:
+            with open(a.script, encoding="utf-8") as f:
+                s = normalize(json.load(f), cfg)
+        else:
+            history = st.get("history", []) + [x["title"] for x in st.get("long_stories", [])]
+            s = generate(history, a.topic.strip(), cfg)
+        _write(sp, s)
+        print("Обложка:", thumbnail(s, wt))
+        _write(pp, {"done": [], "started": int(time.time())})
+        push_work(wt, f"Новая история: {s['series_title']}")
+    s = _read(sp, None)
+    prog = _read(pp, {"done": []})
+    pieces = units(s)
+    todo = [i for i in range(len(pieces)) if i not in prog["done"]]
+    print(f"«{s['series_title']}»: готово {len(pieces) - len(todo)} из {len(pieces)} кусков")
+    if todo and not a.now:
+        if not in_window():
+            print("Сейчас не ночное окно (23:30–12:30 по Ташкенту) — озвучка подождёт, чтобы не забрать лимит у сериалов.")
+            return
+        if prog.get("paused_until", 0) > time.time():
+            print("Лимит озвучки на эту ночь уже кончился — продолжу в следующую ночь.")
+            return
+    r = dict(s, parts=[u for _, u in pieces], style=2)    # для картинки: кусок = «часть»
+    t0 = time.time()
+    for i in todo:
+        ci, u = pieces[i]
+        print(f"Глава {ci + 1}/{len(s['parts'])}, кусок {i + 1}/{len(pieces)}: {u['title']}")
+        try:
+            dur = render_unit(r, i, ci, u, s["characters"], os.path.join(wt, f"u{i + 1}.mp4"),
+                              os.path.join(ROOT, "out", "long_tmp"))
+        except SkipPart as e:
+            prog["paused_until"] = next_window()
+            _write(pp, prog)
+            push_work(wt, "Пауза: лимит озвучки")
+            print("Лимит озвучки кончился, продолжу в следующую ночь:", e)
+            return
+        prog["done"].append(i)
+        _write(pp, prog)
+        push_work(wt, f"Кусок {i + 1}/{len(pieces)}")
+        print(f"  готово: {dur:.0f} c, прошло {time.time() - t0:.0f} c")
     os.makedirs(a.out, exist_ok=True)
-    with open(os.path.join(a.out, "script.json"), "w", encoding="utf-8") as f:
-        json.dump(s, f, ensure_ascii=False, indent=1)
-    thumb = thumbnail(s, a.out)
-    print("Обложка:", thumb)
-    video, chapters = build(s, a.out)
+    video = os.path.join(a.out, "long.mp4")
+    chapters = compile_all(s, wt, video)
     from compile import _dur
     dur = _dur(video)
     title = s["series_title"][:95]
     meta = {"title": title, "description": describe(s, chapters, cfg),
             "tags": ["что если", "мультик", "история", "анимация", "мультфильм", title],
-            "file": "long.mp4", "thumb": "thumb.jpg", "seconds": round(dur), "words": words(s),
-            "thumb_quote": s.get("thumb_quote")}
-    with open(os.path.join(a.out, "meta.json"), "w", encoding="utf-8") as f:
-        json.dump(meta, f, ensure_ascii=False, indent=1)
-    shutil.rmtree(os.path.join(a.out, "work"), ignore_errors=True)
+            "thumb": "thumb.jpg", "seconds": round(dur), "words": words(s), "thumb_quote": s.get("thumb_quote")}
+    if not os.path.exists(os.path.join(wt, "meta.json")):
+        _write(os.path.join(wt, "meta.json"), meta)
+        push_work(wt, "История собрана, ждёт проверки")
+    for name in ("thumb.jpg", "meta.json", "script.json"):
+        shutil.copy(os.path.join(wt, name), os.path.join(a.out, name))
     print(f"Длинная история готова: {video} ({dur / 60:.1f} мин). На YouTube не загружено.")
 
 
-def publish(folder):
-    """Выкладывает проверенный ролик ровно в том виде, в каком его смотрели, и ставит обложку."""
+def publish():
+    """Выкладывает проверенную историю из ветки long-work ровно в том виде, в каком её смотрели."""
     from thumb import set_thumbnail
     from upload import upload
-    with open(os.path.join(folder, "meta.json"), encoding="utf-8") as f:
-        meta = json.load(f)
-    vid = upload(os.path.join(folder, meta.get("file", "long.mp4")), meta["title"], meta["description"],
-                 meta.get("tags", []))
+    wt = open_work()
+    meta = _read(os.path.join(wt, "meta.json"), None)
+    if not meta:
+        raise SystemExit("Нет собранной истории для публикации.")
+    s = _read(os.path.join(wt, "script.json"), None)
+    video = os.path.join(ROOT, "out", "long_publish.mp4")
+    compile_all(s, wt, video)
+    vid = upload(video, meta["title"], meta["description"], meta.get("tags", []))
     print("Опубликовано: https://youtu.be/" + vid)
     for k in range(4):                              # YouTube иногда не сразу принимает обложку
         try:
-            set_thumbnail(vid, os.path.join(folder, meta.get("thumb", "thumb.jpg")))
+            set_thumbnail(vid, os.path.join(wt, meta.get("thumb", "thumb.jpg")))
             print("Обложка поставлена.")
             break
         except Exception as e:
@@ -331,19 +450,25 @@ def publish(folder):
             time.sleep(30)
     st = load_state()
     st.setdefault("long_stories", []).append({"id": vid, "title": meta["title"], "time": int(time.time())})
-    with open(STATE, "w", encoding="utf-8") as f:
-        json.dump(st, f, ensure_ascii=False, indent=1)
+    _write(STATE, st)
+    for name in os.listdir(wt):                     # ветка освобождается под следующую историю
+        if name != ".git":
+            p = os.path.join(wt, name)
+            shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
+    push_work(wt, f"Опубликовано: {meta['title']}")
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.join(ROOT, "out", "long"))
+    ap.add_argument("--new", action="store_true", help="начать новую историю (прошлая неопубликованная удаляется)")
     ap.add_argument("--topic", default=os.environ.get("LONG_TOPIC", ""))
     ap.add_argument("--script", default="", help="готовый сценарий JSON вместо Gemini")
-    ap.add_argument("--publish", default="", help="папка с long.mp4, thumb.jpg и meta.json")
+    ap.add_argument("--now", action="store_true", help="озвучивать сразу, не дожидаясь ночного окна")
+    ap.add_argument("--publish", action="store_true", help="выложить проверенную историю из ветки long-work")
     a = ap.parse_args()
     if a.publish:
-        return publish(a.publish)
+        return publish()
     make(a)
 
 

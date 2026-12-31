@@ -1,16 +1,11 @@
 name: Опубликовать проверенную длинную историю
 
-# После «Длинная история (проверка)» ролик лежит в артефакте того запуска.
-# Посмотрели, понравился — Run workflow: номер запуска (run id из адреса страницы запуска) и confirm = yes.
-# Выйдет ровно тот же ролик, агент поставит свою обложку.
+# Когда «Длинная история (проверка)» собрала ролик (ветка long-work, файл meta.json),
+# посмотрели, понравился — Run workflow, confirm = yes. Выйдет тот же ролик со своей обложкой.
 
 on:
   workflow_dispatch:
     inputs:
-      run_id:
-        description: "Номер запуска проверки (цифры из адреса страницы запуска)"
-        type: string
-        required: true
       confirm:
         description: "Напишите yes, чтобы опубликовать"
         type: string
@@ -18,7 +13,6 @@ on:
 
 permissions:
   contents: write
-  actions: read
 
 concurrency:
   group: publish
@@ -31,16 +25,13 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: long-story
-          path: long
-          run-id: ${{ inputs.run_id }}
-          github-token: ${{ github.token }}
+      - uses: AnimMouse/setup-ffmpeg@v1
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install google-api-python-client google-auth
+      - name: cairo
+        run: ldconfig -p | grep -q libcairo.so.2 || sudo apt-get install -y -qq --no-install-recommends libcairo2
+      - run: pip install -r requirements.txt
       - name: Опубликовать
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
@@ -48,7 +39,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_PRIVACY: public
           PYTHONUNBUFFERED: "1"
-        run: python agent/longstory.py --publish long
+        run: python agent/longstory.py --publish
       - name: Сохранить прогресс
         run: |
           git config user.name "storypulse-bot"
