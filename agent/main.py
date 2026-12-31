@@ -167,6 +167,8 @@ def special(a, st):
     s = story.refine_series(s)
     s["custom_theme"] = custom
     story.make_titles(s)
+    s["badge"] = "СПЕЦВЫПУСК"
+    s["snow"] = any(w in topic.lower() for w in ("нов", "мороз", "зим", "снег", "ёлк", "елк"))
     part = s["parts"][0]
     story.punch_up_hook(s, part)
     print(f"«{s['series_title']}»: {part.get('yt_title') or part['title']}")

@@ -85,7 +85,7 @@ class Particles:
     def __init__(self, rnd, kind):
         self.kind = kind
         self.p = []
-        n = 70 if kind == "rain" else 26
+        n = 70 if kind == "rain" else 60 if kind == "snow" else 26
         for _ in range(n):
             self.p.append([rnd.uniform(0, art.SW), rnd.uniform(0, art.SH), rnd.uniform(0.5, 1.5)])
 
@@ -96,6 +96,11 @@ class Particles:
                 yy = (y + f * 26 * s) % (art.SH + 40) - 40
                 xx = (x - f * 4 * s) % art.SW
                 d.line((xx, yy, xx - 6, yy + 26 * s), fill=(170, 190, 230), width=2)
+            elif self.kind == "snow":
+                yy = (y + f * 3 * s) % (art.SH + 20) - 10
+                xx = x + math.sin(f / 25 + y) * 10
+                r = 2 + 2 * s
+                d.ellipse((xx - r, yy - r, xx + r, yy + r), fill=(250, 252, 255))
             else:
                 yy = (y - f * 0.35 * s) % art.SH
                 xx = x + math.sin(f / 40 + y) * 12
@@ -126,8 +131,11 @@ def render_part(series, part_idx, wav, mix_wav, lines, duration, out_path):
     bgs, bases, fx = {}, {}, {}
     for si, sc in enumerate(scenes):
         bgs[si] = art.background(sc["location"], sc["night"])
-        bases[si] = make_base(bgs[si], part_idx + 1, n_parts, part["title"], brand=True)
-        if sc["night"] and sc["location"] in OUTDOOR:
+        bases[si] = make_base(bgs[si], part_idx + 1, n_parts, part["title"], brand=True,
+                              label=series.get("badge"))
+        if series.get("snow") and sc["location"] in OUTDOOR:
+            fx[si] = Particles(rnd, "snow")                    # зимний спецвыпуск: снег вместо дождя
+        elif sc["night"] and sc["location"] in OUTDOOR:
             fx[si] = Particles(rnd, "rain")
         else:
             fx[si] = Particles(rnd, "dust")

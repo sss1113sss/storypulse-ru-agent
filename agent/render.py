@@ -121,7 +121,7 @@ def subtitle_image(words):
 
 # --------------------------------------------------------------------------- кадры
 
-def make_base(bg, part_no, parts_total, title, brand=False):
+def make_base(bg, part_no, parts_total, title, brand=False, label=None):
     """Фон всего кадра: размытая сцена, заголовок, жёлтые линии."""
     small = bg.resize((bg.width // 4, bg.height // 4))
     scale = H / small.height
@@ -130,7 +130,7 @@ def make_base(bg, part_no, parts_total, title, brand=False):
     back = big.crop((x0, 0, x0 + W, H)).filter(ImageFilter.GaussianBlur(14))
     back = Image.eval(back, lambda v: int(v * 0.33))
     d = ImageDraw.Draw(back)
-    label = "ФИНАЛ" if part_no == parts_total else f"ЧАСТЬ {part_no}/{parts_total}"
+    label = label or ("ФИНАЛ" if part_no == parts_total else f"ЧАСТЬ {part_no}/{parts_total}")
     tf = font(76)
     tlines = wrap(title.upper(), tf, W - 100)[:2]
     y = BOX_Y - 40 - 92 * len(tlines) - 80
