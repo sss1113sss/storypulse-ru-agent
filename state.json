@@ -1,153 +1,106 @@
 {
  "series": {
-  "series_title": "Что если дедушка тайно владел городом?",
+  "series_title": "Что если миллиардер притворился нищим дворником? 🧹💸",
   "hero": "c1",
   "characters": [
    {
     "id": "c1",
-    "name": "Арсений",
+    "name": "Артур",
     "gender": "male",
-    "age": "teen",
+    "age": "adult",
     "skin": "light",
-    "hair_style": "spiky",
+    "hair_style": "short",
     "hair_color": "dark_brown",
     "outfit": "hoodie",
     "shirt_color": "navy",
-    "pants_color": "charcoal",
+    "pants_color": "denim",
     "glasses": false,
     "beard": false
    },
    {
     "id": "c2",
-    "name": "Дед Семён",
+    "name": "Марк",
     "gender": "male",
-    "age": "old",
-    "skin": "fair",
-    "hair_style": "bald",
-    "hair_color": "gray",
-    "outfit": "coat",
-    "shirt_color": "khaki",
-    "pants_color": "brown",
-    "glasses": true,
-    "beard": true
-   },
-   {
-    "id": "c3",
-    "name": "Мама Ольга",
-    "gender": "female",
     "age": "adult",
-    "skin": "light",
-    "hair_style": "bun",
-    "hair_color": "brown",
-    "outfit": "tshirt",
-    "shirt_color": "teal",
-    "pants_color": "blue",
+    "skin": "fair",
+    "hair_style": "spiky",
+    "hair_color": "black",
+    "outfit": "suit",
+    "shirt_color": "red",
+    "pants_color": "charcoal",
     "glasses": false,
     "beard": false
    },
    {
-    "id": "c4",
-    "name": "Виктор",
-    "gender": "male",
+    "id": "c3",
+    "name": "Катя",
+    "gender": "female",
     "age": "adult",
     "skin": "fair",
-    "hair_style": "short",
-    "hair_color": "black",
-    "outfit": "suit",
-    "shirt_color": "charcoal",
-    "pants_color": "black",
+    "hair_style": "ponytail",
+    "hair_color": "blonde",
+    "outfit": "tshirt",
+    "shirt_color": "teal",
+    "pants_color": "beige",
     "glasses": false,
     "beard": false
    }
   ],
   "parts": [
    {
-    "title": "Секрет в подвале",
+    "title": "Часть 1: Кофе на кроссовки",
     "scenes": [
      {
       "location": "street",
       "night": false,
-      "caption": "УТРО СНОСА",
+      "caption": "УТРО В ТИХОМОРСКЕ",
       "characters": [
        "c1",
-       "c3",
-       "c4"
+       "c2"
       ],
       "lines": [
        {
         "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Тяжёлый бульдозер сминает наш дом прямо *сейчас*!"
+        "emotion": "surprised",
+        "text": "Мой топ-менеджер швырнул мне кофе в *лицо*!"
        },
        {
-        "speaker": "c4",
+        "speaker": "c2",
         "emotion": "angry",
-        "text": "Живо выметайтесь, весь Тихоморск теперь принадлежит только *мне*!"
+        "text": "Пошёл вон с парадного крыльца, жалкий *бродяга*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "angry",
+        "text": "Знал бы он, чью финансовую *империю* сейчас возглавляет."
+       }
+      ]
+     },
+     {
+      "location": "shop",
+      "night": false,
+      "caption": "МАГАЗИН У ОФИСА",
+      "characters": [
+       "c1",
+       "c3"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "neutral",
+        "text": "Мой маскарад нищего дворника трещит по всем *швам*."
        },
        {
         "speaker": "c3",
-        "emotion": "sad",
-        "text": "Умоляю, нам с сыном совершенно некуда *идти*!"
+        "emotion": "happy",
+        "text": "Держи горячий чай и булку, на улице лютый *дубак*."
        }
       ]
      },
      {
       "location": "street",
       "night": false,
-      "caption": "ШАГ ДЕДУШКИ",
-      "characters": [
-       "c1",
-       "c2",
-       "c4"
-      ],
-      "lines": [
-       {
-        "speaker": "c2",
-        "emotion": "neutral",
-        "text": "Не реви, дочка, этот хам подавится собственной *жадностью*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Дедуля вечно мнит себя крутым агентом, забывая *очки*."
-       },
-       {
-        "speaker": "c2",
-        "emotion": "surprised",
-        "text": "Арсений, пулей лети в подвал за синей *коробкой*!"
-       }
-      ]
-     },
-     {
-      "location": "basement",
-      "night": false,
-      "caption": "ТАЙНИК",
-      "characters": [
-       "c1"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "surprised",
-        "text": "Внутри хранились секретные архивные чертежи всей набережной *города*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "И единственным законным хозяином миллиардного района значился семилетний *я*!"
-       }
-      ]
-     }
-    ],
-    "yt_title": "Что если нищий дедушка тайно владеет всем городом? 🏙️"
-   },
-   {
-    "title": "Детская подпись",
-    "scenes": [
-     {
-      "location": "kitchen",
-      "night": false,
-      "caption": "НА КУХНЕ",
+      "caption": "ПЕРЕД ВХОДОМ",
       "characters": [
        "c1",
        "c2",
@@ -155,156 +108,32 @@
       ],
       "lines": [
        {
-        "speaker": "narrator",
-        "emotion": "surprised",
-        "text": "Моя детская закорючка стоит полтора миллиарда *рублей*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Олигарх сносит наш дом, не зная о грандиозном дедушкином *секрете*."
+        "speaker": "c2",
+        "emotion": "angry",
+        "text": "Ты смеешь кормить этих грязных *нахлебников*, девка?!"
        },
        {
         "speaker": "c3",
-        "emotion": "surprised",
-        "text": "Папа, откуда у обычного скромного сантехника эти золотые *патенты*?"
-       }
-      ]
-     },
-     {
-      "location": "kitchen",
-      "night": false,
-      "caption": "ПРАВДА",
-      "characters": [
-       "c1",
-       "c2"
-      ],
-      "lines": [
-       {
-        "speaker": "c2",
-        "emotion": "neutral",
-        "text": "Я лично проектировал этот порт и подарил его *внуку*."
+        "emotion": "angry",
+        "text": "Он просто замёрзший человек, уберите руки и *остыньте*!"
        },
-       {
-        "speaker": "narrator",
-        "emotion": "happy",
-        "text": "Обалдеть, я официально стал самым богатым бездомным во всей *школе*."
-       }
-      ]
-     },
-     {
-      "location": "home_room",
-      "night": false,
-      "caption": "ОБЫСК",
-      "characters": [
-       "c1",
-       "c4"
-      ],
-      "lines": [
        {
         "speaker": "narrator",
         "emotion": "scared",
-        "text": "Входная дубовая дверь внезапно с треском слетела с *петель*!"
-       },
-       {
-        "speaker": "c4",
-        "emotion": "angry",
-        "text": "Живо отдайте печать мэра, или я вас живьём *закопаю*!"
+        "text": "Взбешённый Марк занёс над её головой тяжеленный *ноутбук*!"
        }
       ]
      }
     ],
-    "yt_title": "Что если твоя детская закорючка стоит 1,5 миллиарда? 💸",
-    "recap_done": true
+    "yt_title": "Что если босс вылил кофе на тайного миллиардера? ☕"
    },
    {
-    "title": "Ночной побег",
-    "scenes": [
-     {
-      "location": "home_room",
-      "night": true,
-      "caption": "АТАКА",
-      "characters": [
-       "c1",
-       "c2",
-       "c4"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Озверевший олигарх швырнул шкаф прямо в *дедушку*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Оказалось, мой дедушка тайно владел всем *городом*, и теперь за нами охотится олигарх!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Жадный застройщик отчаянно охотится за дедушкиной печатью на владение *городом*."
-       },
-       {
-        "speaker": "c4",
-        "emotion": "angry",
-        "text": "Эта драгоценная бумага сделает меня полноправным королём всего золотого *побережья*!"
-       }
-      ]
-     },
-     {
-      "location": "garage",
-      "night": true,
-      "caption": "В ГАРАЖЕ",
-      "characters": [
-       "c1",
-       "c2"
-      ],
-      "lines": [
-       {
-        "speaker": "c2",
-        "emotion": "surprised",
-        "text": "Внук, живо прыгай в семейный фургон, рванём в *мэрию*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Наш ржавый старый драндулет тарахтел громче стаи перепуганных *коров*."
-       }
-      ]
-     },
-     {
-      "location": "garage",
-      "night": true,
-      "caption": "ПОГОНЯ",
-      "characters": [
-       "c1",
-       "c2"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Огромный бронированный внедорожник наглухо перекрыл нам единственный выезд со *двора*!"
-       },
-       {
-        "speaker": "c2",
-        "emotion": "surprised",
-        "text": "Арсений, держись изо всех сил, ныряем в подземный *тоннель*!"
-       }
-      ]
-     }
-    ],
-    "yt_title": "Что если олигарх напал на деда из-за тайной печати? 💥",
-    "recap_done": true
-   },
-   {
-    "title": "Тайный тоннель",
+    "title": "Часть 2: Ловушка в подвале",
     "scenes": [
      {
       "location": "basement",
       "night": true,
-      "caption": "ПОД ЗЕМЛЁЙ",
+      "caption": "ПОДВАЛ БАШНИ",
       "characters": [
        "c1",
        "c2"
@@ -312,243 +141,395 @@
       "lines": [
        {
         "speaker": "narrator",
-        "emotion": "surprised",
-        "text": "Бетонный пол гаража провалился в бездонную *пропасть*!"
+        "emotion": "scared",
+        "text": "Тяжёлая железная дверь со скрежетом *заперлась* снаружи!"
        },
        {
         "speaker": "narrator",
         "emotion": "neutral",
-        "text": "Оказалось, дедушка тайно владел городом, и теперь за нами *охотится* олигарх!"
+        "text": "Я тайный миллиардер под видом дворника, а зам запер меня в *подвале*."
        },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Спасая дом от сноса, мы мчимся дедушкиными секретными *катакомбами*."
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "happy",
-        "text": "Оказывается, дед годами долбил подвал вовсе не для соленых *огурцов*."
-       }
-      ]
-     },
-     {
-      "location": "office",
-      "night": true,
-      "caption": "АРХИВ МЭРИИ",
-      "characters": [
-       "c1",
-       "c2",
-       "c4"
-      ],
-      "lines": [
        {
         "speaker": "c2",
-        "emotion": "neutral",
-        "text": "Этот тайный лабиринт ведёт прямо в главный сейф городской *мэрии*."
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Но у массивной бронированной двери нас уже поджидал безумный *Виктор*!"
-       },
-       {
-        "speaker": "c4",
         "emotion": "angry",
-        "text": "Дядя Семён, ты бросил меня на произвол судьбы двадцать лет *назад*!"
+        "text": "Сдохни в темноте, мусор должен знать своё *место*!"
        }
       ]
      },
      {
-      "location": "office",
+      "location": "basement",
       "night": true,
-      "caption": "РАЗГАДКА",
+      "caption": "ЧАС СПУСТЯ",
       "characters": [
        "c1",
-       "c2"
+       "c3"
       ],
       "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "surprised",
-        "text": "Дедушка внезапно бросил ключи и крепко обнял заклятого *племянника*!"
-       }
-      ]
-     }
-    ],
-    "yt_title": "Что если дедушка прорыл тайный тоннель в сейф мэрии? 🏦",
-    "recap_done": true
-   },
-   {
-    "title": "Семейный узел",
-    "scenes": [
-     {
-      "location": "office",
-      "night": true,
-      "caption": "СКАНДАЛ",
-      "characters": [
-       "c1",
-       "c2",
-       "c4"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "surprised",
-        "text": "Грозный олигарх упал на колени и *разрыдался*!"
-       },
        {
         "speaker": "narrator",
         "emotion": "neutral",
-        "text": "Мой дедушка тайно владел всем городом, и нас пытается уничтожить жадный *застройщик*."
+        "text": "Стыдно признаться, но миллиардный счёт не спасает от *клаустрофобии*."
        },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Опасный застройщик оказался дедушкиным племянником, годами копившим детские горькие *обиды*."
-       },
-       {
-        "speaker": "c4",
-        "emotion": "sad",
-        "text": "Ты подарил весь цветущий город внуку, а меня бессердечно *выгнал*!"
-       }
-      ]
-     },
-     {
-      "location": "office",
-      "night": true,
-      "caption": "ДОКУМЕНТ",
-      "characters": [
-       "c1",
-       "c2",
-       "c4"
-      ],
-      "lines": [
-       {
-        "speaker": "c2",
-        "emotion": "sad",
-        "text": "Глупый мальчик, скорей открой второе потайное дно этой железной *папки*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Семейные разборки у нас всегда получаются эпичнее любых бразильских *сериалов*."
-       },
-       {
-        "speaker": "c4",
-        "emotion": "surprised",
-        "text": "Тут оформлен благотворительный строительный фонд на моё имя с самого *детства*?"
-       }
-      ]
-     },
-     {
-      "location": "office",
-      "night": true,
-      "caption": "ВЫБОР",
-      "characters": [
-       "c1",
-       "c4"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "За окном тяжёлые бульдозеры уже тронулись на сокрушительный таран нашего *дома*!"
-       }
-      ]
-     }
-    ],
-    "yt_title": "Что если грозный олигарх упал на колени перед дедом? 😳",
-    "recap_done": true
-   },
-   {
-    "title": "Новый Тихоморск",
-    "scenes": [
-     {
-      "location": "street",
-      "night": false,
-      "caption": "ОТМЕНА СНОСА",
-      "characters": [
-       "c1",
-       "c3",
-       "c4"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "surprised",
-        "text": "Многотонный ковш экскаватора замер в миллиметре от *окна*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Оказалось, мой дедушка тайно владел городом, и олигарх чуть не снёс наш *дом*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Узнав правду о дедушкиной заботе, Виктор помчался останавливать безумный *снос*."
-       },
-       {
-        "speaker": "c4",
-        "emotion": "happy",
-        "text": "Глушите моторы, мы строим здесь огромный бесплатный семейный *парк*!"
-       }
-      ]
-     },
-     {
-      "location": "street",
-      "night": false,
-      "caption": "ПРИМИРЕНИЕ",
-      "characters": [
-       "c2",
-       "c3",
-       "c4"
-      ],
-      "lines": [
        {
         "speaker": "c3",
         "emotion": "happy",
-        "text": "Брат, бросай дурацкую стройку и заходи пробовать горячий яблочный *пирог*!"
-       },
-       {
-        "speaker": "c2",
-        "emotion": "happy",
-        "text": "Тепло родного очага во сто крат ценнее любых бетонных коробок и *миллиардов*."
+        "text": "Тихо, я украла у охраны запасную связку *ключей*!"
        }
       ]
      },
      {
-      "location": "park",
-      "night": false,
-      "caption": "СПУСТЯ МЕСЯЦ",
+      "location": "office",
+      "night": true,
+      "caption": "КОРИДОР БОССА",
       "characters": [
-       "c1"
+       "c1",
+       "c2"
+      ],
+      "lines": [
+       {
+        "speaker": "c2",
+        "emotion": "happy",
+        "text": "Завтра я перепишу все активы и стану главным *олигархом*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "На столе лежало фальшивое завещание с моей поддельной *подписью*!"
+       }
+      ]
+     }
+    ],
+    "yt_title": "Что если тебя заперли в подвале твоей же башни? 🗝️"
+   },
+   {
+    "title": "Часть 3: Украденная печать",
+    "scenes": [
+     {
+      "location": "office",
+      "night": true,
+      "caption": "КАБИНЕТ МАРКА",
+      "characters": [
+       "c1",
+       "c2"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Хрустальная ваза с грохотом *разлетелась* на куски!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "neutral",
+        "text": "Я владелец этой башни, притворившийся бродягой, а зам ворует мою *компанию*."
+       },
+       {
+        "speaker": "c2",
+        "emotion": "angry",
+        "text": "Кто шныряет в моём кабинете посреди глубокой *ночи*?!"
+       }
+      ]
+     },
+     {
+      "location": "office",
+      "night": true,
+      "caption": "ТАЙНЫЙ ШКАФ",
+      "characters": [
+       "c1",
+       "c3"
       ],
       "lines": [
        {
         "speaker": "narrator",
         "emotion": "neutral",
-        "text": "Быть властелином города прикольно, но мамины сочные пироги явно *круче*."
+        "text": "Прятаться за шторой в драном тряпье — верх моей *директорской* карьеры."
+       },
+       {
+        "speaker": "c3",
+        "emotion": "scared",
+        "text": "Если нас поймают, он вызовет вооружённую *охрану*!"
+       }
+      ]
+     },
+     {
+      "location": "office",
+      "night": true,
+      "caption": "У СЕЙФА",
+      "characters": [
+       "c1",
+       "c2"
+      ],
+      "lines": [
+       {
+        "speaker": "c2",
+        "emotion": "happy",
+        "text": "Настоящий босс исчез, теперь всё золото города *моё*!"
        },
        {
         "speaker": "narrator",
-        "emotion": "happy",
-        "text": "Старая дедушкина тайна спасла не просто наш квартал, а вернула *семью*!"
+        "emotion": "angry",
+        "text": "Предатель достал из тайника гербовую печать главного *правления*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "scared",
+        "text": "И тут у меня в кармане оглушительно заиграл рабочий *смартфон*!"
        }
       ]
      }
     ],
-    "yt_title": "Что если ковш экскаватора замер в миллиметре от окна? 😱",
-    "recap_done": true
+    "yt_title": "Что если твой зам ворует компанию прямо при тебе? 📑"
+   },
+   {
+    "title": "Часть 4: Золотая карта",
+    "scenes": [
+     {
+      "location": "office",
+      "night": true,
+      "caption": "ТРЕВОГА",
+      "characters": [
+       "c1",
+       "c2"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "scared",
+        "text": "Кроваво-красная сирена оглушила весь тридцатый *этаж*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "neutral",
+        "text": "Я богач под маской нищего, которого приняли за наглого *грабителя*."
+       },
+       {
+        "speaker": "c2",
+        "emotion": "angry",
+        "text": "Охрана, спустите собак и заблокируйте все *выходы*!"
+       }
+      ]
+     },
+     {
+      "location": "garage",
+      "night": true,
+      "caption": "ПОДЗЕМНЫЙ ГАРАЖ",
+      "characters": [
+       "c1",
+       "c3"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "neutral",
+        "text": "Давно я так резво не улепётывал в дырявых *ботинках*."
+       },
+       {
+        "speaker": "c3",
+        "emotion": "scared",
+        "text": "Хватай все мои сбережения и немедленно прыгай в *машину*!"
+       }
+      ]
+     },
+     {
+      "location": "garage",
+      "night": true,
+      "caption": "СЕКУНДУ СПУСТЯ",
+      "characters": [
+       "c1",
+       "c3"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Девушка полезла в мой карман за ключами и *замерла*."
+       },
+       {
+        "speaker": "c3",
+        "emotion": "surprised",
+        "text": "Постой... откуда у нищего дворника безлимитная платиновая *карта*?!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "scared",
+        "text": "В этот миг за нашими спинами лязгнули автоматные *затворы*!"
+       }
+      ]
+     }
+    ],
+    "yt_title": "Что если миллиардера приняли за нищего грабителя? 🚨"
+   },
+   {
+    "title": "Часть 5: Срыв маски",
+    "scenes": [
+     {
+      "location": "office",
+      "night": false,
+      "caption": "СЛЕДУЮЩИЙ ДЕНЬ",
+      "characters": [
+       "c1",
+       "c2"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "scared",
+        "text": "Охранник с силой швырнул меня на холодный *мрамор*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "neutral",
+        "text": "Я владелец корпорации под видом нищего, которого зам волочёт на *расправу*."
+       },
+       {
+        "speaker": "c2",
+        "emotion": "happy",
+        "text": "На колени, бродяга, любуйся триумфом твоего нового *хозяина*!"
+       }
+      ]
+     },
+     {
+      "location": "office",
+      "night": false,
+      "caption": "ПЕРЕД СДЕЛКОЙ",
+      "characters": [
+       "c1",
+       "c2",
+       "c3"
+      ],
+      "lines": [
+       {
+        "speaker": "c2",
+        "emotion": "angry",
+        "text": "Сегодня я продам все заводы и стану главным *богачом*!"
+       },
+       {
+        "speaker": "c3",
+        "emotion": "angry",
+        "text": "Вы не посмеете сбыть фирму без согласия настоящего *директора*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "neutral",
+        "text": "Наблюдать этот жалкий фарс было даже приятно моему *самомнению*!"
+       }
+      ]
+     },
+     {
+      "location": "office",
+      "night": false,
+      "caption": "МОМЕНТ ИСТИНЫ",
+      "characters": [
+       "c1",
+       "c2"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "happy",
+        "text": "Я сорвал капюшон дворника и показал личную гербовую *печать*."
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "scared",
+        "text": "В панике Марк нажал тревожную кнопку и активировал ядовитый *газ*!"
+       }
+      ]
+     }
+    ],
+    "yt_title": "Что если нищий дворник сорвал маску перед замом? 🎭"
+   },
+   {
+    "title": "Часть 6: Справедливый финал",
+    "scenes": [
+     {
+      "location": "office",
+      "night": false,
+      "caption": "БЛОКИРОВКА",
+      "characters": [
+       "c1",
+       "c2"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "scared",
+        "text": "Стальные заслонки наглухо *запечатали* все выходы!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "neutral",
+        "text": "Я раскрыл маскировку миллиардера, но обезумевший зам решил нас *уничтожить*."
+       },
+       {
+        "speaker": "c2",
+        "emotion": "angry",
+        "text": "Компания не достанется никому, вы задохнётесь в этой *ловушке*!"
+       }
+      ]
+     },
+     {
+      "location": "office",
+      "night": false,
+      "caption": "АРЕСТ",
+      "characters": [
+       "c1",
+       "c2"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Внезапно штурмовой спецназ вынес бронированную дверь точным *ударом*."
+       },
+       {
+        "speaker": "c2",
+        "emotion": "scared",
+        "text": "Артур, пощади, я просто ослеп от жажды лёгких *денег*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "neutral",
+        "text": "Жадность всегда наказывает себя сама, особенно без толкового *адвоката*."
+       }
+      ]
+     },
+     {
+      "location": "office",
+      "night": false,
+      "caption": "НОВЫЙ ДИРЕКТОР",
+      "characters": [
+       "c1",
+       "c3"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "happy",
+        "text": "Я забрал печать у вора и передал ключи честной *Кате*."
+       },
+       {
+        "speaker": "c3",
+        "emotion": "surprised",
+        "text": "Я стану генеральным директором всей нашей гигантской *корпорации*?!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "happy",
+        "text": "Деньги проверяют душу, но верность и честь остаются *бесценными*."
+       }
+      ]
+     }
+    ],
+    "yt_title": "Что если жадный зам умоляет миллиардера о пощаде? 💥"
    }
   ],
-  "theme": "family",
+  "theme": "money",
   "style": 2,
-  "store_tag": "s10",
-  "playlist_id": "PLZ5TraOu_RVg"
+  "store_tag": "s11",
+  "playlist_id": "PLPM5zVlEwU9k"
  },
- "next_part": 6,
+ "next_part": 1,
  "history": [
   "Чужой паспорт",
   "Что если за окном минус 60?",
@@ -559,7 +540,8 @@
   "Что если твой нищий отец тайно владеет городом?",
   "Что если нищий отец купил твою школу?",
   "Что если открыть элитный ресторан из доширака? 🍜",
-  "Что если дедушка тайно владел городом?"
+  "Что если дедушка тайно владел городом?",
+  "Что если миллиардер притворился нищим дворником? 🧹💸"
  ],
  "uploads": [
   {
@@ -861,6 +843,11 @@
    "id": "ALUrOiyGEVk",
    "title": "Что если ковш экскаватора замер в миллиметре от окна? 😱 #shorts",
    "time": 1798653174
+  },
+  {
+   "id": "u_WGDFQpGdA",
+   "title": "Что если босс вылил кофе на тайного миллиардера? ☕ #shorts",
+   "time": 1798709056
   }
  ],
  "films": [
@@ -1093,6 +1080,7 @@
  "themes": [
   "school",
   "humor",
-  "family"
+  "family",
+  "money"
  ]
 }
