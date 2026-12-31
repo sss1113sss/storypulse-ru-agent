@@ -1,0 +1,72 @@
+name: Длинная история (проверка)
+
+# Пишет, озвучивает и собирает одну длинную историю «Что если ты…» на 8–12 минут.
+# На YouTube НЕ загружает: ролик, обложка и описание лежат в артефакте «long-story» этого запуска (7 дней).
+# Короткие сериалы это не трогает и номер части не меняет.
+# Озвучка расходует дневной лимит Gemini: лучше запускать после вечерней части (22:47) и до 13:00 по Ташкенту.
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Своя тема (например: ты слышишь мысли всех учителей). Пусто = агент придумает сам"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: long-story
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: ffmpeg
+        id: ffmpeg
+        continue-on-error: true
+        uses: AnimMouse/setup-ffmpeg@v1
+
+      - name: ffmpeg (запасной способ)
+        if: steps.ffmpeg.outcome != 'success'
+        timeout-minutes: 8
+        run: |
+          which ffmpeg && exit 0
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
+
+      - name: cairo
+        run: ldconfig -p | grep -q libcairo.so.2 || sudo apt-get install -y -qq --no-install-recommends libcairo2
+
+      - name: Python-пакеты
+        run: pip install -r requirements.txt
+
+      - name: Написать и собрать историю
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-flash-latest' }}
+          LONG_TOPIC: ${{ inputs.topic }}
+          PYTHONUNBUFFERED: "1"
+        run: python agent/longstory.py --out out/long
+
+      - name: Ролик на проверку (артефакт long-story)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: long-story
+          path: |
+            out/long/long.mp4
+            out/long/thumb.jpg
+            out/long/meta.json
+            out/long/script.json
+          retention-days: 7
+          if-no-files-found: ignore

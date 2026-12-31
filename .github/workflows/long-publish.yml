@@ -1,0 +1,57 @@
+name: Опубликовать проверенную длинную историю
+
+# После «Длинная история (проверка)» ролик лежит в артефакте того запуска.
+# Посмотрели, понравился — Run workflow: номер запуска (run id из адреса страницы запуска) и confirm = yes.
+# Выйдет ровно тот же ролик, агент поставит свою обложку.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Номер запуска проверки (цифры из адреса страницы запуска)"
+        type: string
+        required: true
+      confirm:
+        description: "Напишите yes, чтобы опубликовать"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: inputs.confirm == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: long-story
+          path: long
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install google-api-python-client google-auth
+      - name: Опубликовать
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY: public
+          PYTHONUNBUFFERED: "1"
+        run: python agent/longstory.py --publish long
+      - name: Сохранить прогресс
+        run: |
+          git config user.name "storypulse-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add state.json
+          git diff --cached --quiet || (git commit -m "Опубликована длинная история" && git pull --rebase -q origin main && git push)

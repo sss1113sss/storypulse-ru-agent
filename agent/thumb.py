@@ -210,6 +210,137 @@ def make_thumbnail(cast, text, out_path):
     return out_path
 
 
+# --------------------------------------------------------------------------- обложка длинной истории
+
+CYAN = (40, 225, 255)        # цвет «силы» маскота: своё свечение канала
+
+
+def _glow(spr, col, grow=16, blur=22, alpha=230):
+    """Цветное свечение вокруг силуэта — видно, что у героя есть сила."""
+    a = spr.split()[-1].filter(ImageFilter.MaxFilter(grow * 2 + 1)).filter(ImageFilter.GaussianBlur(blur))
+    a = a.point(lambda v: min(255, int(v * alpha / 255 * 1.4)))
+    layer = Image.new("RGBA", spr.size, col + (255,))
+    layer.putalpha(a)
+    return layer
+
+
+def _sparkles(base, center, rad, col, n=9, seed=3):
+    import random as _r
+    rnd = _r.Random(seed)
+    d = ImageDraw.Draw(base)
+    cx, cy = center
+    for _ in range(n):
+        a = rnd.uniform(0, 2 * math.pi)
+        r = rnd.uniform(rad * 0.9, rad * 1.5)
+        x, y = cx + r * math.cos(a), cy + r * math.sin(a)
+        s = rnd.uniform(8, 18)
+        d.polygon([(x, y - s), (x + s * 0.3, y - s * 0.3), (x + s, y), (x + s * 0.3, y + s * 0.3),
+                   (x, y + s), (x - s * 0.3, y + s * 0.3), (x - s, y), (x - s * 0.3, y - s * 0.3)],
+                  fill=(255, 255, 255, 235))
+
+
+def _quote_layout(quote, max_w, max_h):
+    """«реплика» в 1–2 строки, как можно крупнее. Последние 1–2 слова — жёлтые."""
+    words = ["«" + w if i == 0 else w for i, w in enumerate(quote.split()[:5])]
+    words[-1] = words[-1] + "»"
+    best = None
+    splits = [[words]] + [[words[:k], words[k:]] for k in range(1, len(words))]
+    for lines in splits:
+        texts = [_join(l) for l in lines]
+        for size in range(170, 50, -4):
+            f = font(size)
+            if max(f.getlength(t) for t in texts) <= max_w and size * 1.02 * len(lines) <= max_h:
+                if not best or size > best[0] or (size == best[0] and len(lines) < len(best[1])):
+                    best = (size, lines)
+                break
+    return best or (50, [words])
+
+
+def make_quote_thumbnail(cast, quote, out_path):
+    """Обложка в стиле длинных what-if-историй, но со своим маскотом и цветом.
+
+    cast: {"characters", "hero", "reactors": [id, id], "location", "night"}
+      * сверху — реплика в кавычках (2–4 слова), белая, последние слова жёлтые;
+      * слева — маскот с голубым свечением силы и искрами, уверенный;
+      * справа — 1–2 персонажа в шоке смотрят на него;
+      * тёмная локация сцены, контрастная подсветка.
+    """
+    by_id = {c["id"]: c for c in cast["characters"]}
+    hero = by_id.get(cast["hero"]) or cast["characters"][0]
+    reactors = [by_id[r] for r in cast.get("reactors", []) if r in by_id][:2]
+
+    bg = art.background(cast.get("location", "home_room"), bool(cast.get("night")))
+    base = _cover(bg, TW, TH).filter(ImageFilter.GaussianBlur(2))
+    base = ImageEnhance.Brightness(base).enhance(0.5).convert("RGBA")
+    # верхняя тёмная полоса под текст и голубой свет за героем
+    top = Image.new("L", (TW, TH), 0)
+    ImageDraw.Draw(top).rectangle((0, 0, TW, 230), fill=200)
+    top = top.filter(ImageFilter.GaussianBlur(60))
+    base = Image.composite(Image.new("RGBA", (TW, TH), (8, 6, 18, 255)), base, top)
+    hero_c = (360, 450)
+    light = Image.new("L", (TW, TH), 0)
+    ImageDraw.Draw(light).ellipse((hero_c[0] - 320, hero_c[1] - 300, hero_c[0] + 320, hero_c[1] + 340), fill=120)
+    light = light.filter(ImageFilter.GaussianBlur(110))
+    base = Image.composite(Image.new("RGBA", (TW, TH), CYAN + (255,)), base, light)
+
+    # реагирующие персонажи справа (дальний — меньше и темнее)
+    spots = [((1110, 455), 112, "scared", "hands_up", "sweat"), ((850, 490), 128, "surprised", "head", "!!")]
+    for (pos, r, emo, pose, mark), ch in zip(spots[-len(reactors):] if reactors else [], reactors):
+        spr, (hx, hy, hr) = _sprite(ch, emo, pose, gaze=-1, head_r_px=r)
+        if r < 120:
+            spr = ImageEnhance.Brightness(spr).enhance(0.82)
+        spr = _outline(spr, 5, (15, 15, 25, 255))
+        base.alpha_composite(spr, (int(pos[0] - hx), int(pos[1] - hy)))
+        m = art.emotion_mark(mark, 70)
+        base.alpha_composite(m, (int(pos[0] + hr * 0.6), int(pos[1] - hr * 1.65)))
+
+    # маскот со свечением
+    spr, (hx, hy, hr) = _sprite(hero, "happy", "shrug", gaze=1, head_r_px=158)
+    spr = _outline(spr, 7)
+    x, y = int(hero_c[0] - hx), int(hero_c[1] - hy)
+    base.alpha_composite(_glow(spr, CYAN), (x, y))
+    base.alpha_composite(spr, (x, y))
+    _sparkles(base, hero_c, hr * 1.4, CYAN)
+
+    # реплика в кавычках
+    size, lines = _quote_layout(quote, TW - 90, 215)
+    f = font(size)
+    lh = int(size * 1.02)
+    total = lh * len(lines)
+    y0 = int(max(8, (225 - total) / 2) - size * 0.08)
+    n_words = sum(len(l) for l in lines)
+    yellow_from = n_words - (2 if n_words >= 4 else 1)
+    sh = Image.new("RGBA", (TW, TH), (0, 0, 0, 0))
+    ds = ImageDraw.Draw(sh)
+    d = ImageDraw.Draw(base)
+    sw = max(6, size // 13)
+    k = 0
+    for li, ln in enumerate(lines):
+        t = _join(ln)
+        xx = (TW - f.getlength(t)) / 2
+        ds.text((xx + 6, y0 + li * lh + 9), t, font=f, fill=(0, 0, 0, 210), stroke_width=sw, stroke_fill=(0, 0, 0, 210))
+    base.alpha_composite(sh.filter(ImageFilter.GaussianBlur(6)))
+    for li, ln in enumerate(lines):
+        t = _join(ln)
+        xx = (TW - f.getlength(t)) / 2
+        for w in ln:
+            col = YELLOW if k >= yellow_from else WHITE
+            d.text((xx, y0 + li * lh), w, font=f, fill=col, stroke_width=sw, stroke_fill=(0, 0, 0))
+            xx += f.getlength(w + " ")
+            k += 1
+
+    # маленький знак канала внизу слева
+    bf = font(30)
+    label = "ЧТО ЕСЛИ"
+    bw = bf.getlength(label) + 28
+    d.rounded_rectangle((26, TH - 72, 26 + bw + 26, TH - 22), radius=24, fill=(38, 26, 70), outline=YELLOW, width=3)
+    d.text((42, TH - 68), label, font=bf, fill=WHITE)
+    d.text((42 + bf.getlength(label) + 4, TH - 72), "?", font=font(36), fill=YELLOW)
+
+    base.convert("RGB").save(out_path, "JPEG", quality=90, optimize=True)
+    return out_path
+
+
 # --------------------------------------------------------------------------- загрузка
 
 def set_thumbnail(video_id, path):

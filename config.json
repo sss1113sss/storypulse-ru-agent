@@ -5,5 +5,18 @@
     "@koroche_go",
     "@Assetsurvivalru"
   ],
-  "description_footer": "Все персонажи и события вымышлены. Мультфильм создан с помощью ИИ.\nНовые серии — каждый день. Подпишись, чтобы не пропустить продолжение!"
+  "description_footer": "Все персонажи и события вымышлены. Мультфильм создан с помощью ИИ.\nНовые серии — каждый день. Подпишись, чтобы не пропустить продолжение!",
+  "mascot": {
+    "name": "Ты",
+    "gender": "male",
+    "age": "teen",
+    "skin": "fair",
+    "hair_style": "spiky",
+    "hair_color": "ginger",
+    "outfit": "hoodie",
+    "shirt_color": "teal",
+    "pants_color": "denim",
+    "glasses": false,
+    "beard": false
+  }
 }
