@@ -37,7 +37,7 @@ DEFAULT_MASCOT = {"id": "c1", "name": "Ты", "gender": "male", "age": "teen", "
                   "hair_style": "spiky", "hair_color": "ginger", "outfit": "hoodie", "shirt_color": "teal",
                   "pants_color": "denim", "glasses": False, "beard": False}
 
-MIN_WORDS, MAX_WORDS = 1100, 1900      # ≈ 8–12 минут речи
+MIN_WORDS, MAX_WORDS = 900, 1900       # ≈ 7–12 минут речи (вместе с паузами)
 
 # Схемы завязок (своими словами, не чужие сюжеты): одна понятная сила + число или неожиданное место.
 PREMISE_PATTERNS = [
@@ -162,23 +162,26 @@ def generate(history, topic, cfg):
     t = (f"Тема владельца канала: {topic}. Держись её." if topic else
          "Придумай завязку сам, по одной из схем (выбери ту, что даст самую сильную историю):\n- "
          + "\n- ".join(random.sample(PREMISE_PATTERNS, len(PREMISE_PATTERNS))))
-    prompt = PROMPT.format(min_w=MIN_WORDS + 200, max_w=MAX_WORDS - 200, topic=t,
+    prompt = PROMPT.format(min_w=1300, max_w=1700, topic=t,
                            history=", ".join(history[-40:]) or "пока нет",
                            city=cfg.get("universe_city", "Тихоморск"), locations=", ".join(LOCATIONS))
-    last = None
+    last, best = None, None
     for attempt in range(3):
         try:
             raw = story._gen(prompt, as_json=True, temperature=1.0)
             s = normalize(raw, cfg)
             n = words(s)
             print(f"Сценарий: «{s['series_title']}», {len(s['parts'])} глав, {n} слов")
-            if n < MIN_WORDS:
-                raise ValueError(f"короткий сценарий: {n} слов")
-            return s
+            if not best or n > words(best):
+                best = s
+            if n >= 1200:
+                return s
         except Exception as e:
             last = e
             print("Сценарий: повтор из-за", repr(e)[:200])
-    raise RuntimeError(f"Не удалось написать длинную историю: {last}")
+    if best and words(best) >= MIN_WORDS:          # лучший из вариантов, если он не слишком короткий
+        return best
+    raise RuntimeError(f"Не удалось написать длинную историю: {last or 'все варианты короче ' + str(MIN_WORDS) + ' слов'}")
 
 
 # --------------------------------------------------------------------------- озвучка и сборка
@@ -362,10 +365,13 @@ def make(a):
     st = load_state()
     wt = open_work()
     sp, pp = os.path.join(wt, "script.json"), os.path.join(wt, "progress.json")
+    rq = os.path.join(wt, "request.json")
     if a.new or a.script or not os.path.exists(sp):
-        if not (a.new or a.script):
+        req = _read(rq, None)
+        if not (a.new or a.script or req):
             print("Незаконченной истории нет. Новая пишется только по ручному запуску.")
             return
+        topic = a.topic.strip() if (a.new or a.script) else (req or {}).get("topic", "")
         for name in os.listdir(wt):                       # прошлая неопубликованная история уходит
             if name != ".git":
                 p = os.path.join(wt, name)
@@ -375,7 +381,15 @@ def make(a):
                 s = normalize(json.load(f), cfg)
         else:
             history = st.get("history", []) + [x["title"] for x in st.get("long_stories", [])]
-            s = generate(history, a.topic.strip(), cfg)
+            try:
+                s = generate(history, topic, cfg)
+            except Exception as e:                    # лимит Gemini и т. п.: заказ остаётся, попробую ночью
+                _write(rq, {"topic": topic, "time": int(time.time())})
+                push_work(wt, "Заказ на новую историю")
+                print("Сценарий не написан, попробую в следующий запуск:", repr(e)[:300])
+                return
+        if os.path.exists(rq):
+            os.remove(rq)
         _write(sp, s)
         print("Обложка:", thumbnail(s, wt))
         _write(pp, {"done": [], "started": int(time.time())})
