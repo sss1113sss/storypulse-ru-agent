@@ -249,11 +249,14 @@ def _quote_layout(quote, max_w, max_h):
         texts = [_join(l) for l in lines]
         for size in range(170, 50, -4):
             f = font(size)
-            if max(f.getlength(t) for t in texts) <= max_w and size * 1.02 * len(lines) <= max_h:
-                if not best or size > best[0] or (size == best[0] and len(lines) < len(best[1])):
-                    best = (size, lines)
+            widths = [f.getlength(t) for t in texts]
+            if max(widths) <= max_w and size * 1.02 * len(lines) <= max_h:
+                spread = max(widths) - min(widths)          # при равном размере — ровнее строки
+                if (not best or size > best[0]
+                        or (size == best[0] and (len(lines), spread) < (len(best[1]), best[2]))):
+                    best = (size, lines, spread)
                 break
-    return best or (50, [words])
+    return (best[0], best[1]) if best else (50, [words])
 
 
 def make_quote_thumbnail(cast, quote, out_path):
@@ -295,7 +298,10 @@ def make_quote_thumbnail(cast, quote, out_path):
         base.alpha_composite(m, (int(pos[0] + hr * 0.6), int(pos[1] - hr * 1.65)))
 
     # маскот со свечением
-    spr, (hx, hy, hr) = _sprite(hero, "happy", "shrug", gaze=1, head_r_px=158)
+    probe = art.character_sprite(hero, "happy", False, False, pose="shrug", gaze=1, v2=True)
+    spr = art.character_sprite(hero, "happy", False, False, pose="shrug", gaze=1, v2=True,
+                               scale=158 / probe.info["head"][2])          # спокойная улыбка, рот закрыт
+    hx, hy, hr = spr.info["head"]
     spr = _outline(spr, 7)
     x, y = int(hero_c[0] - hx), int(hero_c[1] - hy)
     base.alpha_composite(_glow(spr, CYAN), (x, y))

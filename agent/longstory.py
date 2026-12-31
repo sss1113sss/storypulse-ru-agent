@@ -202,6 +202,7 @@ def synth_chapter(chapter, characters, workdir, seed):
     return wav, mix_wav, lines, dur
 
 
+RETRIES, RETRY_WAIT = 3, 75   # лимит Gemini в минуту: подождать и повторить, прежде чем ставить паузу
 MAX_LINES_PER_VOICE = 9    # столько фраз одного голоса за один запрос озвучки — дальше паузы режутся хуже
 
 
@@ -411,20 +412,30 @@ def make(a):
     for i in todo:
         ci, u = pieces[i]
         print(f"Глава {ci + 1}/{len(s['parts'])}, кусок {i + 1}/{len(pieces)}: {u['title']}")
-        try:
-            dur = render_unit(r, i, ci, u, s["characters"], os.path.join(wt, f"u{i + 1}.mp4"),
-                              os.path.join(ROOT, "out", "long_tmp"))
-        except SkipPart as e:
-            prog["paused_until"] = next_window()
-            _write(pp, prog)
-            push_work(wt, "Пауза: лимит озвучки")
-            print("Лимит озвучки кончился, продолжу в следующую ночь:", e)
-            return
+        dur = None
+        for attempt in range(RETRIES + 1):
+            try:
+                dur = render_unit(r, i, ci, u, s["characters"], os.path.join(wt, f"u{i + 1}.mp4"),
+                                  os.path.join(ROOT, "out", "long_tmp"))
+                break
+            except SkipPart as e:
+                # чаще всего это лимит запросов в минуту — через минуту озвучка снова работает
+                if attempt < RETRIES:
+                    print(f"Озвучка недоступна, жду {RETRY_WAIT} c и пробую снова ({attempt + 1}/{RETRIES})")
+                    time.sleep(RETRY_WAIT)
+                    continue
+                prog["paused_until"] = next_window()
+                _write(pp, prog)
+                push_work(wt, "Пауза: лимит озвучки")
+                print("Лимит озвучки на эту ночь кончился, продолжу в следующую ночь:", e)
+                return
         prog["done"].append(i)
         _write(pp, prog)
         push_work(wt, f"Кусок {i + 1}/{len(pieces)}")
         print(f"  готово: {dur:.0f} c, прошло {time.time() - t0:.0f} c")
     os.makedirs(a.out, exist_ok=True)
+    if not os.path.exists(os.path.join(wt, "meta.json")):
+        thumbnail(s, wt)                          # обложка по свежему коду рисунка (без Gemini)
     video = os.path.join(a.out, "long.mp4")
     chapters = compile_all(s, wt, video)
     from compile import _dur
