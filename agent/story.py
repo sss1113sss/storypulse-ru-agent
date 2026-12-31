@@ -196,15 +196,25 @@ def _available_models(client):
     return names
 
 
-def generate_series(history, parts=6, competitors_text="", city="Тихоморск", theme=None):
+def special_theme(topic):
+    """Тема разового спецвыпуска из ручного запуска (поле special): одна серия на заданную тему."""
+    return {"name": "праздничный спецвыпуск", "brief": topic,
+            "genres": ["одна законченная история на тему владельца канала: крючок, неожиданный поворот, "
+                       "тёплый или смешной финал. Без клиффхэнгера"]}
+
+
+def generate_series(history, parts=6, competitors_text="", city="Тихоморск", theme=None, custom=None):
     comp = ""
     if competitors_text:
         comp = ("Вот что сейчас лучше всего смотрят у похожих каналов (названия и просмотры):\n"
                 f"{competitors_text}\n"
                 "Пойми, какие завязки и эмоции там работают, и придумай СВОЮ историю на этой основе — "
                 "с новым поворотом, которого у них ещё не было. Не копируй сюжеты и названия.")
-    theme = theme if theme in THEMES else random.choice(THEME_ORDER)
-    t = THEMES[theme]
+    if custom:                                  # спецвыпуск: тема владельца, не из списка
+        t, theme = custom, "special"
+    else:
+        theme = theme if theme in THEMES else random.choice(THEME_ORDER)
+        t = THEMES[theme]
     genre = random.choice(t["genres"])
     print(f"Тема нового сериала: {t['name']} — {genre}")
     prompt = PROMPT.format(
@@ -364,7 +374,7 @@ def refine_series(s):
     """Второй проход: редактор усиливает крючки, темп и клиффхэнгеры. При сбое — оставляет черновик."""
     try:
         draft = {k: s[k] for k in ("series_title", "hero", "characters", "parts")}
-        th = THEMES.get(s.get("theme"), {})
+        th = THEMES.get(s.get("theme"), {}) or s.get("custom_theme", {})
         better = _gen(EDITOR_PROMPT.format(draft=json.dumps(draft, ensure_ascii=False),
                                            theme=th.get("brief", "как в черновике")),
                       as_json=True, temperature=0.7)

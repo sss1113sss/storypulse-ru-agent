@@ -20,6 +20,14 @@ on:
         description: "Тест новой анимации (стиль 2) на текущей части"
         type: boolean
         default: false
+      special:
+        description: "Ручной спецвыпуск: тема одной законченной серии (например: Дед Мороз опоздал на Новый год). Пусто = обычная часть сериала"
+        type: string
+        default: ""
+      special_check:
+        description: "Спецвыпуск: сначала посмотреть (не публиковать, ролик в ветке preview/latest)"
+        type: boolean
+        default: false
       auto:
         description: "Автозапуск от cron-job.org (защита от дублей)"
         type: string
@@ -78,11 +86,24 @@ jobs:
           THEME: ${{ vars.THEME || '' }}
           PYTHONUNBUFFERED: "1"
           AUTO_RUN: ${{ inputs.auto || 'false' }}
+          SPECIAL_TOPIC: ${{ inputs.special }}
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
-        run: python agent/main.py ${{ inputs.preview && '--preview' || '' }} ${{ inputs.style2 && '--style 2' || '' }}
+        run: python agent/main.py ${{ inputs.preview && '--preview' || '' }} ${{ inputs.style2 && '--style 2' || '' }} ${{ inputs.special_check && '--dry-run' || '' }}
+
+      - name: Спецвыпуск на проверку → ветка preview/latest
+        if: success() && inputs.special != '' && inputs.special_check
+        run: |
+          mkdir -p /tmp/pv && cp out/special.mp4 out/meta.json /tmp/pv/
+          git config user.name "storypulse-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git checkout -q --orphan preview/latest
+          git rm -rqf . && git clean -fdxq
+          cp /tmp/pv/* .
+          git add -A . && git commit -qm "Спецвыпуск на проверку ${{ github.run_id }}" && git push -f origin preview/latest
+          mkdir -p out && cp /tmp/pv/special.mp4 out/
 
       - name: Сохранить прогресс
-        if: always()
+        if: always() && !(inputs.special != '' && inputs.special_check)
         run: |
           git config user.name "storypulse-bot"
           git config user.email "bot@users.noreply.github.com"

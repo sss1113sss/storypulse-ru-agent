@@ -151,6 +151,58 @@ QUESTIONS = [
 ]
 
 
+def special(a, st):
+    """Ручной спецвыпуск: одна законченная серия на тему владельца (поле special при запуске).
+
+    Сериал и номер части не трогает. --dry-run: только собрать (видео и meta.json в out/),
+    иначе публикует сразу.
+    """
+    from competitors import load_config
+    cfg = load_config()
+    topic = a.special.strip()
+    print("Спецвыпуск на тему:", topic)
+    custom = story.special_theme(topic)
+    s = story.generate_series(st.get("history", []), 1, "", cfg.get("universe_city", "Тихоморск"), custom=custom)
+    s["custom_theme"] = custom
+    s = story.refine_series(s)
+    s["custom_theme"] = custom
+    story.make_titles(s)
+    part = s["parts"][0]
+    story.punch_up_hook(s, part)
+    print(f"«{s['series_title']}»: {part.get('yt_title') or part['title']}")
+    work = os.path.join(a.out, "work")
+    shutil.rmtree(work, ignore_errors=True)
+    wav, mix_wav, lines, dur = synth_part(part, s["characters"], s["hero"], work, seed=len(st.get("history", [])))
+    os.makedirs(a.out, exist_ok=True)
+    video = os.path.join(a.out, "special.mp4")
+    render2.render_part(s, 0, wav, mix_wav, lines, dur, video)
+    print(f"Видео готово: {video} ({dur:.1f} c)")
+    title = (part.get("yt_title") or s["series_title"])[:90] + " #shorts"
+    desc = (f"«{s['series_title']}» — спецвыпуск.\n\n"
+            + QUESTIONS[0] + "\n\n" + cfg.get("description_footer", "") + "\n\n"
+            + "#shorts #история #мультик #анимация #чтоесли")
+    tags = ["история", "мультик", "анимация", "shorts", "что если", s["series_title"]]
+    meta = {"title": title, "description": desc, "tags": tags, "series_title": s["series_title"],
+            "seconds": round(dur, 1), "file": "special.mp4",
+            "lines": [l["text"] for sc in part["scenes"] for l in sc["lines"]]}
+    with open(os.path.join(a.out, "meta.json"), "w", encoding="utf-8") as f:
+        json.dump(meta, f, ensure_ascii=False, indent=1)
+    if a.dry_run:
+        print("Только собрано, на YouTube не загружено.")
+        return
+    from upload import upload
+    vid = upload(video, title, desc, tags)
+    print("Опубликовано: https://youtube.com/shorts/" + vid)
+    record_special(st, vid, meta)
+
+
+def record_special(st, vid, meta):
+    # отдельно от uploads: иначе следующий автозапуск решит, что часть уже вышла, и пропустит её
+    st.setdefault("specials", []).append({"id": vid, "title": meta["title"], "time": int(time.time())})
+    st["history"].append(meta["series_title"])
+    save_state(st)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
@@ -159,9 +211,12 @@ def main():
     ap.add_argument("--preview", action="store_true",
                     help="загрузить как скрытое видео по ссылке и не двигать номер части")
     ap.add_argument("--out", default=os.path.join(ROOT, "out"))
+    ap.add_argument("--special", default=os.environ.get("SPECIAL_TOPIC", ""), help="ручной спецвыпуск: одна серия на эту тему")
     a = ap.parse_args()
 
     st = load_state()
+    if a.special.strip():
+        return special(a, st)
     # Страховка: запуск идёт и от cron-job.org (AUTO_RUN), и от расписания GitHub, плюс запасные через ~25 минут.
     # Если основной уже опубликовал часть недавно, запасной ничего не делает.
     if os.environ.get("GITHUB_EVENT_NAME") == "schedule":
