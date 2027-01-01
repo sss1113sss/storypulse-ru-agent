@@ -79,6 +79,14 @@ THEME_ORDER = list(THEMES)
 GENRES = [g for t in THEMES.values() for g in t["genres"]]
 
 
+# Зимний сезон (январь 2027, season.json): действие каждого нового сериала — зимой.
+WINTER_BRIEF = ("СЕЙЧАС ЗИМНИЙ СЕЗОН: действие происходит зимой в Тихоморске — снег, мороз, метель, гололёд, "
+                "зимние каникулы, каток, горка, сугробы, горячий чай. Зима должна влиять на сюжет "
+                "(метель отрезала дорогу, лёд треснул, снежная крепость, замёрзший автобус), а не быть просто фоном. "
+                "Больше сцен на улице (street, park): там идёт снег. "
+                "Не про Новый год и Деда Мороза — это уже было")
+
+
 def pick_theme(recent):
     """Тема нового сериала: не одна из трёх последних, чтобы темы шли вперемешку и не повторялись подряд.
 
@@ -216,6 +224,9 @@ def generate_series(history, parts=6, competitors_text="", city="Тихомор�
         theme = theme if theme in THEMES else random.choice(THEME_ORDER)
         t = THEMES[theme]
     genre = random.choice(t["genres"])
+    import winter_fx
+    if winter_fx.active() and not custom:          # январь 2027: все новые сериалы зимние (season.json)
+        t = dict(t, brief=t["brief"] + ". " + WINTER_BRIEF)
     print(f"Тема нового сериала: {t['name']} — {genre}")
     prompt = PROMPT.format(
         parts=parts,

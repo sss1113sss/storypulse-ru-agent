@@ -162,6 +162,9 @@ def generate(history, topic, cfg):
     t = (f"Тема владельца канала: {topic}. Держись её." if topic else
          "Придумай завязку сам, по одной из схем (выбери ту, что даст самую сильную историю):\n- "
          + "\n- ".join(random.sample(PREMISE_PATTERNS, len(PREMISE_PATTERNS))))
+    import winter_fx
+    if winter_fx.active() and not topic:           # январь 2027: зимняя история (season.json)
+        t += "\n" + story.WINTER_BRIEF + "."
     prompt = PROMPT.format(min_w=1300, max_w=1700, topic=t,
                            history=", ".join(history[-40:]) or "пока нет",
                            city=cfg.get("universe_city", "Тихоморск"), locations=", ".join(LOCATIONS))

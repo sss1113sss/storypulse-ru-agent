@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw
 
 import art
 from render import FPS, YELLOW, font, positions, subtitle_chunks, subtitle_image
-from render2 import FEET_Y, FLICKER, OUTDOOR, Particles, ease_out, gesture_pose, plan_lines
+from render2 import WINTER, FEET_Y, FLICKER, OUTDOOR, Particles, ease_out, gesture_pose, plan_lines
 from tts import loudness
 
 OW, OH = 1920, 1080
@@ -48,7 +48,7 @@ def render_unit(series, part_idx, wav, lines, duration, out_path, chapter=None, 
     bgs, fx = {}, {}
     for si, sc in enumerate(scenes):
         bgs[si] = art.background(sc["location"], sc["night"])
-        if series.get("snow") and sc["location"] in OUTDOOR:
+        if (series.get("snow") or WINTER) and sc["location"] in OUTDOOR:
             fx[si] = Particles(rnd, "snow")
         elif sc["night"] and sc["location"] in OUTDOOR:
             fx[si] = Particles(rnd, "rain")

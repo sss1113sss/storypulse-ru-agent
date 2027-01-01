@@ -28,6 +28,10 @@ on:
         description: "Спецвыпуск: сначала посмотреть (не публиковать, ролик в ветке preview/latest)"
         type: boolean
         default: false
+      winter_test:
+        description: "Проверка зимнего сезона: часть 1 нового зимнего сериала, без публикации (ветка preview/latest)"
+        type: boolean
+        default: false
       auto:
         description: "Автозапуск от cron-job.org (защита от дублей)"
         type: string
@@ -87,11 +91,12 @@ jobs:
           PYTHONUNBUFFERED: "1"
           AUTO_RUN: ${{ inputs.auto || 'false' }}
           SPECIAL_TOPIC: ${{ inputs.special }}
+          WINTER_TEST: ${{ inputs.winter_test && 'true' || 'false' }}
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
         run: python agent/main.py ${{ inputs.preview && '--preview' || '' }} ${{ inputs.style2 && '--style 2' || '' }} ${{ inputs.special_check && '--dry-run' || '' }}
 
       - name: Спецвыпуск на проверку → ветка preview/latest
-        if: success() && inputs.special != '' && inputs.special_check
+        if: success() && ((inputs.special != '' && inputs.special_check) || inputs.winter_test)
         run: |
           mkdir -p /tmp/pv && cp out/special.mp4 out/meta.json /tmp/pv/
           git config user.name "storypulse-bot"
@@ -103,7 +108,7 @@ jobs:
           mkdir -p out && cp /tmp/pv/special.mp4 out/
 
       - name: Сохранить прогресс
-        if: always() && !(inputs.special != '' && inputs.special_check)
+        if: always() && !(inputs.special != '' && inputs.special_check) && !inputs.winter_test
         run: |
           git config user.name "storypulse-bot"
           git config user.email "bot@users.noreply.github.com"

@@ -151,6 +151,43 @@ QUESTIONS = [
 ]
 
 
+def winter_look(video):
+    """Январь 2027 (season.json): морозная рамка и холодные цвета. Снег на улице рисует render2 сам."""
+    import winter_fx
+    if winter_fx.active():
+        winter_fx.apply_in_place(video, snow=False)
+
+
+def winter_test(a, st):
+    """Проверка зимнего сезона: новый зимний сериал, только часть 1, без публикации.
+    Состояние канала не меняется; видео и meta.json — в out/ (как у спецвыпуска на проверку)."""
+    from competitors import load_config
+    cfg = load_config()
+    theme = story.pick_theme(st.get("themes") or [])
+    s = story.generate_series(st.get("history", []), int(os.environ.get("PARTS_PER_SERIES", "6")), "",
+                              cfg.get("universe_city", "Тихоморск"), theme=theme)
+    s = story.refine_series(s)
+    s["theme"] = theme
+    story.make_titles(s)
+    s["style"] = 2
+    part = s["parts"][0]
+    story.punch_up_hook(s, part)
+    print(f"«{s['series_title']}» — часть 1: {part.get('yt_title') or part['title']}")
+    work = os.path.join(a.out, "work")
+    shutil.rmtree(work, ignore_errors=True)
+    wav, mix_wav, lines, dur = synth_part(part, s["characters"], s["hero"], work, seed=len(st.get("history", [])))
+    os.makedirs(a.out, exist_ok=True)
+    video = os.path.join(a.out, "special.mp4")
+    render2.render_part(s, 0, wav, mix_wav, lines, dur, video)
+    winter_look(video)
+    title = (part.get("yt_title") or s["series_title"])[:90] + " #shorts"
+    meta = {"title": title, "series_title": s["series_title"], "seconds": round(dur, 1), "file": "special.mp4",
+            "theme": theme, "lines": [l["text"] for sc in part["scenes"] for l in sc["lines"]]}
+    with open(os.path.join(a.out, "meta.json"), "w", encoding="utf-8") as f:
+        json.dump(meta, f, ensure_ascii=False, indent=1)
+    print(f"Зимняя проверка готова: {video} ({dur:.1f} c), на YouTube не загружено.")
+
+
 def special(a, st):
     """Ручной спецвыпуск: одна законченная серия на тему владельца (поле special при запуске).
 
@@ -178,6 +215,7 @@ def special(a, st):
     os.makedirs(a.out, exist_ok=True)
     video = os.path.join(a.out, "special.mp4")
     render2.render_part(s, 0, wav, mix_wav, lines, dur, video)
+    winter_look(video)
     print(f"Видео готово: {video} ({dur:.1f} c)")
     title = (part.get("yt_title") or s["series_title"])[:90] + " #shorts"
     desc = (f"«{s['series_title']}» — спецвыпуск.\n\n"
@@ -217,6 +255,8 @@ def main():
     a = ap.parse_args()
 
     st = load_state()
+    if os.environ.get("WINTER_TEST") == "true":
+        return winter_test(a, st)
     if a.special.strip():
         return special(a, st)
     # Страховка: запуск идёт и от cron-job.org (AUTO_RUN), и от расписания GitHub, плюс запасные через ~25 минут.
@@ -286,6 +326,7 @@ def main():
     t0 = time.time()
     style = a.style or s.get("style", 1)
     (render2.render_part if style >= 2 else render_part)(s, i, wav, mix_wav, lines, dur, video)
+    winter_look(video)
     print(f"Видео готово: {video} ({dur:.1f} c, рендер {time.time() - t0:.0f} c)")
 
     if a.dry_run:

@@ -19,6 +19,8 @@ from tts import loudness
 
 FEET_Y = 596
 OUTDOOR = {"street", "park"}
+import winter_fx  # noqa: E402
+WINTER = winter_fx.active()          # январь 2027: снег на улице во всех сериях (season.json)
 FLICKER = {"garage", "basement"}
 
 GESTURES = {
@@ -133,7 +135,7 @@ def render_part(series, part_idx, wav, mix_wav, lines, duration, out_path):
         bgs[si] = art.background(sc["location"], sc["night"])
         bases[si] = make_base(bgs[si], part_idx + 1, n_parts, part["title"], brand=True,
                               label=series.get("badge"))
-        if series.get("snow") and sc["location"] in OUTDOOR:
+        if (series.get("snow") or WINTER) and sc["location"] in OUTDOOR:
             fx[si] = Particles(rnd, "snow")                    # зимний спецвыпуск: снег вместо дождя
         elif sc["night"] and sc["location"] in OUTDOOR:
             fx[si] = Particles(rnd, "rain")
