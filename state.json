@@ -463,6 +463,11 @@
        {
         "speaker": "narrator",
         "emotion": "neutral",
+        "text": "Я миллиардер под видом нищего дворника, но обезумевший зам решил нас *уничтожить*."
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "neutral",
         "text": "Я раскрыл маскировку миллиардера, но обезумевший зам решил нас *уничтожить*."
        },
        {
@@ -525,7 +530,8 @@
       ]
      }
     ],
-    "yt_title": "Что если жадный зам умоляет миллиардера о пощаде? 💥"
+    "yt_title": "Что если жадный зам умоляет миллиардера о пощаде? 💥",
+    "recap_done": true
    }
   ],
   "theme": "money",
@@ -533,7 +539,7 @@
   "store_tag": "s11",
   "playlist_id": "PLPM5zVlEwU9k"
  },
- "next_part": 5,
+ "next_part": 6,
  "history": [
   "Чужой паспорт",
   "Что если за окном минус 60?",
@@ -874,6 +880,11 @@
    "id": "xuTwqviLR-c",
    "title": "Что если нищий дворник сорвал маску перед замом? 🎭 #shorts",
    "time": 1798815078
+  },
+  {
+   "id": "a7SDlgf3ae8",
+   "title": "Что если жадный зам умоляет миллиардера о пощаде? 💥 #shorts",
+   "time": 1798825840
   }
  ],
  "films": [
@@ -1103,6 +1114,71 @@
    "video_id": "KJL-DwZPFnI",
    "publish_at": "2027-01-02T17:00:00+05:00",
    "thumb": "done"
+  },
+  {
+   "tag": "s11",
+   "title": "Что если миллиардер притворился нищим дворником? 🧹💸",
+   "n": 6,
+   "parts": [
+    "Что если босс вылил кофе на тайного миллиардера? ☕",
+    "Что если тебя заперли в подвале твоей же башни? 🗝️",
+    "Что если твой зам ворует компанию прямо при тебе? 📑",
+    "Что если миллиардера приняли за нищего грабителя? 🚨",
+    "Что если нищий дворник сорвал маску перед замом? 🎭",
+    "Что если жадный зам умоляет миллиардера о пощаде? 💥"
+   ],
+   "playlist_id": "PLPM5zVlEwU9k",
+   "cast": {
+    "characters": [
+     {
+      "id": "c1",
+      "name": "Артур",
+      "gender": "male",
+      "age": "adult",
+      "skin": "light",
+      "hair_style": "short",
+      "hair_color": "dark_brown",
+      "outfit": "hoodie",
+      "shirt_color": "navy",
+      "pants_color": "denim",
+      "glasses": false,
+      "beard": false
+     },
+     {
+      "id": "c2",
+      "name": "Марк",
+      "gender": "male",
+      "age": "adult",
+      "skin": "fair",
+      "hair_style": "spiky",
+      "hair_color": "black",
+      "outfit": "suit",
+      "shirt_color": "red",
+      "pants_color": "charcoal",
+      "glasses": false,
+      "beard": false
+     },
+     {
+      "id": "c3",
+      "name": "Катя",
+      "gender": "female",
+      "age": "adult",
+      "skin": "fair",
+      "hair_style": "ponytail",
+      "hair_color": "blonde",
+      "outfit": "tshirt",
+      "shirt_color": "teal",
+      "pants_color": "beige",
+      "glasses": false,
+      "beard": false
+     }
+    ],
+    "hero": "c1",
+    "rival": "c2",
+    "location": "office",
+    "night": false
+   },
+   "thumb_text": "ОН ВСЁ УЗНАЛ"
   }
  ],
  "last_film_at": 1798891200,
