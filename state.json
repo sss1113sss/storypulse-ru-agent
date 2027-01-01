@@ -359,7 +359,8 @@
       ]
      }
     ],
-    "yt_title": "Что если миллиардера приняли за нищего грабителя? 🚨"
+    "yt_title": "Что если миллиардера приняли за нищего грабителя? 🚨",
+    "recap_done": true
    },
    {
     "title": "Часть 5: Срыв маски",
@@ -531,7 +532,7 @@
   "store_tag": "s11",
   "playlist_id": "PLPM5zVlEwU9k"
  },
- "next_part": 3,
+ "next_part": 4,
  "history": [
   "Чужой паспорт",
   "Что если за окном минус 60?",
@@ -862,6 +863,11 @@
    "id": "krPb1KIobsY",
    "title": "Что если твой зам ворует компанию прямо при тебе? 📑 #shorts",
    "time": 1798739456
+  },
+  {
+   "id": "Ip5OPIg4WAU",
+   "title": "Что если миллиардера приняли за нищего грабителя? 🚨 #shorts",
+   "time": 1798795286
   }
  ],
  "films": [
@@ -1087,10 +1093,13 @@
     "location": "office",
     "night": true
    },
-   "thumb_text": "РИСУНОК ЗА МИЛЛИАРД"
+   "thumb_text": "РИСУНОК ЗА МИЛЛИАРД",
+   "video_id": "KJL-DwZPFnI",
+   "publish_at": "2027-01-02T17:00:00+05:00",
+   "thumb": "done"
   }
  ],
- "last_film_at": 1798718400,
+ "last_film_at": 1798891200,
  "themes": [
   "school",
   "humor",
