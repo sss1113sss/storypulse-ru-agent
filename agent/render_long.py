@@ -69,7 +69,7 @@ def render_unit(series, part_idx, wav, lines, duration, out_path, chapter=None, 
            "-r", str(FPS), "-i", "-", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
            "-pix_fmt", "yuv420p", "-movflags", "+faststart", out_path]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    badge_f, chap_f, cap_f = font(34), font(84), font(64)
+    badge_f, chap_f, cap_f = font(34), font(64), font(64)
 
     li = 0
     for f in range(n_frames):
@@ -188,11 +188,11 @@ def render_unit(series, part_idx, wav, lines, duration, out_path, chapter=None, 
                 lab = f"ГЛАВА {num}"
                 tw = max(badge_f.getlength(lab), chap_f.getlength(title.upper())) + 90
                 x0 = int(60 - (1 - a) * 80)
-                box = Image.new("RGBA", (int(tw), 190), (20, 14, 44, int(215 * a)))
-                frame.paste(box, (x0, 120), box)
-                d.rectangle((x0, 120, x0 + 10, 310), fill=YELLOW)
-                d.text((x0 + 45, 135), lab, font=badge_f, fill=YELLOW)
-                d.text((x0 + 45, 180), title.upper(), font=chap_f, fill=WHITE, stroke_width=5,
+                box = Image.new("RGBA", (int(tw), 140), (20, 14, 44, int(215 * a)))
+                frame.paste(box, (x0, 740), box)
+                d.rectangle((x0, 740, x0 + 10, 880), fill=YELLOW)
+                d.text((x0 + 40, 752), lab, font=badge_f, fill=YELLOW)
+                d.text((x0 + 40, 792), title.upper(), font=chap_f, fill=WHITE, stroke_width=5,
                        stroke_fill=(0, 0, 0))
 
         # маленький знак канала
