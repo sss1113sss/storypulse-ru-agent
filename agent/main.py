@@ -152,10 +152,10 @@ QUESTIONS = [
 
 
 def winter_look(video):
-    """Январь 2027 (season.json): морозная рамка и холодные цвета. Снег на улице рисует render2 сам."""
+    """Январь 2027 (season.json): холодные цвета. Снег и сугробы на улице рисует render2 сам."""
     import winter_fx
     if winter_fx.active():
-        winter_fx.apply_in_place(video, snow=False)
+        winter_fx.apply_in_place(video, snow=False, frost=False)
 
 
 def winter_test(a, st):

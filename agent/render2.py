@@ -133,6 +133,8 @@ def render_part(series, part_idx, wav, mix_wav, lines, duration, out_path):
     bgs, bases, fx = {}, {}, {}
     for si, sc in enumerate(scenes):
         bgs[si] = art.background(sc["location"], sc["night"])
+        if WINTER and sc["location"] in OUTDOOR:                 # январь 2027: трава под снегом
+            bgs[si] = winter_fx.winterize(bgs[si])
         bases[si] = make_base(bgs[si], part_idx + 1, n_parts, part["title"], brand=True,
                               label=series.get("badge"))
         if (series.get("snow") or WINTER) and sc["location"] in OUTDOOR:

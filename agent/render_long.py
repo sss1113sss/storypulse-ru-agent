@@ -12,6 +12,7 @@ from PIL import Image, ImageDraw
 
 import art
 from render import FPS, YELLOW, font, positions, subtitle_chunks, subtitle_image
+import winter_fx  # noqa: E402
 from render2 import WINTER, FEET_Y, FLICKER, OUTDOOR, Particles, ease_out, gesture_pose, plan_lines
 from tts import loudness
 
@@ -48,6 +49,8 @@ def render_unit(series, part_idx, wav, lines, duration, out_path, chapter=None, 
     bgs, fx = {}, {}
     for si, sc in enumerate(scenes):
         bgs[si] = art.background(sc["location"], sc["night"])
+        if WINTER and sc["location"] in OUTDOOR:                 # январь 2027: трава под снегом
+            bgs[si] = winter_fx.winterize(bgs[si])
         if (series.get("snow") or WINTER) and sc["location"] in OUTDOOR:
             fx[si] = Particles(rnd, "snow")
         elif sc["night"] and sc["location"] in OUTDOOR:
