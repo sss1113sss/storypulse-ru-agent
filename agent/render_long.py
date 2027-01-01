@@ -187,10 +187,10 @@ def render_unit(series, part_idx, wav, lines, duration, out_path, chapter=None, 
                 tw = max(badge_f.getlength(lab), chap_f.getlength(title.upper())) + 90
                 x0 = int(60 - (1 - a) * 80)
                 box = Image.new("RGBA", (int(tw), 190), (20, 14, 44, int(215 * a)))
-                frame.paste(box, (x0, OH - 470), box)
-                d.rectangle((x0, OH - 470, x0 + 10, OH - 280), fill=YELLOW)
-                d.text((x0 + 45, OH - 455), lab, font=badge_f, fill=YELLOW)
-                d.text((x0 + 45, OH - 410), title.upper(), font=chap_f, fill=WHITE, stroke_width=5,
+                frame.paste(box, (x0, 120), box)
+                d.rectangle((x0, 120, x0 + 10, 310), fill=YELLOW)
+                d.text((x0 + 45, 135), lab, font=badge_f, fill=YELLOW)
+                d.text((x0 + 45, 180), title.upper(), font=chap_f, fill=WHITE, stroke_width=5,
                        stroke_fill=(0, 0, 0))
 
         # маленький знак канала
