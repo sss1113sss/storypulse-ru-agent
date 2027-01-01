@@ -29,6 +29,10 @@ on:
         description: "Озвучивать сразу, не ждать ночи (может забрать лимит у сериалов)"
         type: boolean
         default: false
+      selftest:
+        description: "Техническая проверка картинки и звука без Gemini (ветка long-selftest)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -73,7 +77,7 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-flash-latest' }}
           LONG_TOPIC: ${{ inputs.topic }}
           PYTHONUNBUFFERED: "1"
-        run: python agent/longstory.py --out out/long ${{ inputs.new && '--new' || '' }} ${{ inputs.now && '--now' || '' }}
+        run: python agent/longstory.py --out out/long ${{ inputs.new && '--new' || '' }} ${{ inputs.now && '--now' || '' }} ${{ inputs.selftest && '--selftest' || '' }}
 
       - name: Ролик на проверку (артефакт long-story)
         if: always()

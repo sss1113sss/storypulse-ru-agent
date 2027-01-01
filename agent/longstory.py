@@ -238,28 +238,121 @@ def units(s, max_lines=None):
     return out
 
 
-def render_unit(r, i, ci, u, characters, path, tmp):
-    import render2
+FORMAT = 2                  # 2 — кадр 1920x1080 и одна музыка на всё видео
+TAIL = 0.35                 # пауза после последней реплики куска (между кусками)
+
+
+def _wav_read(path):
+    import wave
+    import numpy as np
+    with wave.open(path) as w:
+        return np.frombuffer(w.readframes(w.getnframes()), np.int16)
+
+
+def _wav_write(path, pcm):
+    import wave
+    from tts import RATE
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(RATE)
+        w.writeframes(pcm.tobytes())
+
+
+def _fx_track(lines, n, seed):
+    """Эффекты куска без музыки: «вжух» на смене сцены и удары на сильных эмоциях."""
+    import numpy as np
+    from sfx import hit, place, whoosh
+    rnd = np.random.default_rng(seed)
+    fx = np.zeros(n)
+    prev = None
+    for ln in lines:
+        if prev is not None and ln["scene"] != prev:
+            place(fx, whoosh(rnd), max(0, ln["start"] - 0.3))
+        if ln.get("emotion") in ("scared", "angry", "surprised"):
+            place(fx, hit(rnd) * 0.5, ln["start"])
+        prev = ln["scene"]
+    return fx
+
+
+def render_unit(r, i, ci, u, characters, wt, tmp, chapter=None, final=False):
+    """Озвучка и картинка одного куска. В ветку кладём видео без звука, голос, эффекты и тайминги:
+    музыку потом сводим одну на всё видео."""
+    import numpy as np
+    import render_long
+    from tts import RATE
     shutil.rmtree(tmp, ignore_errors=True)
-    wav, mix_wav, lines, dur = synth_chapter(u, characters, tmp, seed=ci)   # одна музыка на главу
-    r["badge"] = f"ГЛАВА {ci + 1}"            # вместо «ЧАСТЬ 1/6» в шапке кадра
-    render2.render_part(r, i, wav, mix_wav, lines, dur, path)
+    wav, _mix, lines, dur = synth_chapter(u, characters, tmp, seed=ci)
+    voice = _wav_read(wav)
+    if not final:                                  # хвост куска короче, чем у серии Shorts
+        dur = min(dur, lines[-1]["end"] + TAIL)
+        voice = voice[: int(dur * RATE)]
+    else:                                          # место под «КОНЕЦ» после вопроса зрителю
+        voice = np.concatenate([voice, np.zeros(int(2.5 * RATE), np.int16)])
+    n = len(voice)
+    dur = n / RATE
+    fx = _fx_track(lines, n, seed=1000 + i)
+    _wav_write(os.path.join(wt, f"u{i + 1}_voice.wav"), voice)
+    _wav_write(os.path.join(wt, f"u{i + 1}_fx.wav"), (np.clip(fx, -1, 1) * 32767).astype(np.int16))
+    _write(os.path.join(wt, f"u{i + 1}.json"), {"dur": dur, "lines": [
+        {k: ln[k] for k in ("speaker", "text", "start", "end", "scene")} for ln in lines]})
+    tmp_wav = os.path.join(tmp, "voice_cut.wav")
+    _wav_write(tmp_wav, voice)
+    render_long.render_unit(r, i, tmp_wav, lines, dur, os.path.join(wt, f"u{i + 1}.mp4"),
+                            chapter=chapter, final=final)
     shutil.rmtree(tmp, ignore_errors=True)
     return dur
 
 
-def compile_all(s, folder, video, max_lines=None):
-    """Склеивает готовые куски в одно видео 16:9, возвращает метки глав для описания."""
-    from compile import compile_series
+def assemble(s, folder, video, max_lines=None):
+    """Склеивает куски: картинка подряд, голос и эффекты подряд, поверх — одна музыка на всё видео.
+    Возвращает метки глав для описания."""
+    import subprocess
+    import numpy as np
+    from sfx import _env, boom, load_music, place, riser
+    from tts import RATE
     pieces = units(s, max_lines)
-    paths = [os.path.join(folder, f"u{i + 1}.mp4") for i in range(len(pieces))]
-    marks = compile_series(paths, video, [u["title"] for _, u in pieces]).splitlines()
-    seen, chapters = set(), []                   # в описании — по одной метке на главу
-    for (ci, _), m in zip(pieces, marks):
+    voices, fxs, marks, t = [], [], [], 0.0
+    seen = set()
+    for i, (ci, u) in enumerate(pieces):
+        v = _wav_read(os.path.join(folder, f"u{i + 1}_voice.wav"))
+        fx = _wav_read(os.path.join(folder, f"u{i + 1}_fx.wav"))
         if ci not in seen:
             seen.add(ci)
-            chapters.append(m)
-    return "\n".join(chapters)
+            m, sec = divmod(int(t), 60)
+            marks.append(f"{m}:{sec:02d} {u['title']}")
+        voices.append(v)
+        fxs.append(fx[: len(v)])
+        t += len(v) / RATE
+    voice = np.concatenate(voices).astype(np.float32) / 32768
+    fx = np.concatenate(fxs).astype(np.float32) / 32768
+    n = len(voice)
+    rnd = np.random.default_rng(len(s["series_title"]))
+    win = int(0.25 * RATE)                          # музыка тише, когда говорят
+    env = np.sqrt(np.convolve(voice ** 2, np.ones(win) / win, mode="same"))
+    env = np.clip(env / (env.max() + 1e-9) * 3, 0, 1)
+    music = load_music(n / RATE, rnd, ROOT)[:n]
+    if len(music) < n:
+        music = np.pad(music, (0, n - len(music)))
+    music = music * (0.14 - 0.09 * env) * _env(n, 1.5, 3.0)
+    place(fx, boom(rnd), 0.0)
+    place(fx, riser(rnd) * 0.8, max(0, n / RATE - 5.0))
+    out = voice + music + fx * 0.5
+    out *= 0.98 / max(0.98, np.max(np.abs(out)))
+    work = os.path.join(os.path.dirname(video) or ".", "assemble_work")
+    os.makedirs(work, exist_ok=True)
+    audio = os.path.join(work, "audio.wav")
+    _wav_write(audio, (out * 32767).astype(np.int16))
+    lst = os.path.join(work, "list.txt")
+    with open(lst, "w") as f:
+        for i in range(len(pieces)):
+            f.write(f"file '{os.path.abspath(os.path.join(folder, f'u{i + 1}.mp4'))}'\n")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-i", audio,
+                    "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                    "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-ac", "2",
+                    "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", video], check=True)
+    shutil.rmtree(work, ignore_errors=True)
+    return "\n".join(marks)
 
 
 # --------------------------------------------------------------------------- работа частями по ночам
@@ -313,13 +406,13 @@ def open_work():
     return wt
 
 
-def push_work(wt, message):
+def push_work(wt, message, branch=WORK_BRANCH):
     _git("config", "user.name", "storypulse-bot", cwd=wt)
     _git("config", "user.email", "bot@users.noreply.github.com", cwd=wt)
     _git("checkout", "-q", "--orphan", "tmp-long", cwd=wt, check=False)
     _git("add", "-A", ".", cwd=wt)
     _git("commit", "-q", "--allow-empty", "-m", message, cwd=wt)
-    _git("push", "-q", "-f", "origin", f"HEAD:{WORK_BRANCH}", cwd=wt)
+    _git("push", "-q", "-f", "origin", f"HEAD:{branch}", cwd=wt)
     _git("checkout", "-q", "--detach", cwd=wt, check=False)
     _git("branch", "-D", "tmp-long", cwd=wt, check=False)
 
@@ -405,10 +498,18 @@ def make(a):
             os.remove(rq)
         _write(sp, s)
         print("Обложка:", thumbnail(s, wt))
-        _write(pp, {"done": [], "started": int(time.time()), "max_lines": MAX_LINES_PER_VOICE})
+        _write(pp, {"done": [], "started": int(time.time()), "format": FORMAT, "max_lines": MAX_LINES_PER_VOICE})
         push_work(wt, f"Новая история: {s['series_title']}")
     s = _read(sp, None)
     prog = _read(pp, {"done": []})
+    if prog.get("format") != FORMAT:              # куски старого вида (вертикальные) — переделать
+        for name in os.listdir(wt):
+            if name.startswith("u") and name[1:2].isdigit():
+                os.remove(os.path.join(wt, name))
+        prog = {"done": [], "started": prog.get("started", int(time.time())), "format": FORMAT,
+                "max_lines": MAX_LINES_PER_VOICE}
+        _write(pp, prog)
+        print("Куски старого вида удалены: история соберётся заново в кадре 16:9.")
     ml = prog.get("max_lines", 9)                 # нарезка на куски — та же, что в начале истории
     pieces = units(s, ml)
     todo = [i for i in range(len(pieces)) if i not in prog["done"]]
@@ -428,8 +529,10 @@ def make(a):
         dur = None
         for attempt in range(RETRIES + 1):
             try:
-                dur = render_unit(r, i, ci, u, s["characters"], os.path.join(wt, f"u{i + 1}.mp4"),
-                                  os.path.join(ROOT, "out", "long_tmp"))
+                first = i == 0 or pieces[i - 1][0] != ci
+                dur = render_unit(r, i, ci, u, s["characters"], wt, os.path.join(ROOT, "out", "long_tmp"),
+                                  chapter=(ci + 1, u["title"]) if first else None,
+                                  final=i == len(pieces) - 1)
                 break
             except SkipPart as e:
                 # чаще всего это лимит запросов в минуту — через минуту озвучка снова работает
@@ -450,9 +553,10 @@ def make(a):
     if not os.path.exists(os.path.join(wt, "meta.json")):
         thumbnail(s, wt)                          # обложка по свежему коду рисунка (без Gemini)
     video = os.path.join(a.out, "long.mp4")
-    chapters = compile_all(s, wt, video, ml)
-    from compile import _dur
-    dur = _dur(video)
+    chapters = assemble(s, wt, video, ml)
+    import subprocess
+    dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                         "-of", "default=nw=1:nk=1", video]).strip())
     title = s["series_title"][:95]
     meta = {"title": title, "description": describe(s, chapters, cfg),
             "tags": ["что если", "мультик", "история", "анимация", "мультфильм", title],
@@ -475,7 +579,7 @@ def publish():
         raise SystemExit("Нет собранной истории для публикации.")
     s = _read(os.path.join(wt, "script.json"), None)
     video = os.path.join(ROOT, "out", "long_publish.mp4")
-    compile_all(s, wt, video, _read(os.path.join(wt, "progress.json"), {}).get("max_lines", 9))
+    assemble(s, wt, video, _read(os.path.join(wt, "progress.json"), {}).get("max_lines", 9))
     vid = upload(video, meta["title"], meta["description"], meta.get("tags", []))
     print("Опубликовано: https://youtu.be/" + vid)
     for k in range(4):                              # YouTube иногда не сразу принимает обложку
@@ -496,6 +600,37 @@ def publish():
     push_work(wt, f"Опубликовано: {meta['title']}")
 
 
+def selftest(out):
+    """Проверка картинки и сведения без Gemini: 2 коротких куска с поддельным голосом, в ветку long-selftest."""
+    os.environ["FAKE_TTS"] = "1"
+    wt = open_work()
+    s = _read(os.path.join(wt, "script.json"), None)
+    if not s:
+        raise SystemExit("Нет сценария в ветке long-work")
+    first, last = s["parts"][0], s["parts"][-1]
+    small = dict(s, parts=[dict(first, scenes=first["scenes"][:2]), dict(last, scenes=last["scenes"][-1:])])
+    pieces = units(small, 99)
+    r = dict(small, parts=[u for _, u in pieces], style=2)
+    d = os.path.join(ROOT, "out", "selftest_wt")
+    shutil.rmtree(d, ignore_errors=True)
+    _git("worktree", "prune", check=False)
+    _git("worktree", "add", "--detach", d, "HEAD")
+    for name in os.listdir(d):
+        if name != ".git":
+            p = os.path.join(d, name)
+            shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
+    for i, (ci, u) in enumerate(pieces):
+        render_unit(r, i, ci, u, small["characters"], d, os.path.join(ROOT, "out", "long_tmp"),
+                    chapter=(ci + 1, u["title"]), final=i == len(pieces) - 1)
+    print(assemble(small, d, os.path.join(d, "selftest.mp4"), 99))
+    thumbnail(s, d)
+    for name in os.listdir(d):
+        if name not in ("selftest.mp4", "thumb.jpg", ".git"):
+            os.remove(os.path.join(d, name))
+    push_work(d, "Проверка картинки и звука", branch="long-selftest")
+    print("Проверка готова: ветка long-selftest")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.join(ROOT, "out", "long"))
@@ -504,7 +639,10 @@ def main():
     ap.add_argument("--script", default="", help="готовый сценарий JSON вместо Gemini")
     ap.add_argument("--now", action="store_true", help="озвучивать сразу, не дожидаясь ночного окна")
     ap.add_argument("--publish", action="store_true", help="выложить проверенную историю из ветки long-work")
+    ap.add_argument("--selftest", action="store_true", help="проверить картинку и звук без Gemini")
     a = ap.parse_args()
+    if a.selftest:
+        return selftest(a.out)
     if a.publish:
         return publish()
     make(a)
