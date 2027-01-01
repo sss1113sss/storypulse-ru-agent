@@ -144,6 +144,8 @@ def render_unit(series, part_idx, wav, lines, duration, out_path, chapter=None, 
         shot = ln["shot"] if ln else "wide"
         if part_idx == 0 and si == 0 and t < (lines[0]["end"] if lines else 1.5):
             shot = "close"
+        if chapter and t < 2.8:                      # пока видна карточка главы — общий план
+            shot = "wide"
         z, fxp, fyp = 1.0, art.SW / 2, art.SH * 0.55
         if shot != "wide" and actor in heads:
             hx, hy, hr = heads[actor]
