@@ -188,7 +188,19 @@ def generate(history, topic, cfg):
 
 def synth_chapter(chapter, characters, workdir, seed):
     """Озвучка главы: рассказчик — своим голосом (невидимый персонаж n0), реплики героев — своими."""
+    import tts
     from tts import synth_part
+    if not getattr(tts, "_long_order", False):
+        # Главная модель озвучки — у сериалов Shorts. Длинная история берёт сначала запасные модели
+        # и главную не трогает, чтобы не съесть её дневной лимит.
+        base = tts._gemini_models
+
+        def long_models(client):
+            names = base(client)
+            rest = [n for n in names if n != names[0]]
+            return list(reversed(rest)) or names
+        tts._gemini_models = long_models
+        tts._long_order = True
     voiced = json.loads(json.dumps(chapter))
     for sc in voiced["scenes"]:
         for ln in sc["lines"]:
@@ -203,10 +215,10 @@ def synth_chapter(chapter, characters, workdir, seed):
 
 
 RETRIES, RETRY_WAIT = 3, 75   # лимит Gemini в минуту: подождать и повторить, прежде чем ставить паузу
-MAX_LINES_PER_VOICE = 9    # столько фраз одного голоса за один запрос озвучки — дальше паузы режутся хуже
+MAX_LINES_PER_VOICE = 12   # столько фраз одного голоса за один запрос озвучки — дальше паузы режутся хуже
 
 
-def units(s):
+def units(s, max_lines=None):
     """Режет главы на куски по несколько сцен: каждый озвучивается и рисуется как обычная серия."""
     out = []
     for ci, ch in enumerate(s["parts"]):
@@ -215,7 +227,7 @@ def units(s):
             add = {}
             for ln in sc["lines"]:
                 add[ln["speaker"]] = add.get(ln["speaker"], 0) + 1
-            if cur and any(count.get(k, 0) + v > MAX_LINES_PER_VOICE for k, v in add.items()):
+            if cur and any(count.get(k, 0) + v > (max_lines or MAX_LINES_PER_VOICE) for k, v in add.items()):
                 out.append((ci, {"title": ch["title"], "scenes": cur}))
                 cur, count = [], {}
             cur.append(sc)
@@ -236,10 +248,10 @@ def render_unit(r, i, ci, u, characters, path, tmp):
     return dur
 
 
-def compile_all(s, folder, video):
+def compile_all(s, folder, video, max_lines=None):
     """Склеивает готовые куски в одно видео 16:9, возвращает метки глав для описания."""
     from compile import compile_series
-    pieces = units(s)
+    pieces = units(s, max_lines)
     paths = [os.path.join(folder, f"u{i + 1}.mp4") for i in range(len(pieces))]
     marks = compile_series(paths, video, [u["title"] for _, u in pieces]).splitlines()
     seen, chapters = set(), []                   # в описании — по одной метке на главу
@@ -393,11 +405,12 @@ def make(a):
             os.remove(rq)
         _write(sp, s)
         print("Обложка:", thumbnail(s, wt))
-        _write(pp, {"done": [], "started": int(time.time())})
+        _write(pp, {"done": [], "started": int(time.time()), "max_lines": MAX_LINES_PER_VOICE})
         push_work(wt, f"Новая история: {s['series_title']}")
     s = _read(sp, None)
     prog = _read(pp, {"done": []})
-    pieces = units(s)
+    ml = prog.get("max_lines", 9)                 # нарезка на куски — та же, что в начале истории
+    pieces = units(s, ml)
     todo = [i for i in range(len(pieces)) if i not in prog["done"]]
     print(f"«{s['series_title']}»: готово {len(pieces) - len(todo)} из {len(pieces)} кусков")
     if todo and not a.now:
@@ -437,7 +450,7 @@ def make(a):
     if not os.path.exists(os.path.join(wt, "meta.json")):
         thumbnail(s, wt)                          # обложка по свежему коду рисунка (без Gemini)
     video = os.path.join(a.out, "long.mp4")
-    chapters = compile_all(s, wt, video)
+    chapters = compile_all(s, wt, video, ml)
     from compile import _dur
     dur = _dur(video)
     title = s["series_title"][:95]
@@ -462,7 +475,7 @@ def publish():
         raise SystemExit("Нет собранной истории для публикации.")
     s = _read(os.path.join(wt, "script.json"), None)
     video = os.path.join(ROOT, "out", "long_publish.mp4")
-    compile_all(s, wt, video)
+    compile_all(s, wt, video, _read(os.path.join(wt, "progress.json"), {}).get("max_lines", 9))
     vid = upload(video, meta["title"], meta["description"], meta.get("tags", []))
     print("Опубликовано: https://youtu.be/" + vid)
     for k in range(4):                              # YouTube иногда не сразу принимает обложку
