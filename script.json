@@ -1,0 +1,1377 @@
+{
+ "series_title": "Что если ты получаешь 1000 рублей за каждую правду?",
+ "hero": "c1",
+ "characters": [
+  {
+   "id": "c1",
+   "name": "Ты",
+   "gender": "male",
+   "age": "teen",
+   "skin": "fair",
+   "hair_style": "spiky",
+   "hair_color": "ginger",
+   "outfit": "hoodie",
+   "shirt_color": "teal",
+   "pants_color": "denim",
+   "glasses": false,
+   "beard": false
+  },
+  {
+   "id": "c2",
+   "name": "Пашка",
+   "gender": "male",
+   "age": "teen",
+   "skin": "light",
+   "hair_style": "spiky",
+   "hair_color": "brown",
+   "outfit": "hoodie",
+   "shirt_color": "red",
+   "pants_color": "denim",
+   "glasses": false,
+   "beard": false
+  },
+  {
+   "id": "c3",
+   "name": "Катя",
+   "gender": "female",
+   "age": "teen",
+   "skin": "fair",
+   "hair_style": "ponytail",
+   "hair_color": "blonde",
+   "outfit": "dress",
+   "shirt_color": "pink",
+   "pants_color": "blue",
+   "glasses": true,
+   "beard": false
+  },
+  {
+   "id": "c4",
+   "name": "Борис Семёнович",
+   "gender": "male",
+   "age": "adult",
+   "skin": "tan",
+   "hair_style": "bald",
+   "hair_color": "gray",
+   "outfit": "suit",
+   "shirt_color": "navy",
+   "pants_color": "charcoal",
+   "glasses": true,
+   "beard": true
+  },
+  {
+   "id": "c5",
+   "name": "Оля",
+   "gender": "female",
+   "age": "teen",
+   "skin": "light",
+   "hair_style": "curly",
+   "hair_color": "ginger",
+   "outfit": "coat",
+   "shirt_color": "yellow",
+   "pants_color": "green",
+   "glasses": false,
+   "beard": false
+  }
+ ],
+ "parts": [
+  {
+   "title": "Миллион за правду",
+   "scenes": [
+    {
+     "location": "classroom",
+     "night": false,
+     "caption": "УРОК МАТЕМАТИКИ",
+     "characters": [
+      "c1",
+      "c4"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "surprised",
+       "text": "Ты сидишь на последней парте и судорожно пытаешься *спрятать* телефон под тетрадь."
+      },
+      {
+       "speaker": "c4",
+       "emotion": "angry",
+       "text": "Ты опять безбожно *списал* всю контрольную работу?"
+      },
+      {
+       "speaker": "c1",
+       "emotion": "neutral",
+       "text": "Я даже не *открывал* учебник вчера вечером!"
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "surprised",
+       "text": "Телефон в твоём кармане громко *дзинькает* уведомлением Банка."
+      },
+      {
+       "speaker": "c4",
+       "emotion": "angry",
+       "text": "Ты сейчас решил *пошутить* перед всем классом?"
+      },
+      {
+       "speaker": "c1",
+       "emotion": "neutral",
+       "text": "Нет, мне просто было ужасно *лень* готовиться."
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Экран снова вспыхивает — ровно *тысяча* рублей поступает на твоё имя."
+      }
+     ]
+    },
+    {
+     "location": "classroom",
+     "night": false,
+     "characters": [
+      "c1",
+      "c2",
+      "c4"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "surprised",
+       "text": "Твой лучший друг Пашка вытаращил *глаза* на вспыхнувший дисплей."
+      },
+      {
+       "speaker": "c2",
+       "emotion": "surprised",
+       "text": "Откуда у тебя *уведомление* о пополнении баланса?"
+      },
+      {
+       "speaker": "c1",
+       "emotion": "happy",
+       "text": "Я просто сказал чистую *правду* прямо в лицо!"
+      },
+      {
+       "speaker": "c4",
+       "emotion": "angry",
+       "text": "Завтра твои родители обязательно *придут* в школу!"
+      },
+      {
+       "speaker": "c1",
+       "emotion": "neutral",
+       "text": "Мой отец всё равно не *придёт*, он занят."
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Третий сигнальный звук подтвеждает — банковская система с тобой полностью *согласна*."
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "location": "school_corridor",
+     "night": false,
+     "characters": [
+      "c1",
+      "c2"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "neutral",
+       "text": "Вы выбегаете в шумящий коридор, и ты жадно *проверяешь* приложение."
+      },
+      {
+       "speaker": "c2",
+       "emotion": "surprised",
+       "text": "Это какая-то взломанная *программа* для розыгрышей?"
+      },
+      {
+       "speaker": "c1",
+       "emotion": "happy",
+       "text": "У меня на карте реально *три* тысячи рублей!"
+      },
+      {
+       "speaker": "c2",
+       "emotion": "happy",
+       "text": "Скажи, что тебе нравится мой яркий *зелёный* носок с котом!"
+      },
+      {
+       "speaker": "c1",
+       "emotion": "neutral",
+       "text": "Твой носок выглядит абсолютно *ужасно* и глупо."
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Баланс снова пополняется, а Пашка обиженно *поджимает* губы."
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "location": "school_corridor",
+     "night": false,
+     "characters": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "К вашей компании подходит Катя с новой *картиной* в руках."
+      },
+      {
+       "speaker": "c3",
+       "emotion": "happy",
+       "text": "Оцените мой свежий *портрет* нашего строгой математика!"
+      },
+      {
+       "speaker": "c1",
+       "emotion": "neutral",
+       "text": "Он похож на гигантского злого *картофельного* монстра."
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Новое сообщение от банка прилетает буквально *мгновенно*."
+      },
+      {
+       "speaker": "c3",
+       "emotion": "surprised",
+       "text": "Ты правда считаешь, что я не умею *рисовать*?!"
+      },
+      {
+       "speaker": "c1",
+       "emotion": "happy",
+       "text": "Рисуешь ты отлично, просто математик реально *похож*."
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Баланс вырастает ещё, а Катя внезапно тихонько *смеётся*."
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "location": "street",
+     "night": false,
+     "characters": [
+      "c1",
+      "c2"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Ты шагаешь по солнечной улице Тихоморска и *чувствуешь* себя хозяином мира."
+      },
+      {
+       "speaker": "c2",
+       "emotion": "surprised",
+       "text": "Ты стал богатым просто потому, что *честный*?"
+      },
+      {
+       "speaker": "c1",
+       "emotion": "happy",
+       "text": "Я всегда говорил, что врать абсолютно *невыгодно*."
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Новый дзинь подтверждает — система с радостью зачисляет очередные *деньги*."
+      },
+      {
+       "speaker": "c2",
+       "emotion": "happy",
+       "text": "Купи мне тогда самый большой *хот-дог* в городе!"
+      },
+      {
+       "speaker": "c1",
+       "emotion": "happy",
+       "text": "На хот-доги нам теперь точно хватит на *неделю* вперед."
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "location": "shop",
+     "night": false,
+     "characters": [
+      "c1",
+      "c2"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "neutral",
+       "text": "Продавец в ларьке с недоверием *проверяет* твои новенькие хрустящие купюры."
+      },
+      {
+       "speaker": "c2",
+       "emotion": "neutral",
+       "text": "Детектор лжи обычно измеряет микроскопическое *потение* кожи человека."
+      },
+      {
+       "speaker": "c1",
+       "emotion": "happy",
+       "text": "А моя карта реагирует только на кристальную *совесть*!"
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Вы забрали горячую пиццу и несколько *газовых* напитков."
+      },
+      {
+       "speaker": "c2",
+       "emotion": "happy",
+       "text": "Честность оказывается чертовски *вкусной* штукой, друг!"
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "location": "home_room",
+     "night": true,
+     "characters": [
+      "c1"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Вечером в своей комнате ты с интересом *подсчитываешь* заготовленные факты."
+      },
+      {
+       "speaker": "c1",
+       "emotion": "happy",
+       "text": "За один день я заработал больше десяти *тысяч*!"
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Ты засыпаешь с ухмылкой, планируя стать самым *богатым* человеком в Тихоморске."
+      }
+     ],
+     "caption": ""
+    }
+   ]
+  },
+  {
+   "title": "Честный богач",
+   "scenes": [
+    {
+     "location": "home_room",
+     "night": false,
+     "caption": "СЛЕДУЮЩЕЕ УТРО",
+     "characters": [
+      "c1"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Ты просыпаешься от громкого *будильника* и сразу начинаешь тестировать силу."
+      },
+      {
+       "speaker": "c1",
+       "emotion": "happy",
+       "text": "Я искренне ненавижу овсяную кашу с *изюмом*!"
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Смартфон на тумбочке моментально *вибрирует* привычной тысячью рублей."
+      },
+      {
+       "speaker": "c1",
+       "emotion": "happy",
+       "text": "И уборку в комнате я делать не *хочу*!"
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Ещё одна купюра падает прямо на твои счастливые *счета*."
+      }
+     ]
+    },
+    {
+     "location": "kitchen",
+     "night": false,
+     "characters": [
+      "c1",
+      "c2"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "neutral",
+       "text": "Пашка прибегает к тебе домой с огромным *списком* вопросов."
+      },
+      {
+       "speaker": "c2",
+       "emotion": "happy",
+       "text": "Давай заработаем миллион за пять *минут* общения!"
+      },
+      {
+       "speaker": "c1",
+       "emotion": "neutral",
+       "text": "Я съел твой шоколадный батончик на *прошлой* неделе."
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Громкий *звон* смартфона оповещает о пополнении счёта."
+      },
+      {
+       "speaker": "c2",
+       "emotion": "angry",
+       "text": "Так это ты украл мою последнюю *сладость*?!"
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "location": "school_corridor",
+     "night": false,
+     "characters": [
+      "c1",
+      "c2",
+      "c5"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "surprised",
+       "text": "В школьном коридоре вас поджидает школьная *журналистка* Оля с микрофоном."
+      },
+      {
+       "speaker": "c5",
+       "emotion": "happy",
+       "text": "Ходят слухи, что ты знаешь тайны *всех* учителей!"
+      },
+      {
+       "speaker": "c1",
+       "emotion": "neutral",
+       "text": "Я знаю только, что столовая *разбавляет* компот водой."
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Уведомление прилетает быстрее, чем Оля успевает *записать* ответ."
+      },
+      {
+       "speaker": "c5",
+       "emotion": "surprised",
+       "text": "Это же сенсация для нашей главной *газеты*!"
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "location": "classroom",
+     "night": false,
+     "characters": [
+      "c1",
+      "c2",
+      "c4"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "neutral",
+       "text": "На уроке Борис Семёнович снова пытливо *смотрит* в твою сторону."
+      },
+      {
+       "speaker": "c4",
+       "emotion": "angry",
+       "text": "Ты готов ответить параграф у *доски*?"
+      },
+      {
+       "speaker": "c1",
+       "emotion": "neutral",
+       "text": "Я лучше посижу, потому что абсолютно *ничего* не учил."
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Телефон издаёт победный звук, пока класс дружно *вздыхает*."
+      },
+      {
+       "speaker": "c2",
+       "emotion": "happy",
+       "text": "Ты опять за это получил *деньги*, да?"
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "location": "gym",
+     "night": false,
+     "characters": [
+      "c1",
+      "c2"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "В физкультурном зале ты решаешь купить *все* новые мячи для школы."
+      },
+      {
+       "speaker": "c1",
+       "emotion": "happy",
+       "text": "Я реально хочу помочь нашей спортивной *команде*."
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Поскольку это абсолютная правда, баланс снова уверенно *растёт*."
+      },
+      {
+       "speaker": "c2",
+       "emotion": "happy",
+       "text": "И мой любимый *зелёный* носок с котом тебе всё ещё не нравится?"
+      },
+      {
+       "speaker": "c1",
+       "emotion": "neutral",
+       "text": "Он всё ещё выглядит безумно *странно*."
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "location": "street",
+     "night": false,
+     "characters": [
+      "c1",
+      "c3"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "По дороге домой ты встречаешь Катю у небольшого *книжного* магазина."
+      },
+      {
+       "speaker": "c3",
+       "emotion": "happy",
+       "text": "Ты действительно отдаёшь деньги на *благотворительность*?"
+      },
+      {
+       "speaker": "c1",
+       "emotion": "happy",
+       "text": "Мне просто нравится делать жизнь друзей чуть *лучше*."
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "За искренние слова на счёт приходит новенькая *тысяча*."
+      },
+      {
+       "speaker": "c3",
+       "emotion": "happy",
+       "text": "Это самый милый поступок из *всех*!"
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "location": "shop",
+     "night": false,
+     "characters": [
+      "c1",
+      "c2"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Ты покупаешь огромный велосипед прямо из *витрины* магазина."
+      },
+      {
+       "speaker": "c2",
+       "emotion": "happy",
+       "text": "Мы теперь самые популярные *парни* на районе!"
+      },
+      {
+       "speaker": "c1",
+       "emotion": "happy",
+       "text": "Честность оказывается самым выгодным *бизнесом* на свете!"
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Деньги на твоём балансе исчисляются уже *сотни* тысяч рублей."
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "location": "garage",
+     "night": true,
+     "characters": [
+      "c1",
+      "c2"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "neutral",
+       "text": "Вы прячете покупки в гараже, обсуждая будущие *планы* на завтра."
+      },
+      {
+       "speaker": "c2",
+       "emotion": "happy",
+       "text": "Завтра тебя покажут по городскому *телевидению*!"
+      },
+      {
+       "speaker": "c1",
+       "emotion": "neutral",
+       "text": "Главное — продолжать говорить только чистую *правду*."
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "neutral",
+       "text": "Ты ещё не подозреваешь, какие *испытания* тебя ждут."
+      }
+     ],
+     "caption": ""
+    }
+   ]
+  },
+  {
+   "title": "Звезда Тихоморска",
+   "scenes": [
+    {
+     "location": "office",
+     "night": false,
+     "caption": "СТУДИЯ НОВОСТЕЙ",
+     "characters": [
+      "c1",
+      "c5"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "surprised",
+       "text": "Яркие софиты студии освещают твоё слегка *растерянное* лицо."
+      },
+      {
+       "speaker": "c5",
+       "emotion": "happy",
+       "text": "Правда ли, что ты никогда в жизни не *лжёшь*?"
+      },
+      {
+       "speaker": "c1",
+       "emotion": "neutral",
+       "text": "Раньше я врун был ещё *тот*, поверьте."
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Камера фиксирует звон уведомления — деньги снова *поступают*."
+      }
+     ]
+    },
+    {
+     "location": "office",
+     "night": false,
+     "characters": [
+      "c1",
+      "c4",
+      "c5"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "neutral",
+       "text": "В студию неожиданно заходит дирекция школы вместе с *учителем*."
+      },
+      {
+       "speaker": "c4",
+       "emotion": "angry",
+       "text": "Скажи зрителям, что наша школа самая *лучшая*!"
+      },
+      {
+       "speaker": "c1",
+       "emotion": "neutral",
+       "text": "В нашей крыше дыра, а отопление почти не *работает*."
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "neutral",
+       "text": "Известный психологами «эффект иллюзии правды» заставляет зрителей *верить* каждому слову."
+      },
+      {
+       "speaker": "c5",
+       "emotion": "surprised",
+       "text": "Какой невероятно смелый и искренний *мальчик*!"
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "location": "street",
+     "night": false,
+     "characters": [
+      "c1",
+      "c2"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "На улице вокруг тебя моментально собирается огромная *толпа* фанатов."
+      },
+      {
+       "speaker": "c2",
+       "emotion": "happy",
+       "text": "Все хотят знать твоё честное *мнение* обо всём!"
+      },
+      {
+       "speaker": "c1",
+       "emotion": "happy",
+       "text": "Я просто отвечаю на вопросы и становлюсь *богаче*!"
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Смартфон непрерывно пищит от нескончаемых *переводов* на карту."
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "location": "school_corridor",
+     "night": false,
+     "characters": [
+      "c1",
+      "c3"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "neutral",
+       "text": "Катя ждёт тебя возле кабинета с новой *папкой* эскизов."
+      },
+      {
+       "speaker": "c3",
+       "emotion": "neutral",
+       "text": "Ты стал так популярен, что к тебе не *пробиться*."
+      },
+      {
+       "speaker": "c1",
+       "emotion": "happy",
+       "text": "Для тебя у меня всегда найдётся свободна *минутка*!"
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Тысяча за искренность мгновенно пополняет твои *запасы*."
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "location": "park",
+     "night": false,
+     "characters": [
+      "c1",
+      "c2",
+      "c5"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "В парке Оля снимает очередной репортаж о твоём *успехе*."
+      },
+      {
+       "speaker": "c5",
+       "emotion": "happy",
+       "text": "Как ощущается звание самого *честного* человека?"
+      },
+      {
+       "speaker": "c1",
+       "emotion": "happy",
+       "text": "Это даёт мне полную свободу и много *денег*!"
+      },
+      {
+       "speaker": "c2",
+       "emotion": "surprised",
+       "text": "Только не забудь, кто твой лучший *друг*!"
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "location": "street",
+     "night": false,
+     "characters": [
+      "c1",
+      "c2"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Ты покупаешь всем прохожим в парке бесплатное *мороженое*."
+      },
+      {
+       "speaker": "c1",
+       "emotion": "happy",
+       "text": "Тратить деньги гораздо приятнее, чем просто *копить* их!"
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Люди вокруг аплодируют твоему щедрому и правому *поступку*."
+      },
+      {
+       "speaker": "c2",
+       "emotion": "happy",
+       "text": "Ты буквально превращаешь слова в настоящее *золото*!"
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "location": "home_room",
+     "night": true,
+     "characters": [
+      "c1"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Дома ты рассматриваешь свой баланс, где красуется *миллион* рублей."
+      },
+      {
+       "speaker": "c1",
+       "emotion": "happy",
+       "text": "Я достигну невероятных высот с этой супер *силой*!"
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "neutral",
+       "text": "Но ты еще не знаешь, какую *цену* придется заплатить."
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "location": "home_room",
+     "night": true,
+     "characters": [
+      "c1"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "neutral",
+       "text": "За окном шумит вечерний город Тихоморск, не подозревающий о *развязке*."
+      },
+      {
+       "speaker": "c1",
+       "emotion": "neutral",
+       "text": "Завтра будет ещё больше вопросов и больше *правды*."
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "scared",
+       "text": "Первые проблемы уже незаметно *подкрадываются* к тебе."
+      }
+     ],
+     "caption": ""
+    }
+   ]
+  },
+  {
+   "title": "Горькие слова",
+   "scenes": [
+    {
+     "location": "school_corridor",
+     "night": false,
+     "caption": "ШКОЛЬНЫЙ ДВОР",
+     "characters": [
+      "c1",
+      "c2"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "neutral",
+       "text": "Пашка показывает тебе свой новый *проект* для школьного конкурса."
+      },
+      {
+       "speaker": "c2",
+       "emotion": "happy",
+       "text": "Ну как? Правда же это гениальная *идея*?"
+      },
+      {
+       "speaker": "c1",
+       "emotion": "neutral",
+       "text": "Твой проект сделан очень небрежно и *скучно*."
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Телефон с радостью дзинькает, зачисляя очередную *тысячу*."
+      },
+      {
+       "speaker": "c2",
+       "emotion": "sad",
+       "text": "Спасибо, ты умеешь поддержать лучшего *друга*..."
+      }
+     ]
+    },
+    {
+     "location": "park",
+     "night": false,
+     "characters": [
+      "c1",
+      "c3"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "neutral",
+       "text": "Катя сидит на скамейке и надеется услышать *похвалу* своему платью."
+      },
+      {
+       "speaker": "c3",
+       "emotion": "neutral",
+       "text": "Я сама сшила этот наряд на *праздник*!"
+      },
+      {
+       "speaker": "c1",
+       "emotion": "neutral",
+       "text": "Швы сидят криво, а цвет тебе не *идет*."
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Очередное пополнение счёта вспыхивает на экране твоего *телефона*."
+      },
+      {
+       "speaker": "c3",
+       "emotion": "sad",
+       "text": "Правда без чуткости — это просто жесткая *грубость*!"
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "location": "classroom",
+     "night": false,
+     "characters": [
+      "c1",
+      "c2",
+      "c4"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "neutral",
+       "text": "Научные исследования связок доказывают: микровибрации голоса *меняются* при искренности."
+      },
+      {
+       "speaker": "c4",
+       "emotion": "angry",
+       "text": "Кто из вас случайно *разбил* окно в спортзале?"
+      },
+      {
+       "speaker": "c1",
+       "emotion": "neutral",
+       "text": "Это сделал Пашка, когда кидал тяжёлый *мяч*."
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Ты получаешь деньги, но Пашка смотрит с настоящей *обидой*."
+      },
+      {
+       "speaker": "c2",
+       "emotion": "angry",
+       "text": "Я думал, мы друзья, а ты меня *предал*!"
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "location": "classroom",
+     "night": false,
+     "characters": [
+      "c1",
+      "c5"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "neutral",
+       "text": "Оля подходит к тебе для проведения нового *опроса*."
+      },
+      {
+       "speaker": "c5",
+       "emotion": "neutral",
+       "text": "Почему ты стал таким резким с *близкими*?"
+      },
+      {
+       "speaker": "c1",
+       "emotion": "sad",
+       "text": "Я просто хочу получать больше *денег*..."
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "sad",
+       "text": "Телефон привычно пищит, но радости это больше *не* приносит."
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "location": "street",
+     "night": true,
+     "characters": [
+      "c1"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "sad",
+       "text": "Ты бредёшь по тёмным улицам совершенно *один*."
+      },
+      {
+       "speaker": "c1",
+       "emotion": "sad",
+       "text": "Мой кошелёк полон, а рядом никого *нет*."
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "sad",
+       "text": "Деньги прилетают за факт, но тяжесть на душе только *растёт*."
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "location": "home_room",
+     "night": true,
+     "characters": [
+      "c1"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "sad",
+       "text": "Ты смотришь на экран, где цифры кажутся абсолютно *бесполезными*."
+      },
+      {
+       "speaker": "c1",
+       "emotion": "sad",
+       "text": "Я потерял лучших друзей ради глупых *купюр*."
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "sad",
+       "text": "Банковское приложение в очередной раз подтверждает твою горькую *истину*."
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "location": "kitchen",
+     "night": true,
+     "characters": [
+      "c1"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "neutral",
+       "text": "Ты наливаешь стакан воды и даёшь себе важное *обещание*."
+      },
+      {
+       "speaker": "c1",
+       "emotion": "neutral",
+       "text": "Я должен всё исправить на завтрашнем *эфире*!"
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "neutral",
+       "text": "Честность должна помогать людям, а не *разрушать* всё вокруг."
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "location": "park",
+     "night": true,
+     "characters": [
+      "c1"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "neutral",
+       "text": "Ночной парк встревоженно шумит листвой в ожидании важного *дня*."
+      },
+      {
+       "speaker": "c1",
+       "emotion": "sad",
+       "text": "Завтра я скажу самую главную *правду*."
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "neutral",
+       "text": "Ты готовит речь, которая изменит абсолютно *всё*."
+      }
+     ],
+     "caption": ""
+    }
+   ]
+  },
+  {
+   "title": "Главный выбор",
+   "scenes": [
+    {
+     "location": "office",
+     "night": false,
+     "caption": "ПРЯМОЙ ЭФИР",
+     "characters": [
+      "c1",
+      "c5"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "neutral",
+       "text": "Вся школа и весь город смотрят на тебя через экран *телевизора*."
+      },
+      {
+       "speaker": "c5",
+       "emotion": "happy",
+       "text": "Расскажи нам главные секреты твоих *одноклассников*!"
+      },
+      {
+       "speaker": "c1",
+       "emotion": "neutral",
+       "text": "Я не буду раскрывать чужие личные *тайны*!"
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Телефон дзинькает — твоё решение не предавать людей было *искренним*."
+      }
+     ]
+    },
+    {
+     "location": "office",
+     "night": false,
+     "characters": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "surprised",
+       "text": "Ты поворачиваешься к стоящим в углу студии *друзьям*."
+      },
+      {
+       "speaker": "c1",
+       "emotion": "sad",
+       "text": "Я был ужасным дураком и очень *сожалею*."
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Сигнал банка подтверждает: твоё раскаяние — настоящая чистая *правда*."
+      },
+      {
+       "speaker": "c2",
+       "emotion": "surprised",
+       "text": "Ты правда так искренне считаешь, *друг*?"
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "location": "office",
+     "night": false,
+     "characters": [
+      "c1",
+      "c3"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Катя сделала шаг вперёд, внимательно слушая твои *слова*."
+      },
+      {
+       "speaker": "c1",
+       "emotion": "happy",
+       "text": "Катя, твои рисунки замечательные, ты очень *талантливая*!"
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "И снова дзинь! Искренняя поддержка приносит деньги и возвращает *дружбу*."
+      },
+      {
+       "speaker": "c3",
+       "emotion": "happy",
+       "text": "Я знала, что ты добрый внутри!"
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "location": "street",
+     "night": false,
+     "characters": [
+      "c1",
+      "c2"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Вы выходите из студии вместе на свежий *воздух*."
+      },
+      {
+       "speaker": "c2",
+       "emotion": "happy",
+       "text": "Так что насчёт моего знаменитого носка с *котом*?"
+      },
+      {
+       "speaker": "c1",
+       "emotion": "happy",
+       "text": "Знаешь, твой носок реально самый *крутой*!"
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Экран снова загорается — это была чистейшая *правда* дружбы."
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "location": "park",
+     "night": false,
+     "characters": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Вы решаете потратить все заработанные миллионы на *городской* приют."
+      },
+      {
+       "speaker": "c3",
+       "emotion": "happy",
+       "text": "Это лучшее применение для твоей невероятной *силы*!"
+      },
+      {
+       "speaker": "c1",
+       "emotion": "happy",
+       "text": "Деньги должны приносить радость не только *мне*."
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Телефон разрывается от одобрительных *уведомлений* банка."
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "location": "school_corridor",
+     "night": false,
+     "characters": [
+      "c1",
+      "c2",
+      "c4"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "В школьном коридоре к вам подбегает ошеломлённый *математик*."
+      },
+      {
+       "speaker": "c4",
+       "emotion": "happy",
+       "text": "Школу полностью отремонтировали на твои *средства*!"
+      },
+      {
+       "speaker": "c1",
+       "emotion": "happy",
+       "text": "Теперь здесь приятно находиться абсолютно *всем*."
+      },
+      {
+       "speaker": "c2",
+       "emotion": "happy",
+       "text": "Даже в этом странном *зелёном* носке с котом!"
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "location": "classroom",
+     "night": false,
+     "characters": [
+      "c1",
+      "c2"
+     ],
+     "lines": [
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Ты сидишь на задней парте, но теперь тебе больше не нужно ничего *спрятать*."
+      },
+      {
+       "speaker": "c2",
+       "emotion": "happy",
+       "text": "Ну что, признаешь, что контрольную мы оба *сдадим*?"
+      },
+      {
+       "speaker": "c1",
+       "emotion": "happy",
+       "text": "Если подготовимся вместе, то обязательно *сдадим*!"
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "happy",
+       "text": "Телефон дзинькает в последний раз, ставя добрую *точку*."
+      },
+      {
+       "speaker": "narrator",
+       "emotion": "neutral",
+       "text": "Ну а *ты* бы согласился говорить только правду за деньги?"
+      }
+     ],
+     "caption": ""
+    }
+   ]
+  }
+ ],
+ "premise": "За каждое сказанное честное заявление герой моментально получает тысячу рублей на банковскую карту.",
+ "description": "Что будет, если любое твоё искреннее слово сделает тебя богаче на тысячу рублей? Узнай, как абсолютная честность превращается в суперсилу и проверяет дружбу на прочность!",
+ "thumb_quote": "он говорит правду?!",
+ "thumb_reactors": [
+  "c2",
+  "c3"
+ ],
+ "thumb_location": "classroom",
+ "thumb_night": false
+}
