@@ -1,31 +1,31 @@
 {
  "series": {
-  "series_title": "Что если миллиардер притворился нищим дворником? 🧹💸",
+  "series_title": "Что если лучший друг влюбился в твою краш?",
   "hero": "c1",
   "characters": [
    {
     "id": "c1",
-    "name": "Артур",
+    "name": "Данил",
     "gender": "male",
-    "age": "adult",
+    "age": "teen",
     "skin": "light",
-    "hair_style": "short",
-    "hair_color": "dark_brown",
+    "hair_style": "spiky",
+    "hair_color": "brown",
     "outfit": "hoodie",
-    "shirt_color": "navy",
+    "shirt_color": "dark_green",
     "pants_color": "denim",
     "glasses": false,
     "beard": false
    },
    {
     "id": "c2",
-    "name": "Марк",
+    "name": "Тимур",
     "gender": "male",
-    "age": "adult",
+    "age": "teen",
     "skin": "fair",
-    "hair_style": "spiky",
+    "hair_style": "curly",
     "hair_color": "black",
-    "outfit": "suit",
+    "outfit": "coat",
     "shirt_color": "red",
     "pants_color": "charcoal",
     "glasses": false,
@@ -33,27 +33,27 @@
    },
    {
     "id": "c3",
-    "name": "Катя",
+    "name": "Полина",
     "gender": "female",
-    "age": "adult",
-    "skin": "fair",
-    "hair_style": "ponytail",
+    "age": "teen",
+    "skin": "light",
+    "hair_style": "long",
     "hair_color": "blonde",
-    "outfit": "tshirt",
-    "shirt_color": "teal",
-    "pants_color": "beige",
+    "outfit": "coat",
+    "shirt_color": "white",
+    "pants_color": "teal",
     "glasses": false,
     "beard": false
    }
   ],
   "parts": [
    {
-    "title": "Часть 1: Кофе на кроссовки",
+    "title": "Часть 1: Ледяная дуэль",
     "scenes": [
      {
-      "location": "street",
+      "location": "park",
       "night": false,
-      "caption": "УТРО В ТИХОМОРСКЕ",
+      "caption": "ЗИМНИЙ ПАРК",
       "characters": [
        "c1",
        "c2"
@@ -61,25 +61,223 @@
       "lines": [
        {
         "speaker": "narrator",
-        "emotion": "surprised",
-        "text": "Мой топ-менеджер швырнул мне кофе в *лицо*!"
+        "emotion": "scared",
+        "text": "Снегокат на бешеной скорости сносит железный *забор*!"
        },
        {
         "speaker": "c2",
         "emotion": "angry",
-        "text": "Пошёл вон с парадного крыльца, жалкий *бродяга*!"
+        "text": "Полина пойдет на свидание только со *мной*!"
        },
        {
         "speaker": "narrator",
+        "emotion": "sad",
+        "text": "Мой лучший друг внезапно положил глаз на мою *краш*."
+       }
+      ]
+     },
+     {
+      "location": "street",
+      "night": false,
+      "caption": "УЛИЦА ТИХОМОРСКА",
+      "characters": [
+       "c1",
+       "c2",
+       "c3"
+      ],
+      "lines": [
+       {
+        "speaker": "c3",
+        "emotion": "happy",
+        "text": "Мальчики, кто угостит замерзшую принцессу горячим *чаем*?"
+       },
+       {
+        "speaker": "c2",
+        "emotion": "happy",
+        "text": "Я куплю тебе самое огромное ведро какао с *маршмеллоу*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "А я виртуоз флирта: молча грызу сосульку в *сугробе*."
+       }
+      ]
+     },
+     {
+      "location": "park",
+      "night": false,
+      "caption": "КАТОК",
+      "characters": [
+       "c1",
+       "c2",
+       "c3"
+      ],
+      "lines": [
+       {
+        "speaker": "c3",
+        "emotion": "happy",
+        "text": "Кто первый доедет до маяка, с тем и *гуляю*!"
+       },
+       {
+        "speaker": "c2",
         "emotion": "angry",
-        "text": "Знал бы он, чью финансовую *империю* сейчас возглавляет."
+        "text": "С дороги, неудачник, сегодня она будет *моей*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "scared",
+        "text": "Но Тимур резко толкает меня прямо в ледяную *бездну*!"
+       }
+      ]
+     }
+    ],
+    "yt_title": "Что если лучший друг объявил войну из-за твоей краш? 💔"
+   },
+   {
+    "title": "Часть 2: Буран в городе",
+    "scenes": [
+     {
+      "location": "street",
+      "night": false,
+      "caption": "ВНЕЗАПНАЯ СТЫЧКА",
+      "characters": [
+       "c1",
+       "c2"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "scared",
+        "text": "Тяжелый ледяной ком летит мне прямо в *череп*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Мы с лучшим другом жестоко делим сердце любимой *девушки*."
+       },
+       {
+        "speaker": "c2",
+        "emotion": "angry",
+        "text": "Уступи мне Полину, ты даже не умеешь *целоваться*!"
        }
       ]
      },
      {
       "location": "shop",
       "night": false,
-      "caption": "МАГАЗИН У ОФИСА",
+      "caption": "КАССА КАТКА",
+      "characters": [
+       "c1",
+       "c2"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "sad",
+        "text": "Тимур с ухмылкой перехватывает последний счастливый билет на *каток*."
+       },
+       {
+        "speaker": "c2",
+        "emotion": "happy",
+        "text": "Она будет танцевать на льду только со *мной*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "neutral",
+        "text": "Мой романтический план снова разбился о собственную *неуклюжесть*."
+       }
+      ]
+     },
+     {
+      "location": "park",
+      "night": false,
+      "caption": "НАЧАЛО БУРИ",
+      "characters": [
+       "c1",
+       "c2",
+       "c3"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Внезапно город накрывает черная и яростная снежная *буря*!"
+       },
+       {
+        "speaker": "c3",
+        "emotion": "scared",
+        "text": "Ребята, я ничего не вижу, кругом сплошная *стена*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "scared",
+        "text": "Сквозь вой пурги раздался отчаянный крик тонущей *Полины*!"
+       }
+      ]
+     }
+    ],
+    "yt_title": "Что если лучший друг подло украл твоё свидание? 🎫"
+   },
+   {
+    "title": "Часть 3: Треснувший лед",
+    "scenes": [
+     {
+      "location": "park",
+      "night": false,
+      "caption": "ЗАМЕРЗШЕЕ ОЗЕРО",
+      "characters": [
+       "c1",
+       "c2",
+       "c3"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "scared",
+        "text": "Черный лед под ногами с треском *лопается*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Я борюсь с другом за любовь, рискуя *жизнью*."
+       },
+       {
+        "speaker": "c3",
+        "emotion": "scared",
+        "text": "Помогите, мои коньки намертво зажало в ледяной *ловушке*!"
+       }
+      ]
+     },
+     {
+      "location": "park",
+      "night": false,
+      "caption": "ОПАСНАЯ ЗОНА",
+      "characters": [
+       "c1",
+       "c2"
+      ],
+      "lines": [
+       {
+        "speaker": "c2",
+        "emotion": "scared",
+        "text": "Бежим отсюда, спасайся сам, лед сейчас *рухнет*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "angry",
+        "text": "Бросить любимую девушку в беде? Только через мой *труп*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "neutral",
+        "text": "Мой инстинкт самосохранения опять ушел в бессрочный *отпуск*."
+       }
+      ]
+     },
+     {
+      "location": "park",
+      "night": false,
+      "caption": "СПАСЕНИЕ",
       "characters": [
        "c1",
        "c3"
@@ -87,20 +285,58 @@
       "lines": [
        {
         "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Мой маскарад нищего дворника трещит по всем *швам*."
+        "emotion": "surprised",
+        "text": "Я бросаюсь на живот и кидаю Полине длинный *шарф*."
        },
        {
         "speaker": "c3",
         "emotion": "happy",
-        "text": "Держи горячий чай и булку, на улице лютый *дубак*."
+        "text": "Тяни меня, Данил, я безумно верю в *тебя*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "scared",
+        "text": "Она вылезает, но ледяная бездна мгновенно затягивает меня на *дно*!"
+       }
+      ]
+     }
+    ],
+    "yt_title": "Что если лучший друг бросил твою краш тонуть? ❄️"
+   },
+   {
+    "title": "Часть 4: Украденный подвиг",
+    "scenes": [
+     {
+      "location": "street",
+      "night": false,
+      "caption": "НАБЕРЕЖНАЯ",
+      "characters": [
+       "c1",
+       "c2",
+       "c3"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "scared",
+        "text": "Огромная сосулька со свистом падает прямо на *нас*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Я чудом выжил в озере, спасая любимую *девушку*."
+       },
+       {
+        "speaker": "c2",
+        "emotion": "happy",
+        "text": "Полина, скорей согрейся моим горячим чаем с *медом*!"
        }
       ]
      },
      {
       "location": "street",
       "night": false,
-      "caption": "ПЕРЕД ВХОДОМ",
+      "caption": "ПОДЛОСТЬ ДРУГА",
       "characters": [
        "c1",
        "c2",
@@ -109,292 +345,195 @@
       "lines": [
        {
         "speaker": "c2",
-        "emotion": "angry",
-        "text": "Ты смеешь кормить этих грязных *нахлебников*, девка?!"
-       },
-       {
-        "speaker": "c3",
-        "emotion": "angry",
-        "text": "Он просто замёрзший человек, уберите руки и *остыньте*!"
+        "emotion": "happy",
+        "text": "Это же я героически вытащил тебя из ледяной *воды*!"
        },
        {
         "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Взбешённый Марк занёс над её головой тяжеленный *ноутбук*!"
-       }
-      ]
-     }
-    ],
-    "yt_title": "Что если босс вылил кофе на тайного миллиардера? ☕"
-   },
-   {
-    "title": "Часть 2: Ловушка в подвале",
-    "scenes": [
-     {
-      "location": "basement",
-      "night": true,
-      "caption": "ПОДВАЛ БАШНИ",
-      "characters": [
-       "c1",
-       "c2"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Тяжёлая железная дверь со скрежетом *заперлась* снаружи!"
+        "emotion": "surprised",
+        "text": "Тимур нагло крадет мой поступок прямо на моих *глазах*!"
        },
        {
         "speaker": "narrator",
         "emotion": "neutral",
-        "text": "Я тайный миллиардер под видом дворника, а зам запер меня в *подвале*."
-       },
-       {
-        "speaker": "c2",
-        "emotion": "angry",
-        "text": "Сдохни в темноте, мусор должен знать своё *место*!"
+        "text": "Надо было потребовать расписку о спасении прямо на *льдине*."
        }
       ]
      },
      {
-      "location": "basement",
+      "location": "street",
       "night": true,
-      "caption": "ЧАС СПУСТЯ",
+      "caption": "ВЕЧЕРНИЙ ТУМАН",
       "characters": [
        "c1",
        "c3"
       ],
       "lines": [
        {
+        "speaker": "c3",
+        "emotion": "surprised",
+        "text": "Но подожди, почему тогда мокрый шерстяной шарф у *Данила*?"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "sad",
+        "text": "Я молча замерзаю, боясь разрушить нашу десятилетнюю мужскую *дружбу*."
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Полина делает шаг ко мне и протягивает ледяную *руку*..."
+       }
+      ]
+     }
+    ],
+    "yt_title": "Что если лучший друг нагло УКРАЛ твой подвиг? 🤬"
+   },
+   {
+    "title": "Часть 5: Снежная западня",
+    "scenes": [
+     {
+      "location": "street",
+      "night": true,
+      "caption": "ОСТАНОВКА",
+      "characters": [
+       "c1",
+       "c2",
+       "c3"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "scared",
+        "text": "Дверь укрытия с грохотом захлопнулась от ледяного *ветра*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Свирепая метель заперла соперников и девушку в смертельном *капкане*."
+       },
+       {
+        "speaker": "c3",
+        "emotion": "scared",
+        "text": "Я больше не чувствую ног от этого дикого *холода*!"
+       }
+      ]
+     },
+     {
+      "location": "street",
+      "night": true,
+      "caption": "КОНФЛИКТ В МЕТЕЛИ",
+      "characters": [
+       "c1",
+       "c2"
+      ],
+      "lines": [
+       {
+        "speaker": "c2",
+        "emotion": "angry",
+        "text": "Данил, не строй из себя героя, отдай теплую куртку *мне*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "angry",
+        "text": "Я закутываю дрожащую Полину назло всему твоему трусливому *эгоизму*!"
+       },
+       {
         "speaker": "narrator",
         "emotion": "neutral",
-        "text": "Стыдно признаться, но миллиардный счёт не спасает от *клаустрофобии*."
+        "text": "Мои синие губы пытаются улыбаться, но выбивают чечетку от *мороза*."
+       }
+      ]
+     },
+     {
+      "location": "shop",
+      "night": true,
+      "caption": "УКРЫТИЕ",
+      "characters": [
+       "c1",
+       "c2",
+       "c3"
+      ],
+      "lines": [
+       {
+        "speaker": "narrator",
+        "emotion": "happy",
+        "text": "Плечом мы сносим ржавый замок старого теплого *магазина*."
        },
        {
         "speaker": "c3",
         "emotion": "happy",
-        "text": "Тихо, я украла у охраны запасную связку *ключей*!"
+        "text": "Данил, ты дрожишь, прижмись скорее к моему *плечу*!"
+       },
+       {
+        "speaker": "c2",
+        "emotion": "angry",
+        "text": "Хватит нежностей, Полина, прямо сейчас выбирай его или *меня*!"
        }
       ]
-     },
+     }
+    ],
+    "yt_title": "Что если смертельный буран запер тебя с соперником? 🥶"
+   },
+   {
+    "title": "Часть 6: Растопленный лед",
+    "scenes": [
      {
-      "location": "office",
+      "location": "shop",
       "night": true,
-      "caption": "КОРИДОР БОССА",
+      "caption": "МОМЕНТ ПРАВДЫ",
       "characters": [
        "c1",
        "c2"
       ],
       "lines": [
        {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Тимур со всей дури бьет кулаком в *стену*!"
+       },
+       {
+        "speaker": "narrator",
+        "emotion": "surprised",
+        "text": "Любовный треугольник на грани распада прямо в заброшенном *магазине*."
+       },
+       {
         "speaker": "c2",
+        "emotion": "angry",
+        "text": "Ты предал дружбу, зная, как сильно я ее *любил*!"
+       }
+      ]
+     },
+     {
+      "location": "shop",
+      "night": true,
+      "caption": "ВЫБОР ПОЛИНЫ",
+      "characters": [
+       "c1",
+       "c3"
+      ],
+      "lines": [
+       {
+        "speaker": "c3",
+        "emotion": "neutral",
+        "text": "Любовь нельзя украсть обманом или вытребовать пустой *злостью*!"
+       },
+       {
+        "speaker": "narrator",
         "emotion": "happy",
-        "text": "Завтра я перепишу все активы и стану главным *олигархом*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "surprised",
-        "text": "На столе лежало фальшивое завещание с моей поддельной *подписью*!"
-       }
-      ]
-     }
-    ],
-    "yt_title": "Что если тебя заперли в подвале твоей же башни? 🗝️",
-    "recap_done": true
-   },
-   {
-    "title": "Часть 3: Украденная печать",
-    "scenes": [
-     {
-      "location": "office",
-      "night": true,
-      "caption": "КАБИНЕТ МАРКА",
-      "characters": [
-       "c1",
-       "c2"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "surprised",
-        "text": "Хрустальная ваза с грохотом *разлетелась* на куски!"
+        "text": "Полина нежно накидывает мне на шею свой теплый *шарф*."
        },
        {
         "speaker": "narrator",
         "emotion": "neutral",
-        "text": "Я владелец этой башни, притворившийся бродягой, а зам ворует мою *компанию*."
-       },
-       {
-        "speaker": "c2",
-        "emotion": "angry",
-        "text": "Кто шныряет в моём кабинете посреди глубокой *ночи*?!"
+        "text": "Мое замороженное сердце мгновенно вспыхнуло ярче новогодней *гирлянды*."
        }
       ]
      },
      {
-      "location": "office",
-      "night": true,
-      "caption": "ТАЙНЫЙ ШКАФ",
-      "characters": [
-       "c1",
-       "c3"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Прятаться за шторой в драном тряпье — верх моей *директорской* карьеры."
-       },
-       {
-        "speaker": "c3",
-        "emotion": "scared",
-        "text": "Если нас поймают, он вызовет вооружённую *охрану*!"
-       }
-      ]
-     },
-     {
-      "location": "office",
-      "night": true,
-      "caption": "У СЕЙФА",
-      "characters": [
-       "c1",
-       "c2"
-      ],
-      "lines": [
-       {
-        "speaker": "c2",
-        "emotion": "happy",
-        "text": "Настоящий босс исчез, теперь всё золото города *моё*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "angry",
-        "text": "Предатель достал из тайника гербовую печать главного *правления*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "И тут у меня в кармане оглушительно заиграл рабочий *смартфон*!"
-       }
-      ]
-     }
-    ],
-    "yt_title": "Что если твой зам ворует компанию прямо при тебе? 📑",
-    "recap_done": true
-   },
-   {
-    "title": "Часть 4: Золотая карта",
-    "scenes": [
-     {
-      "location": "office",
-      "night": true,
-      "caption": "ТРЕВОГА",
-      "characters": [
-       "c1",
-       "c2"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Кроваво-красная сирена оглушила весь тридцатый *этаж*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Я богач под маской нищего, которого приняли за наглого *грабителя*."
-       },
-       {
-        "speaker": "c2",
-        "emotion": "angry",
-        "text": "Охрана, спустите собак и заблокируйте все *выходы*!"
-       }
-      ]
-     },
-     {
-      "location": "garage",
-      "night": true,
-      "caption": "ПОДЗЕМНЫЙ ГАРАЖ",
-      "characters": [
-       "c1",
-       "c3"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Давно я так резво не улепётывал в дырявых *ботинках*."
-       },
-       {
-        "speaker": "c3",
-        "emotion": "scared",
-        "text": "Хватай все мои сбережения и немедленно прыгай в *машину*!"
-       }
-      ]
-     },
-     {
-      "location": "garage",
-      "night": true,
-      "caption": "СЕКУНДУ СПУСТЯ",
-      "characters": [
-       "c1",
-       "c3"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "surprised",
-        "text": "Девушка полезла в мой карман за ключами и *замерла*."
-       },
-       {
-        "speaker": "c3",
-        "emotion": "surprised",
-        "text": "Постой... откуда у нищего дворника безлимитная платиновая *карта*?!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "В этот миг за нашими спинами лязгнули автоматные *затворы*!"
-       }
-      ]
-     }
-    ],
-    "yt_title": "Что если миллиардера приняли за нищего грабителя? 🚨",
-    "recap_done": true
-   },
-   {
-    "title": "Часть 5: Срыв маски",
-    "scenes": [
-     {
-      "location": "office",
+      "location": "street",
       "night": false,
-      "caption": "СЛЕДУЮЩИЙ ДЕНЬ",
-      "characters": [
-       "c1",
-       "c2"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Охранник с силой швырнул меня на холодный *мрамор*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Я владелец корпорации под видом нищего, которого зам волочёт на *расправу*."
-       },
-       {
-        "speaker": "c2",
-        "emotion": "happy",
-        "text": "На колени, бродяга, любуйся триумфом твоего нового *хозяина*!"
-       }
-      ]
-     },
-     {
-      "location": "office",
-      "night": false,
-      "caption": "ПЕРЕД СДЕЛКОЙ",
+      "caption": "УТРО ПОСЛЕ БУРИ",
       "characters": [
        "c1",
        "c2",
@@ -403,143 +542,31 @@
       "lines": [
        {
         "speaker": "c2",
-        "emotion": "angry",
-        "text": "Сегодня я продам все заводы и стану главным *богачом*!"
+        "emotion": "sad",
+        "text": "Прости меня, брат, зависть на время затмила мой *разум*."
        },
-       {
-        "speaker": "c3",
-        "emotion": "angry",
-        "text": "Вы не посмеете сбыть фирму без согласия настоящего *директора*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Наблюдать этот жалкий фарс было даже приятно моему *самомнению*!"
-       }
-      ]
-     },
-     {
-      "location": "office",
-      "night": false,
-      "caption": "МОМЕНТ ИСТИНЫ",
-      "characters": [
-       "c1",
-       "c2"
-      ],
-      "lines": [
        {
         "speaker": "narrator",
         "emotion": "happy",
-        "text": "Я сорвал капюшон дворника и показал личную гербовую *печать*."
+        "text": "Я крепко жму его руку, спасая нашу десятилетнюю *дружбу*."
        },
        {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "В панике Марк нажал тревожную кнопку и активировал ядовитый *газ*!"
+        "speaker": "c3",
+        "emotion": "happy",
+        "text": "А теперь пошли на каток, мой самый смелый *герой*!"
        }
       ]
      }
     ],
-    "yt_title": "Что если нищий дворник сорвал маску перед замом? 🎭",
-    "recap_done": true
-   },
-   {
-    "title": "Часть 6: Справедливый финал",
-    "scenes": [
-     {
-      "location": "office",
-      "night": false,
-      "caption": "БЛОКИРОВКА",
-      "characters": [
-       "c1",
-       "c2"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "scared",
-        "text": "Стальные заслонки наглухо *запечатали* все выходы!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Я миллиардер под видом нищего дворника, но обезумевший зам решил нас *уничтожить*."
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Я раскрыл маскировку миллиардера, но обезумевший зам решил нас *уничтожить*."
-       },
-       {
-        "speaker": "c2",
-        "emotion": "angry",
-        "text": "Компания не достанется никому, вы задохнётесь в этой *ловушке*!"
-       }
-      ]
-     },
-     {
-      "location": "office",
-      "night": false,
-      "caption": "АРЕСТ",
-      "characters": [
-       "c1",
-       "c2"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "surprised",
-        "text": "Внезапно штурмовой спецназ вынес бронированную дверь точным *ударом*."
-       },
-       {
-        "speaker": "c2",
-        "emotion": "scared",
-        "text": "Артур, пощади, я просто ослеп от жажды лёгких *денег*!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "neutral",
-        "text": "Жадность всегда наказывает себя сама, особенно без толкового *адвоката*."
-       }
-      ]
-     },
-     {
-      "location": "office",
-      "night": false,
-      "caption": "НОВЫЙ ДИРЕКТОР",
-      "characters": [
-       "c1",
-       "c3"
-      ],
-      "lines": [
-       {
-        "speaker": "narrator",
-        "emotion": "happy",
-        "text": "Я забрал печать у вора и передал ключи честной *Кате*."
-       },
-       {
-        "speaker": "c3",
-        "emotion": "surprised",
-        "text": "Я стану генеральным директором всей нашей гигантской *корпорации*?!"
-       },
-       {
-        "speaker": "narrator",
-        "emotion": "happy",
-        "text": "Деньги проверяют душу, но верность и честь остаются *бесценными*."
-       }
-      ]
-     }
-    ],
-    "yt_title": "Что если жадный зам умоляет миллиардера о пощаде? 💥",
-    "recap_done": true
+    "yt_title": "Что если обман лучшего друга вскрылся перед краш? 😳"
    }
   ],
-  "theme": "money",
+  "theme": "love",
   "style": 2,
-  "store_tag": "s11",
-  "playlist_id": "PLPM5zVlEwU9k"
+  "store_tag": "s14",
+  "playlist_id": "PLM3z807mZ-hc"
  },
- "next_part": 6,
+ "next_part": 1,
  "history": [
   "Чужой паспорт",
   "Что если за окном минус 60?",
@@ -553,7 +580,8 @@
   "Что если дедушка тайно владел городом?",
   "Что если миллиардер притворился нищим дворником? 🧹💸",
   "Спасти Новый год за час",
-  "Случайный Дед Мороз"
+  "Случайный Дед Мороз",
+  "Что если лучший друг влюбился в твою краш?"
  ],
  "uploads": [
   {
@@ -885,6 +913,11 @@
    "id": "a7SDlgf3ae8",
    "title": "Что если жадный зам умоляет миллиардера о пощаде? 💥 #shorts",
    "time": 1798825840
+  },
+  {
+   "id": "IueZPf4UdFw",
+   "title": "Что если лучший друг объявил войну из-за твоей краш? 💔 #shorts",
+   "time": 1798881788
   }
  ],
  "films": [
@@ -1186,7 +1219,8 @@
   "school",
   "humor",
   "family",
-  "money"
+  "money",
+  "love"
  ],
  "specials": [
   {
